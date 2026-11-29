@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { festivalPosition, type Festival } from './festivals'
+import { festivalPosition, type Festival, type FestivalRegion } from './festivals'
 import { googleMapsConfigured, googleMapsMapId, loadGoogleMaps } from './googleMaps'
-import { regions, type RegionId } from './regions'
+import { regions } from './regions'
 
 const koreaBounds = { north: 38.7, south: 33, west: 124.4, east: 131.95 }
 
@@ -10,11 +10,10 @@ export type FestivalSelection = { festival: Festival; focusMap: boolean }
 type Props = {
   active: boolean
   festivals: readonly Festival[]
-  regionalFestivals: readonly Festival[]
-  regionId: RegionId
+  regionId: FestivalRegion
   selection: FestivalSelection | null
   onSelect: (festival: Festival) => void
-  onSelectRegion: (id: RegionId) => void
+  onSelectRegion: (id: FestivalRegion) => void
 }
 
 type MapInstance = {
@@ -28,7 +27,7 @@ type Marker = {
   pin: HTMLSpanElement
 }
 
-export default function FestivalGoogleMap({ active, festivals, regionalFestivals, regionId, selection, onSelect, onSelectRegion }: Props) {
+export default function FestivalGoogleMap({ active, festivals, regionId, selection, onSelect, onSelectRegion }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const markersRef = useRef<Marker[]>([])
   const [instance, setInstance] = useState<MapInstance | null>(null)
@@ -38,7 +37,6 @@ export default function FestivalGoogleMap({ active, festivals, regionalFestivals
     const position = festivalPosition(festival)
     return position ? [{ festival, position }] : []
   }), [festivals])
-  const regionalSet = useMemo(() => new Set(regionalFestivals), [regionalFestivals])
 
   useEffect(() => {
     const container = containerRef.current
@@ -111,11 +109,10 @@ export default function FestivalGoogleMap({ active, festivals, regionalFestivals
   useEffect(() => {
     for (const { festival, marker, pin } of markersRef.current) {
       const selected = selection?.festival === festival
-      const inRegion = regionalSet.has(festival)
-      pin.dataset.state = selected ? 'selected' : inRegion ? 'regional' : 'muted'
-      marker.zIndex = selected ? 3 : inRegion ? 2 : 1
+      pin.dataset.state = selected ? 'selected' : 'regional'
+      marker.zIndex = selected ? 3 : 2
     }
-  }, [instance, locations, onSelect, regionalSet, selection])
+  }, [instance, locations, onSelect, selection])
 
   useEffect(() => {
     if (!active || !instance || mapError) return
@@ -139,8 +136,9 @@ export default function FestivalGoogleMap({ active, festivals, regionalFestivals
           <p>마커를 누르면 오른쪽 패널에서 축제 정보를 볼 수 있습니다.</p>
         </div>
         <label className="festival-map-region">
-          <span>강조 지역</span>
-          <select value={regionId} onChange={(event) => onSelectRegion(event.target.value as RegionId)}>
+          <span>지도 축제 지역</span>
+          <select value={regionId} onChange={(event) => onSelectRegion(event.target.value as FestivalRegion)}>
+            <option value="all">전체 지역</option>
             {regions.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
           </select>
         </label>
@@ -151,7 +149,7 @@ export default function FestivalGoogleMap({ active, festivals, regionalFestivals
       {googleMapsConfigured && !mapError && !instance && <p className="festival-map-message" role="status">축제 지도를 불러오는 중입니다.</p>}
       {googleMapsConfigured && <div className="festival-map-canvas" ref={containerRef} hidden={Boolean(mapError)} aria-label="Google Maps 전국 축제 지도" />}
       {instance && !mapError && (
-        <p className="discover-map-caption">전국 {locations.length}곳 · 강조 지역 {locations.filter(({ festival }) => regionalSet.has(festival)).length}곳</p>
+        <p className="discover-map-caption">지도에 표시된 축제 {locations.length}건</p>
       )}
     </section>
   )

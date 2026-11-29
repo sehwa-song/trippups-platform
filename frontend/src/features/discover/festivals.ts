@@ -54,6 +54,44 @@ export function festivalsForRegion(festivals: readonly Festival[], region: Regio
   return festivals.filter(({ address, place }) => (findFestivalRegion(address) ?? findFestivalRegion(place)) === region)
 }
 
+export type FestivalRegion = RegionId | 'all'
+
+export type FestivalFilters = {
+  query: string
+  status: Festival['status'] | 'all'
+  month: number
+}
+
+export const defaultFestivalFilters: FestivalFilters = { query: '', status: 'all', month: 0 }
+
+function normalizeSearch(value: string | null) {
+  return (value ?? '').toLowerCase().replace(/\s+/g, '')
+}
+
+function startDateOrder(date: string) {
+  const [year, month, day] = date.split('-').map(Number)
+  return year * 10000 + month * 100 + day
+}
+
+function overlapsMonth({ startDate, endDate }: Festival, targetMonth: number) {
+  const [startYear, startMonth] = startDate.split('-').map(Number)
+  const [endYear, endMonth] = endDate.split('-').map(Number)
+  const monthsUntilTarget = (targetMonth - startMonth + 12) % 12
+  const monthsSpanned = (endYear - startYear) * 12 + endMonth - startMonth
+  return monthsUntilTarget <= monthsSpanned
+}
+
+export function filterFestivals(festivals: readonly Festival[], region: FestivalRegion, { query, status, month }: FestivalFilters) {
+  const search = normalizeSearch(query)
+  const regionalFestivals = region === 'all' ? festivals : festivalsForRegion(festivals, region)
+
+  return regionalFestivals.filter((festival) => (
+    (status === 'all' || festival.status === status)
+    && (!month || overlapsMonth(festival, month))
+    && (!search || [festival.name, festival.place, festival.address].some((value) => normalizeSearch(value).includes(search)))
+  )).sort((a, b) => startDateOrder(a.startDate) - startDateOrder(b.startDate))
+}
+
 function isFestival(value: unknown): value is Festival {
   if (!value || typeof value !== 'object') return false
   const { name, place, address, startDate, endDate, status } = value as Record<string, unknown>
