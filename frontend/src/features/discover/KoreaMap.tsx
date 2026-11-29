@@ -30,12 +30,12 @@ export default function KoreaMap({ selectedId, matchingIds, onSelect }: Props) {
         <svg className="discover-map-drawing" viewBox={`0 0 ${mapWidth} ${mapHeight}`} aria-hidden="true">
           <defs>
             <linearGradient id="discover-land" x2="0.9" y2="1">
-              <stop stopColor="#35465e" />
-              <stop offset="1" stopColor="#29364d" />
+              <stop stopColor="var(--map-land-light)" />
+              <stop offset="1" stopColor="var(--map-land)" />
             </linearGradient>
             <linearGradient id="discover-selected-land" x2="0.65" y2="1">
-              <stop stopColor="#b28946" />
-              <stop offset="1" stopColor="#635235" />
+              <stop stopColor="var(--mint-soft)" />
+              <stop offset="1" stopColor="var(--mint-primary)" />
             </linearGradient>
           </defs>
 

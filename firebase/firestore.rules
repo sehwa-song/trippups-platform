@@ -1,8 +1,124 @@
 rules_version = '2';
 
-// 배포 전 초안. 모든 문서의 클라이언트 읽기·쓰기를 차단합니다.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function travelCategories() {
+      return ['nature', 'culture', 'food', 'festival', 'activity', 'local'];
+    }
+
+    function profileFields() {
+      return ['uid', 'displayName', 'photoURL', 'bio', 'preferredLanguage', 'travelInterests', 'createdAt', 'updatedAt'];
+    }
+
+    function validProfile(value) {
+      return value.keys().hasAll(profileFields()) && value.keys().hasOnly(profileFields())
+        && value.displayName is string && value.displayName.size() <= 60
+        && value.photoURL is string
+        && (value.photoURL == ''
+          || (value.photoURL.size() <= 2048 && value.photoURL.matches('https://.+'))
+          || (value.photoURL.size() <= 120000 && value.photoURL.matches('data:image/jpeg;base64,[A-Za-z0-9+/]+=*')))
+        && value.bio is string && value.bio.size() <= 500
+        && value.preferredLanguage in ['ko', 'en', 'ja', 'zh']
+        && value.travelInterests is list
+        && value.travelInterests.hasOnly(travelCategories())
+        && value.travelInterests.size() == value.travelInterests.toSet().size()
+        && value.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow get: if owner(uid);
+      allow create: if owner(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.uid == uid
+        && request.resource.data.createdAt == request.time;
+      allow update: if owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['displayName', 'photoURL', 'bio', 'preferredLanguage', 'travelInterests', 'updatedAt'])
+        && validProfile(request.resource.data);
+    }
+
+    function validDestination(value, destinationId) {
+      return value is map
+        && value.keys().hasAll(['id', 'name', 'category', 'region', 'address', 'imageUrl', 'imageLicense', 'latitude', 'longitude', 'tags'])
+        && value.keys().hasOnly(['id', 'name', 'category', 'region', 'address', 'imageUrl', 'imageLicense', 'latitude', 'longitude', 'tags'])
+        && value.id == destinationId && destinationId.matches('^[0-9]{1,24}$')
+        && value.name is string && value.name.size() > 0 && value.name.size() <= 500
+        && value.category in travelCategories()
+        && value.region is string && value.region.size() <= 100
+        && value.address is string && value.address.size() <= 1000
+        && value.imageUrl is string && value.imageUrl.size() <= 2048
+        && (value.imageUrl == '' || value.imageUrl.matches('https://.+'))
+        && value.imageLicense is string && value.imageLicense.size() <= 100
+        && ((value.latitude == null && value.longitude == null)
+          || (value.latitude is number && value.latitude >= -90 && value.latitude <= 90
+          && value.longitude is number && value.longitude >= -180 && value.longitude <= 180))
+        && value.tags is list && value.tags.size() <= 8;
+    }
+
+    match /users/{uid}/travelChoices/{destinationId} {
+      allow read: if owner(uid);
+      allow create: if owner(uid)
+        && request.resource.data.keys().hasAll(['decision', 'destination', 'description', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['decision', 'destination', 'description', 'createdAt', 'updatedAt'])
+        && request.resource.data.decision in ['interested', 'dismissed']
+        && request.resource.data.description is string && request.resource.data.description.size() <= 16000
+        && validDestination(request.resource.data.destination, destinationId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['decision', 'updatedAt'])
+        && resource.data.decision == 'interested'
+        && request.resource.data.decision == 'removed'
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /users/{uid}/travelPreferences/main {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasAll(['categories', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['categories', 'updatedAt'])
+        && request.resource.data.categories is list
+        && request.resource.data.categories.hasOnly(travelCategories())
+        && request.resource.data.categories.size() == request.resource.data.categories.toSet().size()
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function tripDate(value) {
+      return value is string && value.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}|2100-[0-9]{2}-[0-9]{2}');
+    }
+
+    function validTripDay(days, index) {
+      return days.size() <= index || (
+        days[index] is map && days[index].keys().hasOnly(['visits'])
+        && days[index].visits is list && days[index].visits.size() <= 4
+      );
+    }
+
+    function validTrip(value) {
+      return value.keys().hasOnly(['title', 'region', 'startDate', 'endDate', 'budget', 'style', 'days', 'createdAt', 'updatedAt'])
+        && value.title is string && value.title.size() > 0 && value.title.size() <= 80
+        && value.region in ['서울', '인천', '대전', '대구', '광주', '부산', '울산', '세종', '경기', '강원', '충북', '충남', '경북', '경남', '전북', '전남', '제주']
+        && tripDate(value.startDate) && tripDate(value.endDate)
+        && value.budget is int && value.budget >= 0 && value.budget <= 100000000
+        && value.style in ['relaxed', 'balanced', 'active']
+        && value.days is list && value.days.size() >= 1 && value.days.size() <= 7
+        && validTripDay(value.days, 0) && validTripDay(value.days, 1)
+        && validTripDay(value.days, 2) && validTripDay(value.days, 3)
+        && validTripDay(value.days, 4) && validTripDay(value.days, 5)
+        && validTripDay(value.days, 6)
+        && value.updatedAt == request.time;
+    }
+
+    match /users/{uid}/trips/{tripId} {
+      allow get, list, delete: if owner(uid);
+      allow create: if owner(uid) && request.resource.data.createdAt == request.time && validTrip(request.resource.data);
+      allow update: if owner(uid) && request.resource.data.createdAt == resource.data.createdAt && validTrip(request.resource.data);
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

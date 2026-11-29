@@ -1,0 +1,54 @@
+# 맞춤 여행 추천과 일정 관리
+
+기존 홈에는 내 여행 소개 카드가 있으며 연결된 페이지는 없다. 탐색 화면은 전국문화축제 데이터와 지도를 사용한다. 스와이프가 사용하는 한국관광공사 TourAPI 여행지에는 콘텐츠 ID, 카테고리, 지역, 주소, 좌표가 있다. 여행 계획은 TourAPI 연동과 좌표 정규화 코드를 재사용한다. [한국관광공사 국문 관광정보 서비스](https://www.data.go.kr/data/15101578/openapi.do)
+
+`AuthProvider`가 로그인 상태를 제공한다. `ProfileProvider`는 `users/{uid}.travelInterests`를 읽고, 이 필드는 프로필 최초 생성 시 기존 `travelPreferences/main` 값으로 채워질 수 있다. 관심 여행지는 `travelChoices`의 `interested` 상태만 사용한다.
+
+## 구성도
+
+```mermaid
+flowchart LR
+    UI["내 여행 화면"] --> Auth["Firebase Authentication / AuthProvider"]
+    UI --> Store["Firestore 웹 SDK / 기존 Firebase 앱"]
+    Store --> Pref["프로필과 관심 여행지"]
+    Store --> Trips["users/{uid}/trips/{tripId}"]
+    UI --> API["FastAPI /api/trips/plan"]
+    API --> Admin["Firebase Admin ID 토큰 검증"]
+    API --> Source["한국관광공사 TourAPI"]
+    API --> Planner["추천 점수 및 좌표 기반 일정 계산"]
+```
+
+## 데이터 흐름
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant UI as 내 여행
+    participant DB as Firestore
+    participant API as FastAPI
+    participant Tour as TourAPI
+    U->>UI: 지역, 날짜, 예산, 스타일 입력
+    UI->>DB: 본인 프로필과 관심 여행지 조회
+    UI->>API: Firebase ID 토큰, 입력 조건, 취향, 관심 콘텐츠 ID
+    API->>API: 토큰 검증 및 입력 검증
+    API->>Tour: 지역별 후보와 기존 관심 여행지 조회
+    Tour-->>API: 공식 콘텐츠 ID, 좌표 및 행사일
+    API-->>UI: 추천 후보와 날짜별 일정 초안
+    U->>UI: 장소 추가·제거·순서 변경
+    UI->>DB: 사용자 소유 일정 생성 또는 수정
+    DB-->>UI: 일정 목록 및 상세
+```
+
+## 일정과 저장 기준
+
+- 추천은 취향, 관심 콘텐츠, 스타일, 좌표 간 거리를 반영하는 규칙 기반 점수 방식이다. 외부 생성형 AI API 호출과 관련 과금은 없다.
+- 일정은 기본 1~7일과 하루 최대 4곳으로 제한한다. 예산은 하루당 방문 수와 가까운 동선의 우선순위에 반영한다. 가격 데이터가 없으므로 총비용이나 예산 충족 여부는 계산하지 않는다.
+- 추천 방문 시각은 편집 가능한 일정 제안이다. 직선 거리로 방문 순서를 계산하며, 도로·대중교통 소요 시간과 영업시간은 제공하지 않는다. 축제는 공식 행사 기간과 방문일이 겹칠 때 사용한다.
+- Firestore 문서는 여행명, 지역, 날짜 범위, 예산, 스타일, 날짜별 방문 목록, 서버 타임스탬프를 보관한다. 장소 이름과 좌표는 저장한 시점의 공식 출처 정보를 유지한다. 같은 문서의 동시 수정은 서버에서 저장 버전을 비교해 감지한다.
+- 운영 반영은 기존 운영 규칙과 비교 후 일정 규칙을 병합하고 기본 데이터베이스에 적용하는 과정이 필요하다.
+
+## 실행과 검증
+
+- `POST /api/trips/plan` 요청에는 Firebase ID 토큰을 Bearer 헤더에 담는다. 본문은 `region`, `startDate`, `endDate`, `budget`, `style`, `travelInterests`, `savedIds`를 사용한다. 응답은 `days`와 `recommendations`를 반환한다. 인증 누락은 401, 입력 오류는 422, 관광 API 키 누락은 503을 반환한다.
+- 실제 여행지를 조회하려면 공공데이터포털의 국문 관광정보 서비스 이용 승인을 받은 후 백엔드 `.env`에 `TOUR_API_SERVICE_KEY`를 설정한다. TourAPI 사용 비용은 무료이며, 이 구현은 외부 생성형 AI API를 호출하지 않는다. [공공데이터포털 TourAPI](https://www.data.go.kr/data/15101578/openapi.do)
+- 백엔드는 `backend/`에서 `python -m unittest discover -s tests -v`, 프런트엔드는 `frontend/`에서 `npm.cmd run build`를 실행한다.

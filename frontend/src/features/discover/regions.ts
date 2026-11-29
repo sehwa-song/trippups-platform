@@ -1,4 +1,4 @@
-import seoulImage from '../../assets/gyeongbokgung-night.jpg'
+import seoulImage from '../../assets/gyeongbokgung-sunset.jpg'
 import suwonImage from '../../assets/suwon.jpg'
 import gangwonImage from '../../assets/sokcho.jpg'
 import buyeoImage from '../../assets/buyeo.jpg'
@@ -38,7 +38,7 @@ export const regions: readonly Region[] = [
     english: 'Seoul',
     description: '고궁과 한옥 골목, 한강의 야경을 한 도시에서 만나보세요.',
     photo: seoulImage,
-    photoPosition: 'center 37%',
+    photoPosition: 'center',
     aliases: ['서울특별시'],
     attractions: [
       { name: '경복궁', location: '종로구', description: '조선의 궁궐을 따라 걷는 역사 산책', keywords: ['역사·문화', '고궁'] },

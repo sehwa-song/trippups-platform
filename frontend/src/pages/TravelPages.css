@@ -1,0 +1,249 @@
+.travel-page {
+  min-height: 100%;
+  padding: clamp(1.5rem, 5vw, 3.6rem) 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.travel-shell {
+  width: min(calc(100% - 2 * var(--gutter)), 69rem);
+  margin-inline: auto;
+}
+
+.travel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: clamp(1rem, 3vw, 1.8rem);
+}
+
+.travel-heading h1,
+.travel-auth-card h1 {
+  color: var(--text-primary);
+  font-weight: 650;
+  font-size: clamp(1.8rem, 5vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+
+.travel-heading p {
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.travel-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.travel-button:disabled { opacity: 0.58; cursor: not-allowed; }
+.travel-text-link { color: var(--mint-ink); text-underline-offset: 0.2em; }
+
+.travel-state,
+.travel-category-panel {
+  margin-bottom: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.travel-state button { margin-top: 0.65rem; }
+.travel-state[role='alert'], .travel-state [role='alert'] { color: var(--error); }
+.travel-category-panel h2 { color: var(--text-primary); font-size: 1rem; }
+.travel-category-panel p { margin-top: 0.3rem; font-size: 0.82rem; }
+
+.travel-category-options,
+.travel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.travel-category-options button,
+.travel-tags li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.travel-category-options button { min-height: 40px; cursor: pointer; }
+.travel-category-options button:hover:not(:disabled) { border-color: var(--mint-ink); }
+.travel-category-options button:disabled { cursor: wait; opacity: 0.65; }
+
+.travel-deck {
+  display: grid;
+  width: min(100%, 34rem);
+  gap: 0.75rem;
+  margin-inline: auto;
+  padding: 0.25rem;
+  overflow: hidden;
+}
+
+.travel-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.swipe-card {
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 220ms ease-out, opacity 220ms ease-out;
+}
+
+.swipe-card[data-dragging='true'] { transition: none; }
+.swipe-card[data-exit='interested'] { transform: translateX(125%) rotate(12deg); opacity: 0; }
+.swipe-card[data-exit='dismissed'] { transform: translateX(-125%) rotate(-12deg); opacity: 0; }
+
+.swipe-direction {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: var(--bg-soft);
+  color: var(--mint-ink);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.swipe-direction[data-direction='left'] { color: var(--error); }
+
+.travel-card-media {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+}
+
+.travel-card-media img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+
+.travel-photo-credit {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.18rem 0.4rem;
+  border-radius: 0.35rem;
+  background: var(--photo-scrim);
+  color: var(--text-light);
+  font-size: 0.67rem;
+}
+
+.travel-card-body { padding: clamp(0.8rem, 2.4vw, 1.2rem); overflow-wrap: anywhere; }
+.travel-card-location { color: var(--secondary-ink); font-size: 0.85rem; font-weight: 700; }
+.travel-card-body h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); }
+.travel-card-description { margin-top: 0.3rem; color: var(--text-secondary); white-space: pre-line; }
+
+.swipe-card .travel-card-description,
+.saved-card .travel-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.travel-tags { padding: 0; list-style: none; }
+.travel-card-address { margin-top: 0.6rem; color: var(--text-secondary); font-size: 0.82rem; }
+
+.swipe-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.travel-saved-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.travel-saved-filters label,
+.travel-auth-form label { display: grid; gap: 0.25rem; color: var(--text-secondary); }
+
+.travel-saved-filters select,
+.travel-auth-form input {
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+}
+
+.travel-saved-filters p { margin-left: auto; color: var(--mint-ink); }
+
+.travel-saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.9rem;
+}
+
+.saved-card { display: flex; flex-direction: column; }
+.saved-remove { align-self: start; margin: auto 0.8rem 0.8rem; }
+
+.travel-auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  width: min(calc(100% - 2 * var(--gutter)), 61rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6vw, 5rem);
+  background: none;
+}
+
+.travel-auth-page::before {
+  border-radius: 1.4rem 0 0 1.4rem;
+  background: var(--text-primary) url('../assets/gyeongbokgung-sunset.jpg') 64% center / cover no-repeat;
+  content: '';
+}
+
+.travel-auth-card {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 1rem;
+  padding: clamp(1.3rem, 4vw, 3rem);
+  border: 1px solid var(--border-soft);
+  border-radius: 0 1.4rem 1.4rem 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.travel-auth-form { display: grid; gap: 0.75rem; }
+.travel-auth-form input { width: 100%; }
+
+@media (max-width: 650px) {
+  .travel-auth-page { grid-template-columns: minmax(0, 1fr); max-width: 32rem; }
+  .travel-auth-page::before { min-height: clamp(8rem, 32vw, 12rem); border-radius: 1.2rem 1.2rem 0 0; }
+  .travel-auth-card { border-radius: 0 0 1.2rem 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-card { transition: none; }
+}

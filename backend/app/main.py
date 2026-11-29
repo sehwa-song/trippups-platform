@@ -5,11 +5,17 @@ from pydantic import BaseModel
 
 from fastapi.middleware.cors import CORSMiddleware
 from app.festival_service import FestivalAPIError, fetch_festivals
+from app.destinations import router as destinations_router
+from app.firebase_auth import router as firebase_auth_router
+from app.trip_planner import router as trip_planner_router
 
 
 
 
 app = FastAPI(title="TripPups API")
+app.include_router(destinations_router)
+app.include_router(firebase_auth_router)
+app.include_router(trip_planner_router)
 
 app.add_middleware(
     CORSMiddleware,

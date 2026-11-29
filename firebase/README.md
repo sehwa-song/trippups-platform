@@ -1,7 +1,32 @@
-# Firebase 연결 준비
+# Firebase 여행지 저장
 
-Firebase Authentication은 회원가입과 로그인에, Cloud Firestore는 사용자와 여행 데이터 저장에 사용할 예정입니다. Firebase 프로젝트 생성, SDK 초기화, 인증과 데이터베이스 연결은 후속 단계에서 진행합니다.
+Firebase Authentication에서 이메일/비밀번호와 Google 로그인을 활성화하고, Google 제공업체 설정에 프로젝트 지원 이메일을 지정합니다. Authentication의 승인된 도메인에 로컬 및 배포 도메인을 등록합니다. Firebase 콘솔에서 가져온 웹 앱 설정을 `frontend/.env.local`에 추가합니다. 항목은 [환경 변수 예제](./.env.example)를 참고합니다. [Firebase Google 로그인](https://firebase.google.com/docs/auth/web/google-signin)
 
-- `.env.example`은 Firebase 웹 앱 설정 항목을 기록합니다. 연결 단계에서 `frontend/.env.local`로 복사한 뒤 해당 프로젝트의 값으로 채웁니다. `VITE_` 변수는 브라우저 번들에 노출되므로 서버 비밀값을 넣지 않습니다.
-- `firestore.rules`는 클라이언트 읽기와 쓰기를 모두 차단하는 초안입니다. 현재 배포되지 않았습니다. 데이터 모델과 접근 권한이 정해지면 규칙을 작성하고 검증한 뒤 적용합니다. [Cloud Firestore 보안 규칙 공식 문서](https://firebase.google.com/docs/firestore/security/get-started?hl=ko)
-- 서비스 계정 키가 필요한 경우 JSON 파일은 저장소 밖에 보관합니다. Git은 예제 파일을 제외한 로컬 `.env` 파일과 일반적인 서비스 계정 키 파일명을 무시합니다.
+## FastAPI 인증
+
+`backend/.env`의 `FIREBASE_PROJECT_ID`에 웹 앱과 같은 프로젝트 ID를 설정합니다. 로컬 FastAPI에서 서비스 계정으로 인증하는 경우 `GOOGLE_APPLICATION_CREDENTIALS`에 저장소 밖 서비스 계정 JSON의 절대 경로를 설정합니다. 실행 환경에서 Application Default Credentials를 제공하는 경우 해당 환경의 자격 증명을 사용할 수 있습니다. [Firebase Admin SDK 설정](https://firebase.google.com/docs/admin/setup)
+
+로그인 후 프런트엔드는 Firebase SDK에서 ID 토큰을 받고 `Authorization: Bearer <ID 토큰>`으로 `GET /api/auth/me`에 전달합니다. FastAPI는 Admin SDK로 토큰을 검증하고 `uid`, `email`, `emailVerified`를 반환합니다. 토큰이 누락되거나 유효하지 않으면 HTTP 401을 반환합니다. 기존 공개 여행지·축제 API는 기존 경로로 접근할 수 있습니다. [Firebase ID 토큰 검증](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
+
+## Cloud Firestore 사용자 프로필 및 여행지 저장
+
+Cloud Firestore 데이터베이스를 준비하고 아래 문서 경로를 사용할 프로젝트에 규칙을 적용합니다.
+
+| 경로 | 저장 내용 |
+| --- | --- |
+| `users/{uid}` | `uid`, `displayName`, `photoURL`, `bio`, `preferredLanguage`, `travelInterests`, `createdAt`, `updatedAt` |
+| `users/{uid}/travelChoices/{destinationId}` | TourAPI 콘텐츠 ID별 여행지 스냅샷, 소개, 선택 상태와 서버 타임스탬프 |
+| `users/{uid}/travelPreferences/main` | 프로필 최초 생성 시 불러오는 기존 선호 카테고리 데이터 |
+| `users/{uid}/trips/{tripId}` | 여행명, 지역, 기간, 예산, 스타일, 날짜별 방문 목록 및 서버 타임스탬프 |
+
+최초 로그인 시 인증 프로필의 닉네임과 사진을 가져오고, 기존 선호 카테고리가 있으면 새 프로필에 복사합니다. 이후 `/account`와 스와이프 화면은 `travelInterests`를 함께 사용합니다. 언어 기본값은 한국어입니다. 인증 이메일은 Firebase Authentication에서 가져옵니다. 사용자 문서는 본인 전용이며, 공개 표시용 데이터가 필요해지면 공개 범위를 정해 별도 문서로 관리할 수 있습니다. [Firestore 필드 접근 제어](https://firebase.google.com/docs/firestore/security/rules-fields)
+
+사진은 Google에서 제공한 HTTPS URL 또는 브라우저에서 256px 정사각형 JPEG로 압축한 이미지 데이터로 저장합니다. 업로드 입력은 최대 10MB, 저장하는 JPEG 문자열은 최대 120,000자로 제한합니다. 사진 저장에는 Cloud Storage 설정이 필요하지 않습니다.
+
+관심 있음과 관심 없음은 각각 `interested`, `dismissed`로 기록합니다. 관심 목록에서 제거하면 상태가 `removed`로 바뀌어 선택 이력이 남고 동일한 여행지는 덱에서 계속 제외됩니다. 향후 일정 생성 기능은 관심 상태의 콘텐츠 ID와 여행지 스냅샷을 사용할 수 있습니다.
+
+[`firestore.rules`](./firestore.rules)는 본인 UID의 프로필 단건 조회·생성·수정과 기존 여행지 접근만 허용합니다. 프로필은 필드와 값의 범위를 검증하고 UID 및 생성 시각 수정을 차단합니다. 운영 적용 전 Firebase 콘솔에서 기본 데이터베이스와 배포 중인 규칙을 확인합니다. 기본 데이터베이스를 새로 생성해야 한다면 프로젝트 담당자가 리전을 결정합니다. 생성 후 위치 변경이 불가능하므로 한국 사용자 중심 서비스에는 서울 리전(`asia-northeast3`)을 우선 검토합니다. 운영 규칙을 확인하고 변경분을 병합한 뒤 `firebase/`에서 `firebase deploy --only firestore:rules --project <프로젝트-ID>`로 적용합니다. 프로필 규칙은 로컬에서 관리 중이며 운영에 배포되지 않았습니다. [Firestore 위치](https://firebase.google.com/docs/firestore/locations) [보안 규칙](https://firebase.google.com/docs/firestore/security/get-started?hl=ko)
+
+로컬 검증에는 `firebase/`에서 `firebase emulators:start --only auth,firestore --project demo-trippups`를 실행합니다. 웹 개발 서버에 같은 데모 프로젝트 ID와 `VITE_USE_FIREBASE_EMULATORS=true`를 설정하면 인증·저장 요청이 로컬 에뮬레이터로 연결됩니다. FastAPI를 테스트하려면 실행 프로세스에도 `FIREBASE_PROJECT_ID=demo-trippups`와 `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`를 설정합니다. 에뮬레이터 설정은 로컬 데모 프로젝트에 사용합니다. [Firebase 로컬 에뮬레이터](https://firebase.google.com/docs/emulator-suite/connect_auth)
+
+내 여행은 로그인한 사용자의 소유 경로에서만 조회·생성·변경·삭제할 수 있습니다. 여행 기간은 1~7일, 하루 방문 목록은 최대 4곳입니다. 일정 생성 API는 기존 Firebase Admin 인증 설정과 `TOUR_API_SERVICE_KEY`를 사용합니다. 일정 규칙을 운영에 추가하기 전에 배포 중인 규칙과 비교하세요. [추천·일정 구성도](../docs/architecture/trip-planner.md)
