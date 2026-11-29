@@ -446,20 +446,44 @@
 }
 
 .discover-festivals li {
-  justify-content: space-between;
+  padding: 0;
   border-color: #745d40;
   background: linear-gradient(110deg, #423627, #302d31);
 }
 
-.discover-festivals h4,
+.discover-festivals li:has(button[aria-pressed='true']) { border-color: var(--discover-gold); }
+
+.discover-festivals button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.62rem 0.7rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.discover-festivals button:hover { background: rgb(255 215 106 / 9%); }
+.festival-row-text, .festival-row-title, .festival-row-meta { display: block; }
+
+.festival-row-title,
+.discover-festival-detail h4,
 .discover-attractions h4 {
   margin: 0;
   font-size: 0.88rem;
+  font-weight: 700;
   line-height: 1.35;
   word-break: keep-all;
 }
 
-.discover-festivals p,
+.festival-row-meta,
+.discover-festival-detail p,
 .discover-attractions p {
   margin-top: 0.18rem;
   color: var(--discover-muted);
@@ -468,13 +492,140 @@
   word-break: keep-all;
 }
 
-.discover-festivals li > span {
+.festival-row-badge {
   flex: none;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: #5a4931;
   color: #ffe1a7;
   font-size: 0.71rem;
+}
+
+.discover-map-column { min-width: 0; }
+
+.festival-map-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.festival-map-switch button,
+.festival-detail-heading button {
+  min-height: 36px;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--discover-line);
+  border-radius: 0.7rem;
+  background: var(--discover-panel);
+  color: var(--discover-muted);
+  font: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.festival-map-switch button[aria-pressed='true'],
+.festival-map-switch button:hover,
+.festival-detail-heading button:hover {
+  border-color: var(--discover-gold);
+  color: var(--discover-gold);
+}
+
+.festival-map-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding-bottom: 0.75rem;
+}
+
+.festival-map-region {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--discover-muted);
+  font-size: 0.82rem;
+}
+
+.festival-map-region select {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--discover-line);
+  border-radius: 0.55rem;
+  background: var(--discover-panel);
+  color: var(--discover-ink);
+  font: inherit;
+}
+
+.festival-map-canvas {
+  height: clamp(22rem, 42vw, 35rem);
+  background: var(--discover-panel);
+}
+
+.festival-map-message {
+  padding: 0.4rem clamp(1rem, 2.5vw, 1.75rem) 1rem;
+  color: var(--discover-muted);
+  font-size: 0.85rem;
+  word-break: keep-all;
+}
+
+.festival-map-pin {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+}
+
+.festival-map-pin::before {
+  box-sizing: border-box;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid #fff2c2;
+  border-radius: 50%;
+  background: #d4af37;
+  box-shadow: 0 1px 5px rgb(23 35 63 / 55%);
+  content: '';
+}
+
+.festival-map-pin[data-state='muted']::before { opacity: 0.42; }
+
+.festival-map-pin[data-state='selected']::before {
+  transform: scale(1.45);
+  background: #ffd76a;
+  box-shadow: 0 0 0 4px rgb(255 215 106 / 28%), 0 0 14px rgb(255 215 106 / 66%);
+}
+
+.discover-festival-detail {
+  margin-bottom: 0.55rem;
+  padding: 0.7rem;
+  border: 1px solid #745d40;
+  border-radius: 0.7rem;
+  background: rgb(239 196 120 / 8%);
+  overflow-wrap: anywhere;
+}
+
+.festival-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.festival-detail-heading button {
+  display: grid;
+  min-width: 36px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+}
+
+.festival-detail-heading svg { width: 1rem; height: 1rem; }
+
+.discover-festival-detail a {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--discover-gold);
+  font-size: 0.82rem;
+  text-underline-offset: 0.2em;
 }
 
 .discover-festival-message {

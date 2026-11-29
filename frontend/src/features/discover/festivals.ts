@@ -7,6 +7,9 @@ export type Festival = {
   startDate: string
   endDate: string
   status: 'ongoing' | 'upcoming'
+  latitude?: unknown
+  longitude?: unknown
+  placeId?: unknown
 }
 
 const administrativeNames: Record<RegionId, readonly string[]> = {
@@ -66,4 +69,35 @@ export function readFestivals(payload: unknown): Festival[] {
 
 export function formatFestivalDate(value: string) {
   return value.split('-').map((part) => Number(part)).join('. ')
+}
+
+function parseCoordinate(value: unknown): number {
+  if (typeof value === 'number') return value
+  if (typeof value === 'string' && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim())) {
+    return Number(value)
+  }
+  return NaN
+}
+
+export function festivalPosition(festival: Festival) {
+  const lat = parseCoordinate(festival.latitude)
+  const lng = parseCoordinate(festival.longitude)
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null
+  if (lat === 0 && lng === 0) return null
+  return { lat, lng }
+}
+
+export function festivalMapsUrl(festival: Festival): string | null {
+  const position = festivalPosition(festival)
+  const query = position
+    ? `${position.lat},${position.lng}`
+    : [festival.place?.trim() || festival.name?.trim(), festival.address?.trim()].filter(Boolean).join(', ')
+  if (!query) return null
+
+  const url = new URL('https://www.google.com/maps/search/')
+  url.searchParams.set('api', '1')
+  url.searchParams.set('query', query)
+  const placeId = typeof festival.placeId === 'string' ? festival.placeId.trim() : ''
+  if (placeId) url.searchParams.set('query_place_id', placeId)
+  return url.toString()
 }
