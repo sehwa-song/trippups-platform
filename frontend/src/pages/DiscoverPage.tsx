@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import KoreaMap from '../features/discover/KoreaMap'
+import { festivalsForRegion, formatFestivalDate, readFestivals, type Festival } from '../features/discover/festivals'
 import { findRegions, keywords, regions, type RegionId } from '../features/discover/regions'
 import './DiscoverPage.css'
 
@@ -25,8 +26,32 @@ export default function DiscoverPage() {
   const [selectedId, setSelectedId] = useState<RegionId>('seoul')
   const [searchText, setSearchText] = useState('')
   const [filter, setFilter] = useState<Filter | null>(null)
+  const [festivals, setFestivals] = useState<Festival[]>([])
+  const [festivalsLoading, setFestivalsLoading] = useState(true)
+  const [festivalError, setFestivalError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadFestivals() {
+      try {
+        const response = await fetch('/api/festivals', { signal: controller.signal })
+        if (!response.ok) throw new Error('Festival request failed')
+        const payload: unknown = await response.json()
+        if (!controller.signal.aborted) setFestivals(readFestivals(payload))
+      } catch {
+        if (!controller.signal.aborted) setFestivalError('축제 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.')
+      } finally {
+        if (!controller.signal.aborted) setFestivalsLoading(false)
+      }
+    }
+
+    void loadFestivals()
+    return () => controller.abort()
+  }, [])
 
   const selected = regions.find(({ id }) => id === selectedId) ?? regions[0]
+  const regionalFestivals = festivalsForRegion(festivals, selected.id)
   const matches = findRegions(filter?.value ?? '')
   const matchingIds = new Set(matches.map(({ id }) => id))
 
@@ -136,19 +161,30 @@ export default function DiscoverPage() {
             <section className="discover-panel-section" aria-labelledby="discover-festivals-title">
               <div className="discover-panel-heading">
                 <h3 id="discover-festivals-title"><Icon name="calendar" /> 지역 축제</h3>
-                <span>일정 미연동</span>
               </div>
-              <ul className="discover-festivals">
-                {selected.festivals.map(({ name, location, description }) => (
-                  <li key={name}>
-                    <div>
-                      <h4>{name}</h4>
-                      <p>{description}</p>
-                    </div>
-                    <span>{location}</span>
-                  </li>
-                ))}
-              </ul>
+              {festivalsLoading && <p className="discover-festival-message" role="status">축제 정보를 불러오는 중입니다.</p>}
+              {festivalError && <p className="discover-festival-message" role="alert">{festivalError}</p>}
+              {!festivalsLoading && !festivalError && (
+                regionalFestivals.length ? (
+                  <ul className="discover-festivals">
+                    {regionalFestivals.map(({ name, place, address, startDate, endDate, status }, index) => (
+                      <li key={`${name}-${startDate}-${place}-${index}`}>
+                        <div>
+                          <h4>{name?.trim() || '이름 미등록 축제'}</h4>
+                          {(place?.trim() || address?.trim()) && <p>{place?.trim() || address?.trim()}</p>}
+                          <p>
+                            <time dateTime={startDate}>{formatFestivalDate(startDate)}</time>
+                            {startDate !== endDate && <> ~ <time dateTime={endDate}>{formatFestivalDate(endDate)}</time></>}
+                          </p>
+                        </div>
+                        <span>{status === 'ongoing' ? '진행 중' : '예정'}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="discover-festival-message" role="status">현재 예정된 축제가 없습니다.</p>
+                )
+              )}
             </section>
 
             <section className="discover-panel-section" aria-labelledby="discover-attractions-title">

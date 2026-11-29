@@ -1,9 +1,13 @@
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from fastapi.middleware.cors import CORSMiddleware
+from app.festival_service import FestivalAPIError, fetch_festivals
+
+
+
 
 app = FastAPI(title="TripPups API")
 
@@ -23,3 +27,10 @@ class HealthResponse(BaseModel):
 @app.get("/health", response_model=HealthResponse)
 async def health() -> HealthResponse:
     return HealthResponse(status="ok")
+
+@app.get("/api/festivals")
+async def get_festivals():
+    try:
+        return await fetch_festivals()
+    except FestivalAPIError as error:
+        raise HTTPException(status_code=error.status_code, detail=str(error)) from None
