@@ -42,7 +42,7 @@ Node 24의 내장 TypeScript 실행 기능과 작은 상대경로 해석 훅을 
 
 GitHub Actions [checks.yml](../../.github/workflows/checks.yml)에 프런트엔드 테스트·빌드와 백엔드 테스트를 구성했다. 로컬 명령은 통과했으며 GitHub 호스팅 실행 결과는 push 후 확인해야 한다.
 
-아래 항목은 **미검증**이다. 실제 결과와 캡처를 추가한 후 보고서에 반영한다.
+아래는 패턴 작업 직후 정리한 후속 항목이다. 이후 Firebase의 로컬 권한 테스트·실제 제품 화면의 저장 흐름 검증은 [Firebase 검증 기록](./firebase.md)에서 완료했다. 운영 Firebase 적용, 실제 TourAPI, JCloud와 GitHub 호스팅 실행은 별도로 확인해야 한다.
 
 | 순서 | 준비·수행 | 완료 기준 |
 | --- | --- | --- |

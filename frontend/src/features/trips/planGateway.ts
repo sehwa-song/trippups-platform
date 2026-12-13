@@ -13,7 +13,7 @@ export interface PlanGateway {
 export class HttpPlanAdapter implements PlanGateway {
   #fetch: typeof fetch
 
-  constructor(fetcher: typeof fetch = fetch) { this.#fetch = fetcher }
+  constructor(fetcher: typeof fetch = fetch) { this.#fetch = fetcher.bind(globalThis) }
 
   async plan(user: TokenProvider, input: PlanInput, signal: AbortSignal): Promise<PlanResult> {
     signal.throwIfAborted()

@@ -17,16 +17,29 @@ Cloud Firestore 데이터베이스를 준비하고 아래 문서 경로를 사�
 | `users/{uid}` | `uid`, `displayName`, `photoURL`, `bio`, `preferredLanguage`, `travelInterests`, `createdAt`, `updatedAt` |
 | `users/{uid}/travelChoices/{destinationId}` | TourAPI 콘텐츠 ID별 여행지 스냅샷, 소개, 선택 상태와 서버 타임스탬프 |
 | `users/{uid}/travelPreferences/main` | 프로필 최초 생성 시 불러오는 기존 선호 카테고리 데이터 |
-| `users/{uid}/trips/{tripId}` | 여행명, 지역, 기간, 예산, 스타일, 날짜별 방문 목록 및 서버 타임스탬프 |
+| `users/{uid}/trips/{tripId}` | `schemaVersion: 2`, 여행명, 지역, 기간, 예산, 스타일, 날짜별 ID 목록과 서버 타임스탬프 |
+| `users/{uid}/trips/{tripId}/days/{0..6}` | 일자 인덱스, 방문 목록, 장소 ID 목록, 서버 타임스탬프. 축제 일자는 UTC 자정의 Firestore Timestamp |
 
 최초 로그인 시 인증 프로필의 닉네임과 사진을 가져오고, 기존 선호 카테고리가 있으면 새 프로필에 복사합니다. 이후 `/account`와 스와이프 화면은 `travelInterests`를 함께 사용합니다. 언어 기본값은 한국어입니다. 인증 이메일은 Firebase Authentication에서 가져옵니다. 사용자 문서는 본인 전용이며, 공개 표시용 데이터가 필요해지면 공개 범위를 정해 별도 문서로 관리할 수 있습니다. [Firestore 필드 접근 제어](https://firebase.google.com/docs/firestore/security/rules-fields)
 
 사진은 Google에서 제공한 HTTPS URL 또는 브라우저에서 256px 정사각형 JPEG로 압축한 이미지 데이터로 저장합니다. 업로드 입력은 최대 10MB, 저장하는 JPEG 문자열은 최대 120,000자로 제한합니다. 사진 저장에는 Cloud Storage 설정이 필요하지 않습니다.
 
-관심 있음과 관심 없음은 각각 `interested`, `dismissed`로 기록합니다. 관심 목록에서 제거하면 상태가 `removed`로 바뀌어 선택 이력이 남고 동일한 여행지는 덱에서 계속 제외됩니다. 향후 일정 생성 기능은 관심 상태의 콘텐츠 ID와 여행지 스냅샷을 사용할 수 있습니다.
+관심 있음과 관심 없음은 각각 `interested`, `dismissed`로 기록합니다. 관심 목록에서 제거하면 상태가 `removed`로 바뀌어 선택 이력이 남고 동일한 여행지는 덱에서 계속 제외됩니다. 일정 생성은 관심 상태의 콘텐츠 ID를 추천 요청에 사용합니다.
 
 [`firestore.rules`](./firestore.rules)는 본인 UID의 프로필 단건 조회·생성·수정과 기존 여행지 접근만 허용합니다. 프로필은 필드와 값의 범위를 검증하고 UID 및 생성 시각 수정을 차단합니다. 운영 적용 전 Firebase 콘솔에서 기본 데이터베이스와 배포 중인 규칙을 확인합니다. 기본 데이터베이스를 새로 생성해야 한다면 프로젝트 담당자가 리전을 결정합니다. 생성 후 위치 변경이 불가능하므로 한국 사용자 중심 서비스에는 서울 리전(`asia-northeast3`)을 우선 검토합니다. 운영 규칙을 확인하고 변경분을 병합한 뒤 `firebase/`에서 `firebase deploy --only firestore:rules --project <프로젝트-ID>`로 적용합니다. 프로필 규칙은 로컬에서 관리 중이며 운영에 배포되지 않았습니다. [Firestore 위치](https://firebase.google.com/docs/firestore/locations) [보안 규칙](https://firebase.google.com/docs/firestore/security/get-started?hl=ko)
 
 로컬 검증에는 `firebase/`에서 `firebase emulators:start --only auth,firestore --project demo-trippups`를 실행합니다. 웹 개발 서버에 같은 데모 프로젝트 ID와 `VITE_USE_FIREBASE_EMULATORS=true`를 설정하면 인증·저장 요청이 로컬 에뮬레이터로 연결됩니다. FastAPI를 테스트하려면 실행 프로세스에도 `FIREBASE_PROJECT_ID=demo-trippups`와 `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`를 설정합니다. 에뮬레이터 설정은 로컬 데모 프로젝트에 사용합니다. [Firebase 로컬 에뮬레이터](https://firebase.google.com/docs/emulator-suite/connect_auth)
 
 내 여행은 로그인한 사용자의 소유 경로에서만 조회·생성·변경·삭제할 수 있습니다. 여행 기간은 1~7일, 하루 방문 목록은 최대 4곳입니다. 일정 생성 API는 기존 Firebase Admin 인증 설정과 `TOUR_API_SERVICE_KEY`를 사용합니다. 일정 규칙을 운영에 추가하기 전에 배포 중인 규칙과 비교하세요. [추천·일정 구성도](../docs/architecture/trip-planner.md)
+
+## 일정 저장의 원자성과 호환성
+
+여행 정보와 날짜별 문서를 하나의 배치/트랜잭션으로 저장하며 `getAfter`로 ID 목록과 수정 시각을 대조합니다. 하루 방문 수, 중복, 좌표·시각·카테고리, 실제 달력 날짜·축제 방문일을 Rules에서도 검사합니다. 날짜 문서만 수정·삭제하는 요청은 거절합니다. 프런트엔드 `tripStore`가 이 저장 규약을 구현합니다.
+
+기존에 `days`를 여행 문서에 넣은 일정은 계속 조회하며 다음 수정 저장 때 새 형식으로 전환합니다. 일정 축소·삭제 시 날짜 문서도 함께 정리합니다. 새 Rules와 변경된 프런트엔드는 함께 반영해야 합니다. 운영 Rules의 이번 변경 적용 여부는 확인하지 않았습니다.
+
+## Emulator 자동화와 제품 화면 검증
+
+Node 24.12 이상, Java 21 이상을 준비하고 `frontend/`에서 `npm.cmd ci` 후 `npm.cmd run test:firebase`를 실행합니다. 공식 `@firebase/rules-unit-testing`과 실제 제품 저장 모듈을 사용한 19개 테스트가 로컬에서 통과했습니다. 테스트는 `demo-trippups`, `127.0.0.1:8080`, `127.0.0.1:9099`만 사용합니다.
+
+제품 화면을 확인하려면 터미널을 나눠 `frontend/`의 `npm.cmd run emulators`, `backend/`의 `.\.venv\Scripts\python.exe -m tests.serve_demo`, `frontend/`의 `npm.cmd run dev:emulator`를 실행하고 `http://127.0.0.1:5174/trips`를 엽니다. 상세 결과·재현 방법·운영에서 남은 확인은 [Firebase 검증 기록](../docs/verification/firebase.md)을 참고합니다.

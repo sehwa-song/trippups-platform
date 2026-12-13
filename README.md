@@ -59,7 +59,7 @@ python -m venv .venv
 
 ## 테스트와 빌드
 
-프런트엔드는 Node.js 24 이상을 사용합니다. `frontend/`에서 실행합니다.
+프런트엔드는 Node.js 24.12 이상을 사용합니다. `frontend/`에서 실행합니다.
 
 ```powershell
 npm.cmd ci
@@ -76,3 +76,5 @@ npm.cmd run build
 자동화 테스트는 외부 서비스의 가짜 응답을 사용합니다. 실제 로그인·저장·Security Rules와 배포 환경의 검증은 별도로 수행합니다. 샘플 데이터로 일정 편집 화면만 확인하려면 개발 서버에서 `/tests/trip-editor.html`을 엽니다. 이 개발용 페이지는 제품 빌드에 포함되지 않습니다.
 
 GitHub Actions는 push와 Pull Request에서 테스트·빌드를 실행하도록 설정했습니다. 실행 결과는 저장소의 Actions에서 확인합니다.
+
+Firebase 권한·저장 검증은 Java 21 이상을 준비한 뒤 `frontend/`에서 `npm.cmd run test:firebase`로 실행합니다. 로컬 Auth·Firestore Emulator를 시작하고 테스트 후 종료합니다. 제품 화면의 로컬 가입·저장·재로그인 및 실패·충돌 재현 방법은 [Firebase 검증 기록](./docs/verification/firebase.md)에 정리했습니다. `npm.cmd run dev:emulator`는 `.env.local`을 변경하지 않는 별도의 demo 설정입니다.

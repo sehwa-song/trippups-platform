@@ -87,36 +87,122 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function tripTimestamp(value) {
+      return timestamp.date(int(value[0:4]), int(value[5:7]), int(value[8:10]));
+    }
+
     function tripDate(value) {
-      return value is string && value.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}|2100-[0-9]{2}-[0-9]{2}');
+      return value.matches('(20[0-9]{2}|2100)-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-9]))')
+        && (value[5:10] != '02-29' || (int(value[0:4]) % 4 == 0 && value[0:4] != '2100'));
     }
 
-    function validTripDay(days, index) {
-      return days.size() <= index || (
-        days[index] is map && days[index].keys().hasOnly(['visits'])
-        && days[index].visits is list && days[index].visits.size() <= 4
-      );
+    function validFestival(place, visitDate) {
+      let start = place.eventStart;
+      let end = place.eventEnd;
+      return start is timestamp && end is timestamp
+        && start.date() == start && end.date() == end
+        && start >= timestamp.date(2000, 1, 1) && end <= timestamp.date(2100, 12, 31)
+        && start <= visitDate && visitDate <= end;
     }
 
-    function validTrip(value) {
-      return value.keys().hasOnly(['title', 'region', 'startDate', 'endDate', 'budget', 'style', 'days', 'createdAt', 'updatedAt'])
-        && value.title is string && value.title.size() > 0 && value.title.size() <= 80
+    function validTripPlace(place, region, visitDate) {
+      let name = place.name;
+      let lat = place.latitude;
+      let lon = place.longitude;
+      // 아래에서 9개 필수 필드를 모두 직접 검사하므로 크기 검사로 추가 필드를 거절합니다.
+      return place.keys().size() == 9
+        && place.id.matches('[0-9]{1,24}')
+        && name is string && name.trim().size() > 0 && name.size() <= 500
+        && place.region == region && place.category.matches('nature|culture|food|festival|activity|local')
+        && place.address is string && place.address.size() <= 1000
+        && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180
+        && (lat != 0 || lon != 0)
+        && (place.category == 'festival' ? validFestival(place, visitDate)
+          : place.eventStart == null && place.eventEnd == null);
+    }
+
+    function validVisit(visit, region, visitDate) {
+      return visit.keys().size() == 3
+        && visit.reason is string && visit.reason.size() <= 2000
+        && visit.time.matches('([01][0-9]|2[0-3]):[0-5][0-9]')
+        && validTripPlace(visit.place, region, visitDate);
+    }
+
+    function dayIds(days, index) {
+      return days.size() > index ? days[index].ids : [];
+    }
+
+    function uniqueTripPlaces(days) {
+      let ids = dayIds(days, 0).concat(dayIds(days, 1)).concat(dayIds(days, 2))
+        .concat(dayIds(days, 3)).concat(dayIds(days, 4)).concat(dayIds(days, 5)).concat(dayIds(days, 6));
+      return ids.size() > 0 && ids.toSet().size() == ids.size();
+    }
+
+    function storedDayMatches(value, uid, tripId, index) {
+      let key = string(index);
+      return value.dayPlaceIds.size() <= index || (
+        value.dayPlaceIds[index].keys().hasOnly(['ids'])
+        && getAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId)/days/$(key)).data.placeIds == value.dayPlaceIds[index].ids
+        && getAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId)/days/$(key)).data.updatedAt == request.time);
+    }
+
+    // 날짜별 문서의 검증을 분리하여 1000-expression 한도 안에서 최대 28곳을 저장합니다.
+    function validTripMetadata(value, uid, tripId) {
+      let start = tripTimestamp(value.startDate);
+      let end = tripTimestamp(value.endDate);
+      return value.keys().hasOnly(['schemaVersion', 'title', 'region', 'startDate', 'endDate', 'budget', 'style', 'dayPlaceIds', 'createdAt', 'updatedAt'])
+        && value.schemaVersion == 2
+        && value.title is string && value.title.trim().size() > 0 && value.title.size() <= 80
         && value.region in ['서울', '인천', '대전', '대구', '광주', '부산', '울산', '세종', '경기', '강원', '충북', '충남', '경북', '경남', '전북', '전남', '제주']
         && tripDate(value.startDate) && tripDate(value.endDate)
         && value.budget is int && value.budget >= 0 && value.budget <= 100000000
         && value.style in ['relaxed', 'balanced', 'active']
-        && value.days is list && value.days.size() >= 1 && value.days.size() <= 7
-        && validTripDay(value.days, 0) && validTripDay(value.days, 1)
-        && validTripDay(value.days, 2) && validTripDay(value.days, 3)
-        && validTripDay(value.days, 4) && validTripDay(value.days, 5)
-        && validTripDay(value.days, 6)
+        && value.dayPlaceIds is list && value.dayPlaceIds.size() >= 1 && value.dayPlaceIds.size() <= 7
+        && (end - start).seconds() == (value.dayPlaceIds.size() - 1) * 86400
+        && uniqueTripPlaces(value.dayPlaceIds)
+        && storedDayMatches(value, uid, tripId, 0) && storedDayMatches(value, uid, tripId, 1)
+        && storedDayMatches(value, uid, tripId, 2) && storedDayMatches(value, uid, tripId, 3)
+        && storedDayMatches(value, uid, tripId, 4) && storedDayMatches(value, uid, tripId, 5)
+        && storedDayMatches(value, uid, tripId, 6)
+        && value.createdAt is timestamp && value.createdAt <= request.time
         && value.updatedAt == request.time;
+    }
+
+    function visitIds(visits) {
+      return visits.size() == 0 ? [] : visits.size() == 1 ? [visits[0].place.id]
+        : visits.size() == 2 ? [visits[0].place.id, visits[1].place.id]
+        : visits.size() == 3 ? [visits[0].place.id, visits[1].place.id, visits[2].place.id]
+        : [visits[0].place.id, visits[1].place.id, visits[2].place.id, visits[3].place.id];
+    }
+
+    function validDayDocument(value, trip, index) {
+      let visitDate = tripTimestamp(trip.startDate) + duration.value(index, 'd');
+      let visits = value.visits;
+      let count = visits.size();
+      let region = trip.region;
+      return value.keys().size() == 4
+        && trip.schemaVersion == 2 && index >= 0 && index < trip.dayPlaceIds.size()
+        && value.index == index && value.updatedAt == request.time && trip.updatedAt == request.time
+        && visits is list && count <= 4
+        && value.placeIds == trip.dayPlaceIds[index].ids && value.placeIds == visitIds(visits)
+        && (count < 1 || validVisit(visits[0], region, visitDate))
+        && (count < 2 || validVisit(visits[1], region, visitDate))
+        && (count < 3 || validVisit(visits[2], region, visitDate))
+        && (count < 4 || validVisit(visits[3], region, visitDate));
     }
 
     match /users/{uid}/trips/{tripId} {
       allow get, list, delete: if owner(uid);
-      allow create: if owner(uid) && request.resource.data.createdAt == request.time && validTrip(request.resource.data);
-      allow update: if owner(uid) && request.resource.data.createdAt == resource.data.createdAt && validTrip(request.resource.data);
+      allow create: if owner(uid) && request.resource.data.createdAt == request.time && validTripMetadata(request.resource.data, uid, tripId);
+      allow update: if owner(uid) && request.resource.data.createdAt == resource.data.createdAt && validTripMetadata(request.resource.data, uid, tripId);
+      match /days/{dayId} {
+        allow read: if owner(uid) && exists(/databases/$(database)/documents/users/$(uid)/trips/$(tripId));
+        allow create, update: if owner(uid) && dayId.matches('[0-6]')
+          && validDayDocument(request.resource.data,
+            getAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId)).data, int(dayId));
+        allow delete: if owner(uid) && (!existsAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId))
+          || (dayId.matches('[0-6]') && int(dayId) >= getAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId)).data.dayPlaceIds.size()));
+      }
     }
 
     match /{document=**} {

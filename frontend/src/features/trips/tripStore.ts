@@ -1,4 +1,5 @@
-import { collection, doc, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore'
+import { collection, doc, getDocsFromServer, onSnapshot, orderBy, query, runTransaction, serverTimestamp, writeBatch, Timestamp,
+  type DocumentData, type DocumentReference } from 'firebase/firestore'
 import { travelDb } from '../travel/firebaseClient'
 import type { TripDraft } from './plans'
 import { validateTripDraft } from './tripDraftBuilder'
@@ -20,14 +21,60 @@ function validTrip(trip: SavedTrip) {
 }
 
 export function watchTrips(uid: string, onTrips: (trips: SavedTrip[], unreadable: boolean) => void, onError: () => void) {
-  return onSnapshot(query(tripsCollection(uid), orderBy('updatedAt', 'desc')), { includeMetadataChanges: true }, (result) => {
+  let active = true
+  let generation = 0
+  const stop = onSnapshot(query(tripsCollection(uid), orderBy('updatedAt', 'desc')), { includeMetadataChanges: true }, async (result) => {
+    const current = ++generation
     if (!result.metadata.fromCache && !result.metadata.hasPendingWrites) {
-      const trips = result.docs
-        .map((item) => ({ ...(item.data() as Omit<SavedTrip, 'id'>), id: item.id }))
-        .filter(validTrip)
-      onTrips(trips, trips.length !== result.size)
+      try {
+        const loaded = await Promise.all(result.docs.map(async item => {
+          const data = item.data()
+          if (data.schemaVersion !== 2) {
+            const legacy = { ...data, id: item.id } as SavedTrip
+            return validTrip(legacy) ? legacy : null
+          }
+          const snapshots = await getDocsFromServer(collection(item.ref, 'days'))
+          const days = snapshots.docs.sort((a, b) => Number(a.id) - Number(b.id))
+          if (!Array.isArray(data.dayPlaceIds) || days.length !== data.dayPlaceIds.length
+            || days.some((day, index) => day.id !== String(index) || day.data().index !== index
+              || !(day.data().updatedAt instanceof Timestamp) || !day.data().updatedAt.isEqual(data.updatedAt)
+              || JSON.stringify(day.data().placeIds) !== JSON.stringify(data.dayPlaceIds[index]?.ids))) return null
+          const { schemaVersion, dayPlaceIds, ...settings } = data
+          const trip = { ...settings, id: item.id, days: days.map(day => ({ visits: day.data().visits.map((visit: TripDraft['days'][number]['visits'][number]) => ({
+            ...visit, place: { ...visit.place, eventStart: readEventDate(visit.place.eventStart), eventEnd: readEventDate(visit.place.eventEnd) },
+          })) })) } as SavedTrip
+          return validTrip(trip) ? trip : null
+        }))
+        if (active && current === generation) {
+          const trips = loaded.filter((trip): trip is SavedTrip => trip !== null)
+          onTrips(trips, trips.length !== result.size)
+        }
+      } catch {
+        if (active && current === generation) onError()
+      }
     }
   }, onError)
+  return () => { active = false; generation++; stop() }
+}
+
+type TripWriter = { set(reference: DocumentReference, data: DocumentData): unknown; delete(reference: DocumentReference): unknown }
+
+function readEventDate(value: unknown): string | null {
+  if (value === null) return null
+  return value instanceof Timestamp ? value.toDate().toISOString().slice(0, 10) : String(value)
+}
+
+function writeTrip(writer: TripWriter, reference: DocumentReference, draft: TripDraft, createdAt: unknown) {
+  const { title, region, startDate, endDate, budget, style, days } = draft
+  writer.set(reference, { schemaVersion: 2, title, region, startDate, endDate, budget, style,
+    dayPlaceIds: days.map(day => ({ ids: day.visits.map(visit => visit.place.id) })), createdAt, updatedAt: serverTimestamp() })
+  days.forEach((day, index) => writer.set(doc(reference, 'days', String(index)), {
+    index, visits: day.visits.map(visit => ({ ...visit, place: { ...visit.place,
+      eventStart: visit.place.eventStart === null ? null : Timestamp.fromDate(new Date(`${visit.place.eventStart}T00:00:00Z`)),
+      eventEnd: visit.place.eventEnd === null ? null : Timestamp.fromDate(new Date(`${visit.place.eventEnd}T00:00:00Z`)),
+    } })), placeIds: day.visits.map(visit => visit.place.id), updatedAt: serverTimestamp(),
+  }))
+  for (let index = days.length; index < 7; index++) writer.delete(doc(reference, 'days', String(index)))
 }
 
 export async function saveTrip(uid: string, draft: TripDraft, previous: SavedTrip | null) {
@@ -36,7 +83,9 @@ export async function saveTrip(uid: string, draft: TripDraft, previous: SavedTri
   const collection = tripsCollection(uid)
   if (!previous) {
     const reference = doc(collection)
-    await setDoc(reference, { ...draft, createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
+    const batch = writeBatch(travelDb!)
+    writeTrip(batch, reference, draft, serverTimestamp())
+    await batch.commit()
     return reference.id
   }
   await editSavedTrip(uid, previous, draft)
@@ -56,7 +105,10 @@ async function editSavedTrip(uid: string, previous: SavedTrip, draft: TripDraft 
     if (!updatedAt?.isEqual(previous.updatedAt)) {
       throw new Error('다른 화면에서 일정이 변경됐습니다. 저장 목록에서 일정을 다시 열어 주세요.')
     }
-    if (draft) transaction.update(reference, { ...draft, updatedAt: serverTimestamp() })
-    else transaction.delete(reference)
+    if (draft) writeTrip(transaction, reference, draft, previous.createdAt)
+    else {
+      transaction.delete(reference)
+      for (let index = 0; index < 7; index++) transaction.delete(doc(reference, 'days', String(index)))
+    }
   })
 }

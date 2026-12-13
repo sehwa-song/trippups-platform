@@ -11,7 +11,8 @@ const input = () => ({ settings, travelInterests: ['culture'], savedIds: ['1'] }
 
 test('Adapter converts domain input into authenticated API request and validates the response', async () => {
   let request
-  const adapter = new HttpPlanAdapter(async (url, options) => {
+  const adapter = new HttpPlanAdapter(async function (url, options) {
+    assert.equal(this, globalThis, 'Native browser fetch must keep its global receiver')
     request = { url, ...options }
     return Response.json(result())
   })
