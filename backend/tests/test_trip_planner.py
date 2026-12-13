@@ -93,3 +93,30 @@ class TripPlannerTests(unittest.TestCase):
         self.authorize()
         with patch.dict("os.environ", {"TOUR_API_SERVICE_KEY": ""}):
             self.assertEqual(self.client.post("/api/trips/plan", json=self.request).status_code, 503)
+
+    def test_style_strategies_change_priorities_and_visit_density(self):
+        rows = [tour_row(index, "127.001") for index in range(1, 7)]
+        for style, first_id, count, first_time in (
+            ("relaxed", "2", 2, "10:30"), ("balanced", "1", 3, "09:30"), ("active", "1", 4, "09:00"),
+        ):
+            with self.subTest(style=style):
+                request = PlanRequest(**(self.request | {
+                    "style": style, "savedIds": [], "travelInterests": [], "budget": 300_000,
+                }))
+                places = [recommended_place(row, "activity" if index == 0 else "culture", request)
+                          for index, row in enumerate(rows)]
+                plan = make_plan(request, places)
+                self.assertEqual(plan.days[0].visits[0].place.id, first_id)
+                self.assertEqual(len(plan.days[0].visits), count)
+                self.assertEqual(plan.days[0].visits[0].time, first_time)
+
+    def test_budget_limit_and_saved_priority_are_shared_by_all_strategies(self):
+        for style in ("relaxed", "balanced", "active"):
+            with self.subTest(style=style):
+                request = PlanRequest(**(self.request | {
+                    "style": style, "savedIds": ["6"], "travelInterests": [], "budget": 1,
+                }))
+                places = [recommended_place(tour_row(index), "culture", request) for index in range(1, 7)]
+                plan = make_plan(request, places)
+                self.assertEqual(plan.days[0].visits[0].place.id, "6")
+                self.assertTrue(all(len(day.visits) <= 2 for day in plan.days))

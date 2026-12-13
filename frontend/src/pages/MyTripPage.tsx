@@ -5,7 +5,9 @@ import { useAuth } from '../features/auth/AuthProvider'
 import { useProfile } from '../features/profile/ProfileProvider'
 import { useTravelChoices } from '../features/travel/choices'
 import { travelCategories } from '../features/travel/destinations'
-import { dayCount, requestTripPlan, tripRegions, tripStyles, type Recommendation, type TripDraft, type TripSettings, type TripStyle } from '../features/trips/plans'
+import { tripRegions, tripStyles, type Recommendation, type TripDraft, type TripSettings, type TripStyle } from '../features/trips/plans'
+import { travelPlanning } from '../features/trips/travelPlanningFacade'
+import { validateTripSettings } from '../features/trips/tripDraftBuilder'
 import { deleteTrip, saveTrip, watchTrips, type SavedTrip } from '../features/trips/tripStore'
 import TripSchedule from './TripSchedule'
 import './TravelPages.css'
@@ -79,9 +81,10 @@ function TripWorkspace({ user }: { user: User }) {
 
   async function fetchRecommendations(values: TripSettings, replaceSchedule: boolean) {
     if (busy || personalizedLoading) return
-    const count = dayCount(values)
-    if (!Number.isInteger(count) || count < 1 || count > 7) {
-      setError('시작일과 종료일을 확인해 주세요. 최대 7일 일정을 만들 수 있습니다.')
+    try {
+      validateTripSettings(values)
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : '여행 조건을 확인해 주세요.')
       return
     }
     const controller = new AbortController()
@@ -90,17 +93,13 @@ function TripWorkspace({ user }: { user: User }) {
     setError('')
     setMessage('')
     try {
-      const savedIds = choices.filter(({ decision, destination }) => decision === 'interested' && destination.region === values.region)
-        .sort((first, second) => (second.updatedAt?.toMillis() ?? 0) - (first.updatedAt?.toMillis() ?? 0))
-        .slice(0, 12)
-        .map(({ destination }) => destination.id)
-      const result = await requestTripPlan(user, values, profile?.travelInterests ?? [], savedIds, controller.signal)
+      const result = await travelPlanning.prepare(user, values, profile?.travelInterests ?? [], choices, controller.signal, draft?.title)
       if (controller.signal.aborted) return
       setRecommendations(result.recommendations)
-      if (replaceSchedule && result.days.some(({ visits }) => visits.length)) {
+      if (replaceSchedule && result.draft) {
         setEdit({
           base: edit?.base ?? selected,
-          draft: { ...values, title: draft?.title ?? `${values.region} ${count}일 여행`, days: result.days },
+          draft: result.draft,
         })
       }
       setMessage(result.recommendations.length

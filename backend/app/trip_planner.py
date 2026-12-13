@@ -9,22 +9,13 @@ from pydantic import BaseModel, Field, StringConstraints, field_validator, model
 
 from app.destinations import CATEGORIES, REGIONS, DestinationCategory, normalize_destination, service_key, text, tour_items
 from app.firebase_auth import AuthenticatedUser, require_user
+from app.planning_strategies import TRAVEL_STRATEGIES
 
 router = APIRouter(prefix="/api/trips", tags=["내 여행"])
 
 TravelStyle = Literal["relaxed", "balanced", "active"]
 ContentId = Annotated[str, StringConstraints(pattern=r"^[0-9]{1,24}$")]
 REGION_CODES = {name: code for code, name in REGIONS.items()}
-STYLE_CATEGORIES = {
-    "relaxed": {"nature", "culture"},
-    "balanced": set(),
-    "active": {"activity", "local"},
-}
-VISIT_TIMES = {
-    "relaxed": ("10:30", "15:00"),
-    "balanced": ("09:30", "12:30", "15:30"),
-    "active": ("09:00", "11:30", "14:00", "16:30"),
-}
 DETAIL_CATEGORIES = {
     "12": "local", "14": "culture", "25": "local", "28": "activity", "39": "food",
 }
@@ -120,21 +111,21 @@ def distance_km(first: TripPlace, second: TripPlace) -> float:
 
 def make_plan(request: PlanRequest, places: list[TripPlace]) -> PlanResponse:
     interests, saved = set(request.travelInterests), set(request.savedIds)
-    style_categories = STYLE_CATEGORIES[request.style]
+    strategy = TRAVEL_STRATEGIES[request.style]
     count = (request.endDate - request.startDate).days + 1
     # 예산은 가격 추정 대신 일정 밀도와 거리 우선순위에만 반영합니다.
     compact = 0 < request.budget < 60_000 * count
-    times = VISIT_TIMES[request.style][:2] if compact else VISIT_TIMES[request.style]
+    times = strategy.visit_times()[:2] if compact else strategy.visit_times()
 
     def priority(place: TripPlace) -> int:
-        return 8 * (place.id in saved) + 4 * (place.category in interests) + 2 * (place.category in style_categories)
+        return 8 * (place.id in saved) + 4 * (place.category in interests) + strategy.category_bonus(place.category)
 
     def reason(place: TripPlace) -> str:
         if place.id in saved:
             return "관심 여행지로 저장한 장소입니다."
         if place.category in interests:
             return f"선호 카테고리인 {CATEGORIES[place.category][0]}에 해당합니다."
-        if place.category in style_categories:
+        if strategy.category_bonus(place.category):
             return "선택한 여행 스타일과 어울리는 카테고리입니다."
         if place.category == "festival":
             return "여행 기간과 공식 개최 일정이 겹치는 축제입니다."

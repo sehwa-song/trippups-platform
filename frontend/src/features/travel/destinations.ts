@@ -1,3 +1,5 @@
+import { CachedDestinationGateway, HttpDestinationGateway } from './destinationGateway'
+
 export const travelCategories = {
   nature: '자연·관광 명소',
   culture: '역사·문화',
@@ -23,25 +25,14 @@ export type Destination = {
   tags: string[]
 }
 
-type DestinationPage = { items: Destination[]; nextPage: number | null }
-
-async function fetchTourism<T>(url: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(url, { signal })
-  if (!response.ok) {
-    const error = await response.json().catch(() => null)
-    throw new Error(typeof error?.detail === 'string' ? error.detail : '여행지 정보를 불러오지 못했습니다.')
-  }
-  return response.json()
-}
+const destinationGateway = new CachedDestinationGateway(new HttpDestinationGateway())
 
 export function listDestinations(page: number, categories: readonly TravelCategory[], signal: AbortSignal) {
-  const query = new URLSearchParams({ page: String(page) })
-  categories.forEach((category) => query.append('category', category))
-  return fetchTourism<DestinationPage>(`/api/destinations?${query}`, signal)
+  return destinationGateway.list(page, categories, signal)
 }
 
 export function describeDestination(id: string, signal: AbortSignal) {
-  return fetchTourism<{ description: string }>(`/api/destinations/${encodeURIComponent(id)}`, signal)
+  return destinationGateway.describe(id, signal)
 }
 
 export function destinationMapUrl(destination: Pick<Destination, 'latitude' | 'longitude' | 'address' | 'name'>) {

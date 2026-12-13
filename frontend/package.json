@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.json && vite build"
+    "build": "tsc -p tsconfig.json && vite build",
+    "test": "node --import ./tests/register-typescript.mjs --test tests/*.test.mjs"
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.3",

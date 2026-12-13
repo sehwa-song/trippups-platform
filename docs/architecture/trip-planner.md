@@ -1,6 +1,6 @@
 # 맞춤 여행 추천과 일정 관리
 
-기존 홈에는 내 여행 소개 카드가 있으며 연결된 페이지는 없다. 탐색 화면은 전국문화축제 데이터와 지도를 사용한다. 스와이프가 사용하는 한국관광공사 TourAPI 여행지에는 콘텐츠 ID, 카테고리, 지역, 주소, 좌표가 있다. 여행 계획은 TourAPI 연동과 좌표 정규화 코드를 재사용한다. [한국관광공사 국문 관광정보 서비스](https://www.data.go.kr/data/15101578/openapi.do)
+홈의 내 여행 카드는 로그인 보호 경로 `/trips`로 연결된다. 탐색 화면은 전국문화축제 데이터와 지도를 사용한다. 스와이프가 사용하는 한국관광공사 TourAPI 여행지에는 콘텐츠 ID, 카테고리, 지역, 주소, 좌표가 있다. 여행 계획은 TourAPI 연동과 좌표 정규화 코드를 재사용한다. [한국관광공사 국문 관광정보 서비스](https://www.data.go.kr/data/15101578/openapi.do)
 
 `AuthProvider`가 로그인 상태를 제공한다. `ProfileProvider`는 `users/{uid}.travelInterests`를 읽고, 이 필드는 프로필 최초 생성 시 기존 `travelPreferences/main` 값으로 채워질 수 있다. 관심 여행지는 `travelChoices`의 `interested` 상태만 사용한다.
 
@@ -47,8 +47,14 @@ sequenceDiagram
 - Firestore 문서는 여행명, 지역, 날짜 범위, 예산, 스타일, 날짜별 방문 목록, 서버 타임스탬프를 보관한다. 장소 이름과 좌표는 저장한 시점의 공식 출처 정보를 유지한다. 같은 문서의 동시 수정은 서버에서 저장 버전을 비교해 감지한다.
 - 운영 반영은 기존 운영 규칙과 비교 후 일정 규칙을 병합하고 기본 데이터베이스에 적용하는 과정이 필요하다.
 
+## 패턴 적용 후 책임
+
+`MyTripPage`는 `TravelPlanningFacade.prepare`에 설정·취향·관심 이력을 전달한다. Facade는 관심 ID 선택, `HttpPlanAdapter`의 인증·응답 변환, `TripDraftBuilder`의 초안 조립을 연결한다. 백엔드 `make_plan`은 `TravelStrategy`에 스타일별 보너스 점수와 방문 시각을 위임한다.
+
+`TripSchedule`는 편집 명령을 `TripEditor`에 전달한다. `TripDocument`가 공통 규칙으로 검증한 후 `TripHistory`에 Memento를 보관하고 구독 화면에 알린다. 실행 취소·다시 실행은 로컬 편집 상태에만 적용된다. 저장·삭제와 버전 충돌 감지는 기존 Firestore 트랜잭션을 사용한다. 자세한 역할·구조도는 [패턴 기록](../design-patterns/index.md)을 참고한다.
+
 ## 실행과 검증
 
 - `POST /api/trips/plan` 요청에는 Firebase ID 토큰을 Bearer 헤더에 담는다. 본문은 `region`, `startDate`, `endDate`, `budget`, `style`, `travelInterests`, `savedIds`를 사용한다. 응답은 `days`와 `recommendations`를 반환한다. 인증 누락은 401, 입력 오류는 422, 관광 API 키 누락은 503을 반환한다.
 - 실제 여행지를 조회하려면 공공데이터포털의 국문 관광정보 서비스 이용 승인을 받은 후 백엔드 `.env`에 `TOUR_API_SERVICE_KEY`를 설정한다. TourAPI 사용 비용은 무료이며, 이 구현은 외부 생성형 AI API를 호출하지 않는다. [공공데이터포털 TourAPI](https://www.data.go.kr/data/15101578/openapi.do)
-- 백엔드는 `backend/`에서 `python -m unittest discover -s tests -v`, 프런트엔드는 `frontend/`에서 `npm.cmd run build`를 실행한다.
+- 백엔드는 `backend/`에서 `python -m unittest discover -s tests -v`, 프런트엔드는 `frontend/`에서 `npm.cmd test`와 `npm.cmd run build`를 실행한다. 샘플 편집 화면과 실제 서비스 검증의 차이는 [검증 기록](../verification/design-patterns.md)에 정리했다.

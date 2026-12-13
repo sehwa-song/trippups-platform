@@ -50,3 +50,29 @@ python -m venv .venv
 | `GET /api/destinations/{id}` | TourAPI 콘텐츠 ID로 `description`을 조회합니다. |
 
 목록 카테고리 값은 `nature`, `culture`, `food`, `festival`, `activity`, `local`입니다. TourAPI 키가 없거나 활용 승인이 필요하면 API가 HTTP 503과 설정 안내를 반환합니다.
+
+## 내 여행과 디자인 패턴
+
+로그인 후 `/trips`에서 지역·기간·예산·스타일을 입력해 일정을 만들고 저장·수정·삭제합니다. 일정 편집은 장소·순서·시각·이름 변경의 실행 취소와 다시 실행을 지원합니다. 이력은 현재 편집 세션에 최대 50개를 보관하며 저장·다른 일정 열기·재생성 시 초기화합니다.
+
+실제 기능에 적용한 패턴은 Strategy, Adapter, Facade, Builder, Command, Memento, Observer, Proxy의 8종입니다. [패턴별 구조·코드와 선택 이유](./docs/design-patterns/index.md), [검증 결과와 다음 단계](./docs/verification/design-patterns.md)를 참고합니다.
+
+## 테스트와 빌드
+
+프런트엔드는 Node.js 24 이상을 사용합니다. `frontend/`에서 실행합니다.
+
+```powershell
+npm.cmd ci
+npm.cmd test
+npm.cmd run build
+```
+
+백엔드는 가상환경과 의존성을 준비한 후 `backend/`에서 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+자동화 테스트는 외부 서비스의 가짜 응답을 사용합니다. 실제 로그인·저장·Security Rules와 배포 환경의 검증은 별도로 수행합니다. 샘플 데이터로 일정 편집 화면만 확인하려면 개발 서버에서 `/tests/trip-editor.html`을 엽니다. 이 개발용 페이지는 제품 빌드에 포함되지 않습니다.
+
+GitHub Actions는 push와 Pull Request에서 테스트·빌드를 실행하도록 설정했습니다. 실행 결과는 저장소의 Actions에서 확인합니다.

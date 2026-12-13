@@ -1,7 +1,7 @@
 import { collection, doc, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore'
 import { travelDb } from '../travel/firebaseClient'
-import { categoryOptions } from '../travel/destinations'
-import { canVisitOn, dateForDay, dayCount, type TripDraft, type TripVisit } from './plans'
+import type { TripDraft } from './plans'
+import { validateTripDraft } from './tripDraftBuilder'
 
 export type SavedTrip = TripDraft & { id: string; createdAt: Timestamp; updatedAt: Timestamp }
 
@@ -10,32 +10,13 @@ function tripsCollection(uid: string) {
   return collection(travelDb, 'users', uid, 'trips')
 }
 
-function isDate(value: string) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && Number.isFinite(Date.parse(value)) && dateForDay(value, 0) === value
-}
-
-function validVisit(visit: TripVisit, region: string, date: string) {
-  if (!visit?.place) return false
-  const { place } = visit
-  return typeof place.id === 'string' && /^[0-9]{1,24}$/.test(place.id)
-    && typeof place.name === 'string' && typeof place.address === 'string'
-    && place.region === region && categoryOptions.includes(place.category)
-    && Number.isFinite(place.latitude) && Math.abs(place.latitude) <= 90
-    && Number.isFinite(place.longitude) && Math.abs(place.longitude) <= 180
-    && (place.latitude !== 0 || place.longitude !== 0)
-    && (place.category === 'festival' ? place.eventStart !== null && place.eventEnd !== null
-      && isDate(place.eventStart) && isDate(place.eventEnd) && canVisitOn(visit, date)
-      : place.eventStart === null && place.eventEnd === null)
-    && typeof visit.reason === 'string' && typeof visit.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(visit.time)
-}
-
 function validTrip(trip: SavedTrip) {
-  return isDate(trip.startDate) && isDate(trip.endDate)
-    && trip.createdAt instanceof Timestamp && trip.updatedAt instanceof Timestamp
-    && Array.isArray(trip.days) && trip.days.length === dayCount(trip)
-    && trip.days.every((day, offset) => Array.isArray(day?.visits)
-      && day.visits.every((visit) => validVisit(visit, trip.region, dateForDay(trip.startDate, offset))))
+  try {
+    validateTripDraft(trip)
+    return trip.createdAt instanceof Timestamp && trip.updatedAt instanceof Timestamp
+  } catch {
+    return false
+  }
 }
 
 export function watchTrips(uid: string, onTrips: (trips: SavedTrip[], unreadable: boolean) => void, onError: () => void) {
@@ -50,6 +31,8 @@ export function watchTrips(uid: string, onTrips: (trips: SavedTrip[], unreadable
 }
 
 export async function saveTrip(uid: string, draft: TripDraft, previous: SavedTrip | null) {
+  validateTripDraft(draft)
+  if (!draft.days.some(({ visits }) => visits.length)) throw new Error('방문 장소를 한 곳 이상 입력해 주세요.')
   const collection = tripsCollection(uid)
   if (!previous) {
     const reference = doc(collection)

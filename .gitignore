@@ -15,3 +15,9 @@ service-account*.json
 *-firebase-adminsdk-*.json
 *.pem
 *.key
+
+.env
+backend/.env
+
+# 문서 분석 등 로컬 작업의 임시 파일
+/tmp/

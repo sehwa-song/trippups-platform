@@ -1,24 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { destinationMapUrl, travelCategories } from '../features/travel/destinations'
-import { canVisitOn, dateForDay, nextVisitTime, type Recommendation, type TripDraft, type TripVisit } from '../features/trips/plans'
+import { canVisitOn, dateForDay, type Recommendation, type TripDraft, type TripVisit } from '../features/trips/plans'
+import { AddVisitCommand, ChangeVisitTimeCommand, MoveVisitCommand, RemoveVisitCommand, RenameTripCommand, type TripCommand } from '../features/trips/tripCommands'
+import { TripEditor } from '../features/trips/tripEditor'
 
-function TripDayEditor({ date, number, visits, recommendations, disabled, onChange }: {
+function TripDayEditor({ date, number, visits, recommendations, disabled, onCommand }: {
   date: string
   number: number
   visits: TripVisit[]
   recommendations: Recommendation[]
   disabled: boolean
-  onChange: (visits: TripVisit[]) => void
+  onCommand: (command: TripCommand) => boolean
 }) {
   const [candidateId, setCandidateId] = useState('')
   const candidate = recommendations.find(({ place }) => place.id === candidateId)
-
-  function move(from: number, to: number) {
-    const reordered = [...visits]
-    const [visit] = reordered.splice(from, 1)
-    reordered.splice(to, 0, visit)
-    onChange(reordered.map((item, index) => ({ ...item, time: visits[index].time })))
-  }
 
   return (
     <section className="trip-day">
@@ -32,7 +27,7 @@ function TripDayEditor({ date, number, visits, recommendations, disabled, onChan
               <input aria-label={`${visit.place.name} 방문 시각`} type="time" value={visit.time}
                 onChange={(event) => {
                   const time = event.target.value
-                  if (time) onChange(visits.map((item, position) => position === index ? { ...item, time } : item))
+                  if (time) onCommand(new ChangeVisitTimeCommand(number - 1, visit.place.id, time))
                 }} />
             </label>
             <div className="trip-place">
@@ -44,11 +39,11 @@ function TripDayEditor({ date, number, visits, recommendations, disabled, onChan
             </div>
             <div className="trip-visit-actions">
               <button className="travel-button" type="button" disabled={index === 0}
-                aria-label={`${visit.place.name} 앞 순서로 이동`} onClick={() => move(index, index - 1)}>위로</button>
+                aria-label={`${visit.place.name} 앞 순서로 이동`} onClick={() => onCommand(new MoveVisitCommand(number - 1, visit.place.id, -1))}>위로</button>
               <button className="travel-button" type="button" disabled={index === visits.length - 1}
-                aria-label={`${visit.place.name} 뒤 순서로 이동`} onClick={() => move(index, index + 1)}>아래로</button>
+                aria-label={`${visit.place.name} 뒤 순서로 이동`} onClick={() => onCommand(new MoveVisitCommand(number - 1, visit.place.id, 1))}>아래로</button>
               <button className="travel-button" type="button" aria-label={`${visit.place.name} 일정에서 제거`}
-                onClick={() => onChange(visits.filter((_, position) => position !== index))}>제거</button>
+                onClick={() => onCommand(new RemoveVisitCommand(number - 1, visit.place.id))}>제거</button>
             </div>
           </li>
         ))}
@@ -64,8 +59,7 @@ function TripDayEditor({ date, number, visits, recommendations, disabled, onChan
           </label>
           <button className="travel-button" type="button" disabled={!candidate || disabled} onClick={() => {
             if (!candidate) return
-            onChange([...visits, { ...candidate, time: nextVisitTime(visits) }])
-            setCandidateId('')
+            if (onCommand(new AddVisitCommand(number - 1, candidate))) setCandidateId('')
           }}>장소 추가</button>
         </div>
       )}
@@ -79,20 +73,51 @@ export default function TripSchedule({ draft, recommendations, disabled, onChang
   disabled: boolean
   onChange: (draft: TripDraft) => void
 }) {
-  const visitIds = new Set(draft.days.flatMap(({ visits }) => visits.map(({ place }) => place.id)))
+  const [editor] = useState(() => new TripEditor(draft))
+  const snapshot = useSyncExternalStore(editor.subscribe, editor.getSnapshot)
+  const [error, setError] = useState('')
+  const current = snapshot.draft
+
+  useEffect(() => {
+    if (draft !== editor.getSnapshot().draft) {
+      editor.reset(draft)
+      setError('')
+    }
+  }, [draft, editor])
+
+  function apply(action: () => void) {
+    if (disabled) return false
+    try {
+      action()
+      setError('')
+      onChange(editor.getSnapshot().draft)
+      return true
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : '일정을 변경하지 못했습니다.')
+      return false
+    }
+  }
+
+  const visitIds = new Set(current.days.flatMap(({ visits }) => visits.map(({ place }) => place.id)))
   const available = recommendations.filter(({ place }) => !visitIds.has(place.id))
 
   return (
     <fieldset className="trip-schedule" disabled={disabled}>
+      <div className="trip-actions" aria-label="일정 편집 이력">
+        <button className="travel-button" type="button" disabled={!snapshot.canUndo} onClick={() => apply(() => editor.undo())}>실행 취소</button>
+        <button className="travel-button" type="button" disabled={!snapshot.canRedo} onClick={() => apply(() => editor.redo())}>다시 실행</button>
+        {snapshot.lastAction && <span role="status">{snapshot.lastAction}</span>}
+      </div>
+      {error && <p role="alert">{error}</p>}
       <label>
         <span>여행 이름</span>
-        <input value={draft.title} maxLength={80} onChange={(event) => onChange({ ...draft, title: event.target.value })} />
+        <input value={current.title} maxLength={80} onChange={(event) => apply(() => editor.execute(new RenameTripCommand(event.target.value)))} />
       </label>
-      {draft.days.map(({ visits }, index) => {
-        const date = dateForDay(draft.startDate, index)
+      {current.days.map(({ visits }, index) => {
+        const date = dateForDay(current.startDate, index)
         return <TripDayEditor key={date} date={date} number={index + 1} visits={visits} disabled={disabled}
           recommendations={available.filter((item) => canVisitOn(item, date))}
-          onChange={(next) => onChange({ ...draft, days: draft.days.map((day, dayIndex) => dayIndex === index ? { visits: next } : day) })} />
+          onCommand={(command) => apply(() => editor.execute(command))} />
       })}
     </fieldset>
   )
