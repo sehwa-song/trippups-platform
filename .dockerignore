@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/dist
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/service-account*.json
+**/*firebase-adminsdk*.json
+**/*-debug.log
+tmp
+deploy/secrets

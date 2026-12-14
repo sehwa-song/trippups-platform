@@ -1,4 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import TravelSelect from '../components/ui/TravelSelect'
+import TravelCheckbox from '../components/ui/TravelCheckbox'
 import { useAuth } from '../features/auth/AuthProvider'
 import { useProfile } from '../features/profile/ProfileProvider'
 import { prepareProfilePhoto } from '../features/profile/profilePhoto'
@@ -92,9 +94,7 @@ function ProfileEditor({ profile, email }: { profile: UserProfile; email: string
           </label>
           <label className="account-field">
             <span>선호 언어</span>
-            <select name="preferredLanguage" value={draft.preferredLanguage} onChange={(event) => edit({ preferredLanguage: event.target.value as ProfileLanguage })}>
-              {Object.entries(profileLanguages).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-            </select>
+            <TravelSelect label="선호 언어" name="preferredLanguage" value={draft.preferredLanguage} onChange={value => edit({ preferredLanguage: value as ProfileLanguage })} options={Object.entries(profileLanguages).map(([value,label])=>({value,label}))} />
           </label>
           <label className="account-field account-field-wide">
             <span>자기소개</span>
@@ -106,9 +106,9 @@ function ProfileEditor({ profile, email }: { profile: UserProfile; email: string
           <h2 id="account-interests-title">여행 취향</h2>
           <div className="travel-category-options" role="group" aria-labelledby="account-interests-title">
             {categoryOptions.map((category) => (
-              <button key={category} type="button" aria-pressed={draft.travelInterests.includes(category)} onClick={() => toggleInterest(category)}>
+              <TravelCheckbox key={category} checked={draft.travelInterests.includes(category)} onChange={() => toggleInterest(category)}>
                 {travelCategories[category]}
-              </button>
+              </TravelCheckbox>
             ))}
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function AccountPage() {
       <div className="travel-shell account-shell">
         <header className="travel-heading">
           <div>
-            <h1 id="account-title">내 프로필</h1>
+            <span className="page-eyebrow">THIS IS MY KIND OF TRAVEL</span><h1 id="account-title">내 프로필</h1>
             <p>닉네임과 여행 취향을 관리할 수 있습니다.</p>
           </div>
         </header>

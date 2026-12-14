@@ -113,3 +113,33 @@ test('Legacy inline schedules remain readable and migrate atomically on the next
     assert.equal(migrated.days[0].visits[0].place.id, '1')
   } finally { await env.cleanup() }
 })
+
+test('Real mate storage persists private contact, updates, rejects stale edits and deletes atomically', async () => {
+  const mates = await import('../../src/features/mates/mateStore.ts')
+  const draft = { title: '제주 노을 여행', displayName: '검증 여행자', description: '함께 걸어요.', region: '제주', startDate: '2099-12-01', endDate: '2099-12-03', style: 'relaxed', interests: ['nature'] }
+  const id = await mates.saveMatePost(owner.uid, draft, 'contact@example.test', null)
+  const read = async () => ({ ...(await getDocFromServer(doc(db, 'matePosts', id))).data(), id })
+  const saved = await read()
+  assert.equal(await mates.readMateContact(id), 'contact@example.test')
+  assert.equal('email' in saved, false)
+  const watched = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { stop(); reject(new Error('Mate snapshot timed out')) }, 10000)
+    const stop = mates.watchMatePosts((items, unreadable) => { if (items.some(p => p.id === id)) { clearTimeout(timer); stop(); resolve({ items, unreadable }) } }, () => { clearTimeout(timer); stop(); reject(new Error('Mate listener failed')) })
+  })
+  assert.equal(watched.unreadable, false)
+  await signOut(auth); await signInWithEmailAndPassword(auth, email, password)
+  assert.equal((await read()).title, draft.title)
+  await mates.saveMatePost(owner.uid, { ...draft, title: '함께하는 제주' }, 'updated@example.test', saved)
+  await assert.rejects(mates.saveMatePost(owner.uid, draft, 'old@example.test', saved), /다른 화면/)
+  await assert.rejects(mates.changeMateStatus(owner.uid, saved, true), /다른 화면/)
+  assert.equal(await mates.readMateContact(id), 'updated@example.test')
+  await mates.changeMateStatus(owner.uid, await read())
+  assert.equal((await read()).status, 'closed')
+  await mates.changeMateStatus(owner.uid, await read())
+  assert.equal((await read()).status, 'open')
+  await mates.changeMateStatus(owner.uid, await read(), true)
+  assert.equal((await getDocFromServer(doc(db, 'matePosts', id))).exists(), false)
+  const env = await initializeTestEnvironment({ projectId, firestore: { host: '127.0.0.1', port: 8080 } })
+  try { await env.withSecurityRulesDisabled(async context => assert.equal((await getDocFromServer(doc(context.firestore(), 'matePosts', id, 'private', 'contact'))).exists(), false)) }
+  finally { await env.cleanup() }
+})

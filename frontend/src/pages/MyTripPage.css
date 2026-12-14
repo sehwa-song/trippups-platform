@@ -5,25 +5,25 @@
 .trip-panel p { margin: 0.35rem 0; color: var(--text-secondary); overflow-wrap: anywhere; }
 .trip-library ul, .trip-visits, .trip-recommendations { display: grid; gap: 0.5rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
 .trip-library-item { display: grid; gap: 0.3rem; width: 100%; padding: 0.65rem; border: 1px solid var(--border-soft); border-radius: 0.65rem; background: var(--surface); color: var(--text-primary); text-align: start; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
-.trip-library-item span { color: var(--text-secondary); font-size: 0.76rem; }
-.trip-library-item:hover:not([aria-pressed='true']) { border-color: var(--mint-ink); }
-.trip-library-item[aria-pressed='true'] span { color: var(--mint-text); }
+.trip-library-item span { color: var(--text-secondary); font-size: var(--text-xs); }
+.trip-library-item:hover:not([aria-pressed='true']) { border-color: var(--accent-ink); }
+.trip-library-item[aria-pressed='true'] span { color: var(--accent-ink); }
 .trip-form fieldset, .trip-schedule { display: grid; gap: 0.85rem; min-width: 0; margin: 0.7rem 0; padding: 0; border: 0; }
 .trip-form fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.trip-panel label { display: grid; gap: 0.3rem; min-width: 0; font-size: 0.86rem; font-weight: 650; }
+.trip-panel label { display: grid; gap: 0.3rem; min-width: 0; font-size: var(--text-sm); font-weight: 650; }
 .trip-panel :is(input, select) { width: 100%; min-width: 0; min-height: 44px; padding: 0.5rem; }
 .trip-schedule-heading, .trip-actions, .trip-visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
 .trip-schedule-heading { justify-content: space-between; }
 .trip-day { padding-top: 0.8rem; border-top: 1px solid var(--border-soft); }
 .trip-day h3 { margin: 0; font-size: 1rem; }
-.trip-day h3 time { margin-inline-start: 0.35rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 400; }
+.trip-day h3 time { margin-inline-start: 0.35rem; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 400; }
 .trip-visits li { display: grid; grid-template-columns: minmax(6.6rem, 1fr) minmax(0, 3fr); align-items: start; gap: 0.55rem 0.85rem; padding: 0.75rem; border: 1px solid var(--border-soft); border-radius: 0.65rem; background: var(--surface); }
 .trip-place { overflow-wrap: anywhere; }
 .trip-place h4 { margin: 0.2rem 0; }
-.trip-place :is(p, a) { font-size: 0.84rem; }
-.trip-panel .trip-category { color: var(--secondary-ink); font-size: 0.76rem; }
+.trip-place :is(p, a) { font-size: var(--text-sm); }
+.trip-panel .trip-category { color: var(--secondary-ink); font-size: var(--text-xs); }
 .trip-visit-actions { grid-column: 2; }
-.trip-visit-actions button { padding-inline: 0.55rem; font-size: 0.78rem; }
+.trip-visit-actions button { padding-inline: 0.55rem; font-size: var(--text-xs); }
 .trip-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.55rem; margin-top: 0.65rem; }
 .trip-actions { margin-top: 0.75rem; }
 .trip-recommendations { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -5,6 +5,7 @@ import type { TripDraft } from '../src/features/trips/plans'
 import '../src/styles.css'
 import '../src/pages/TravelPages.css'
 import '../src/pages/MyTripPage.css'
+import '../src/theme.css'
 
 const place = (id: string, name: string) => ({ place: { id, name, region: '서울', category: 'culture' as const,
   address: '서울 종로구', latitude: 37.58, longitude: 126.98, eventStart: null, eventEnd: null }, reason: '관심 카테고리 여행지' })

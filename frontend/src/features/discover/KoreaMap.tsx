@@ -34,8 +34,8 @@ export default function KoreaMap({ selectedId, matchingIds, onSelect }: Props) {
               <stop offset="1" stopColor="var(--map-land)" />
             </linearGradient>
             <linearGradient id="discover-selected-land" x2="0.65" y2="1">
-              <stop stopColor="var(--mint-soft)" />
-              <stop offset="1" stopColor="var(--mint-primary)" />
+              <stop stopColor="var(--accent-soft)" />
+              <stop offset="1" stopColor="var(--accent-primary)" />
             </linearGradient>
           </defs>
 

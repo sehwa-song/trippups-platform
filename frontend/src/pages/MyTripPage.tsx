@@ -12,6 +12,7 @@ import { deleteTrip, saveTrip, watchTrips, type SavedTrip } from '../features/tr
 import TripSchedule from './TripSchedule'
 import './TravelPages.css'
 import './MyTripPage.css'
+import TravelSelect from '../components/ui/TravelSelect'
 
 function emptySettings(): TripSettings {
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())
@@ -160,7 +161,7 @@ function TripWorkspace({ user }: { user: User }) {
     <section className="travel-page" aria-labelledby="trip-title">
       <div className="travel-shell trip-shell">
         <header className="travel-heading">
-          <div><h1 id="trip-title">내 여행</h1><p>여행 취향과 관심 여행지로 나만의 일정을 만들어 보세요.</p></div>
+          <div><span className="page-eyebrow">A JOURNEY OF YOUR OWN</span><h1 id="trip-title">내 여행</h1><p>여행 취향과 관심 여행지로 나만의 일정을 만들어 보세요.</p></div>
           <button className="travel-button" type="button" disabled={busy} onClick={() => openTrip(null)}>새 여행</button>
         </header>
         <div className="trip-layout">
@@ -182,12 +183,8 @@ function TripWorkspace({ user }: { user: User }) {
             <form className="trip-panel trip-form" onSubmit={(event) => void plan(event)}>
               <h2>맞춤 일정 만들기</h2>
               <fieldset disabled={busy}>
-                <label><span>여행 지역</span><select value={settings.region} onChange={(event) => setSettings({ ...settings, region: event.target.value })}>
-                  {tripRegions.map((region) => <option key={region}>{region}</option>)}
-                </select></label>
-                <label><span>여행 스타일</span><select value={settings.style} onChange={(event) => setSettings({ ...settings, style: event.target.value as TripStyle })}>
-                  {Object.entries(tripStyles).map(([style, label]) => <option key={style} value={style}>{label}</option>)}
-                </select></label>
+                <label><span>여행 지역</span><TravelSelect label="일정 여행 지역" value={settings.region} onChange={value => setSettings({ ...settings, region: value })} options={tripRegions.map(value=>({value,label:value}))} /></label>
+                <label><span>여행 스타일</span><TravelSelect label="일정 여행 스타일" value={settings.style} onChange={value => setSettings({ ...settings, style: value as TripStyle })} options={Object.entries(tripStyles).map(([value,label])=>({value,label}))} /></label>
                 <label><span>시작일</span><input required type="date" min="2000-01-01" max="2100-12-31" value={settings.startDate}
                   onChange={(event) => setSettings({ ...settings, startDate: event.target.value, endDate: event.target.value > settings.endDate ? event.target.value : settings.endDate })} /></label>
                 <label><span>종료일</span><input required type="date" min={settings.startDate} max="2100-12-31" value={settings.endDate}

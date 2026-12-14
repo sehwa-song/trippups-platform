@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { destinationMapUrl, travelCategories, type Destination } from './destinations'
+import { naverPlaceUrl } from './mapLinks'
 
 export default function DestinationContent({ destination, description, loading = false }: { destination: Destination; description: string; loading?: boolean }) {
   const [imageFailed, setImageFailed] = useState(false)
@@ -22,6 +23,7 @@ export default function DestinationContent({ destination, description, loading =
         </ul>
         <p className="travel-card-address">{destination.address || '상세 주소 미등록'}</p>
         <a className="travel-text-link" href={destinationMapUrl(destination)} target="_blank" rel="noopener noreferrer">Google Maps에서 위치 보기</a>
+        <a className="travel-text-link destination-naver" href={naverPlaceUrl(destination)} target="_blank" rel="noopener noreferrer">네이버 지도에서 보기 ↗</a>
       </div>
     </>
   )

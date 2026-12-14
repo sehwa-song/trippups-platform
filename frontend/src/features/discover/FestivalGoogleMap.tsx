@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { festivalPosition, type Festival, type FestivalRegion } from './festivals'
 import { googleMapsConfigured, googleMapsMapId, loadGoogleMaps } from './googleMaps'
 import { regions } from './regions'
+import TravelSelect from '../../components/ui/TravelSelect'
 
 const koreaBounds = { north: 38.7, south: 33, west: 124.4, east: 131.95 }
 
@@ -137,10 +138,7 @@ export default function FestivalGoogleMap({ active, festivals, regionId, selecti
         </div>
         <label className="festival-map-region">
           <span>지도 축제 지역</span>
-          <select value={regionId} onChange={(event) => onSelectRegion(event.target.value as FestivalRegion)}>
-            <option value="all">전체 지역</option>
-            {regions.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-          </select>
+          <TravelSelect label="지도 축제 지역" value={regionId} onChange={value => onSelectRegion(value as FestivalRegion)} options={[{value:'all',label:'전체 지역'},...regions.map(({id,name})=>({value:id,label:name}))]} />
         </label>
       </div>
 

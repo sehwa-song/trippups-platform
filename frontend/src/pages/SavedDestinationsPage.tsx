@@ -5,6 +5,7 @@ import { removeSavedDestination, useTravelChoices, type TravelChoice } from '../
 import { useAuth } from '../features/auth/AuthProvider'
 import DestinationContent from '../features/travel/DestinationContent'
 import './TravelPages.css'
+import TravelSelect from '../components/ui/TravelSelect'
 
 function SavedDestinations({ uid, choices }: { uid: string; choices: TravelChoice[] }) {
   const [category, setCategory] = useState('')
@@ -36,16 +37,10 @@ function SavedDestinations({ uid, choices }: { uid: string; choices: TravelChoic
     <>
       <div className="travel-saved-filters">
         <label>카테고리
-          <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            <option value="">전체 카테고리</option>
-            {categoryOptions.map((value) => <option key={value} value={value}>{travelCategories[value]}</option>)}
-          </select>
+          <TravelSelect label="관심 여행지 카테고리" value={category} onChange={setCategory} options={[{value:'',label:'전체 카테고리'},...categoryOptions.map(value=>({value,label:travelCategories[value]}))]} />
         </label>
         <label>지역
-          <select value={activeRegion} onChange={(event) => setRegion(event.target.value)}>
-            <option value="">전체 지역</option>
-            {regions.map((value) => <option key={value} value={value}>{value}</option>)}
-          </select>
+          <TravelSelect label="관심 여행지 지역" value={activeRegion} onChange={setRegion} options={[{value:'',label:'전체 지역'},...regions.map(value=>({value,label:value}))]} />
         </label>
         <p role="status">관심 여행지 {filtered.length}곳</p>
       </div>
@@ -74,7 +69,7 @@ export default function SavedDestinationsPage() {
       <div className="travel-shell">
         <header className="travel-heading">
           <div>
-            <h1 id="saved-title">관심 여행지</h1>
+            <span className="page-eyebrow">PLACES ON MY MIND</span><h1 id="saved-title">관심 여행지</h1>
             <p>스와이프에서 저장한 여행지를 지역이나 카테고리별로 볼 수 있습니다.</p>
           </div>
           <Link className="travel-button" to="/swipe">스와이프 계속하기</Link>

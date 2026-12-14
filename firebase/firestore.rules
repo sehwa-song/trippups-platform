@@ -205,6 +205,52 @@ service cloud.firestore {
       }
     }
 
+    function validMate(value) {
+      return value.keys().hasAll(['title', 'displayName', 'description', 'region', 'startDate', 'endDate', 'style', 'interests', 'ownerId', 'status', 'createdAt', 'updatedAt'])
+        && value.keys().hasOnly(['title', 'displayName', 'description', 'region', 'startDate', 'endDate', 'style', 'interests', 'ownerId', 'status', 'createdAt', 'updatedAt'])
+        && value.title is string && value.title.trim().size() > 0 && value.title.size() <= 80
+        && value.displayName is string && value.displayName.trim().size() > 0 && value.displayName.size() <= 60
+        && value.description is string && value.description.trim().size() > 0 && value.description.size() <= 1000
+        && value.region in ['서울', '인천', '대전', '대구', '광주', '부산', '울산', '세종', '경기', '강원', '충북', '충남', '경북', '경남', '전북', '전남', '제주']
+        && value.startDate is string && value.endDate is string && tripDate(value.startDate) && tripDate(value.endDate)
+        && tripTimestamp(value.endDate) >= tripTimestamp(value.startDate)
+        && (tripTimestamp(value.endDate) - tripTimestamp(value.startDate)).seconds() <= 29 * 86400
+        && value.style in ['relaxed', 'balanced', 'active']
+        && value.interests is list && value.interests.size() <= 6 && value.interests.hasOnly(travelCategories())
+        && value.interests.size() == value.interests.toSet().size()
+        && value.status in ['open', 'closed'] && value.updatedAt == request.time;
+    }
+
+    match /matePosts/{postId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.ownerId == request.auth.uid
+        && validMate(request.resource.data) && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/matePosts/$(postId)/private/contact).data.updatedAt == request.time;
+      allow update: if owner(resource.data.ownerId) && validMate(request.resource.data)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if owner(resource.data.ownerId)
+        && !existsAfter(/databases/$(database)/documents/matePosts/$(postId)/private/contact);
+
+      match /private/{contactId} {
+        allow get: if contactId == 'contact' && request.auth != null
+          && (owner(get(/databases/$(database)/documents/matePosts/$(postId)).data.ownerId)
+            || (get(/databases/$(database)/documents/matePosts/$(postId)).data.status == 'open'
+              && request.time < tripTimestamp(get(/databases/$(database)/documents/matePosts/$(postId)).data.endDate) + duration.value(15, 'h')));
+        allow create, update: if contactId == 'contact' && request.auth != null
+          && getAfter(/databases/$(database)/documents/matePosts/$(postId)).data.ownerId == request.auth.uid
+          && getAfter(/databases/$(database)/documents/matePosts/$(postId)).data.updatedAt == request.time
+          && request.resource.data.keys().hasAll(['email', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['email', 'updatedAt'])
+          && request.resource.data.email is string && request.resource.data.email.size() <= 254
+          && request.resource.data.email.matches('[^\\s@]+@[^\\s@]+[.][^\\s@]+')
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if contactId == 'contact' && owner(get(/databases/$(database)/documents/matePosts/$(postId)).data.ownerId)
+          && !existsAfter(/databases/$(database)/documents/matePosts/$(postId));
+      }
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

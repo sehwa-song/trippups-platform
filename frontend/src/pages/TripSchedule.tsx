@@ -1,5 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { destinationMapUrl, travelCategories } from '../features/travel/destinations'
+import TravelSelect from '../components/ui/TravelSelect'
+import { dayRouteUrl, naverPlaceUrl } from '../features/travel/mapLinks'
 import { canVisitOn, dateForDay, type Recommendation, type TripDraft, type TripVisit } from '../features/trips/plans'
 import { AddVisitCommand, ChangeVisitTimeCommand, MoveVisitCommand, RemoveVisitCommand, RenameTripCommand, type TripCommand } from '../features/trips/tripCommands'
 import { TripEditor } from '../features/trips/tripEditor'
@@ -36,6 +38,7 @@ function TripDayEditor({ date, number, visits, recommendations, disabled, onComm
               {visit.place.address && <p>{visit.place.address}</p>}
               <p>{visit.reason}</p>
               <a className="travel-text-link" href={destinationMapUrl(visit.place)} target="_blank" rel="noreferrer">Google Maps에서 위치 보기</a>
+              <a className="travel-text-link destination-naver" href={naverPlaceUrl(visit.place)} target="_blank" rel="noreferrer">네이버 지도 ↗</a>
             </div>
             <div className="trip-visit-actions">
               <button className="travel-button" type="button" disabled={index === 0}
@@ -48,14 +51,12 @@ function TripDayEditor({ date, number, visits, recommendations, disabled, onComm
           </li>
         ))}
       </ol>
+      {dayRouteUrl(visits) && <a className="travel-text-link trip-day-route" href={dayRouteUrl(visits)!} target="_blank" rel="noreferrer">{number}일 차 전체 동선 보기 ↗</a>}
       {recommendations.length > 0 && visits.length < 4 && (
         <div className="trip-add">
           <label>
             <span>{number}일 차에 추가할 장소</span>
-            <select value={candidate ? candidateId : ''} onChange={(event) => setCandidateId(event.target.value)}>
-              <option value="">추천 여행지 선택</option>
-              {recommendations.map(({ place }) => <option key={place.id} value={place.id}>{place.name} · {travelCategories[place.category]}</option>)}
-            </select>
+            <TravelSelect label={`${number}일 차에 추가할 장소`} value={candidate ? candidateId : ''} onChange={setCandidateId} disabled={disabled} options={[{value:'',label:'추천 여행지 선택'},...recommendations.map(({place})=>({value:place.id,label:`${place.name} · ${travelCategories[place.category]}`}))]} />
           </label>
           <button className="travel-button" type="button" disabled={!candidate || disabled} onClick={() => {
             if (!candidate) return

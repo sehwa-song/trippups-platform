@@ -1,0 +1,4548 @@
+{
+  "places": [
+    {
+      "id": "ojanggalbi-euljiro",
+      "name": "오장갈비",
+      "englishName": "Ojang Galbi",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.564617,
+      "longitude": 127.000045,
+      "address": "서울특별시 중구 마른내로 109 (오장동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 7000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11711740/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "andongjang-euljiro",
+      "name": "안동장",
+      "englishName": "Andongjang",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.566133,
+      "longitude": 126.991576,
+      "address": "서울특별시 중구 을지로 124 (을지로3가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 7000,
+        "max": 18000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "20:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:30",
+            "close": "20:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11677524/home"
+      ],
+      "image": {
+        "author": "Seefooddiet",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:Andongjang.jpg",
+        "src": "/guide-photos/place-andongjang-euljiro.webp"
+      }
+    },
+    {
+      "id": "joseonok-euljiro",
+      "name": "조선옥",
+      "englishName": "Joseonok",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.566854,
+      "longitude": 126.993459,
+      "address": "서울특별시 중구 을지로15길 8 (을지로3가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 13000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "21:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "21:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "21:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "21:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "21:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "21:30"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://place.map.kakao.com/649080277"
+      ],
+      "image": null
+    },
+    {
+      "id": "paldobossam-euljiro",
+      "name": "팔도보쌈",
+      "englishName": "Paldo Bossam",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.563225,
+      "longitude": 126.991446,
+      "address": "서울특별시 중구 마른내로2길 32 (충무로3가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/13153971/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "ojangdongheungnamjip-euljiro",
+      "name": "오장동흥남집",
+      "englishName": "Ojangdongheungnamjip",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.564268,
+      "longitude": 127.000572,
+      "address": "서울특별시 중구 마른내로 114 (오장동, 지하1층~지상3층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 7000,
+        "max": 15000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "wed": [],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11678488/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "nampo-myeonok-euljiro",
+      "name": "남포면옥",
+      "englishName": "Nampo Myeonok",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.567294,
+      "longitude": 126.981635,
+      "address": "서울특별시 중구 을지로3길 24 (다동,지상1층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 14000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11664585/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "ganeri-ttukbaegi-euljiro",
+      "name": "가네리 뚝배기",
+      "englishName": "Ganeri Ttukbaegi",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.563694,
+      "longitude": 126.981069,
+      "address": "서울특별시 중구 남대문로7길 11-4 (소공동, 1층,2층, 27-3번지 지하1층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 10000,
+        "max": 13000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://place.map.kakao.com/21397685"
+      ],
+      "image": null
+    },
+    {
+      "id": "daewonjip-euljiro",
+      "name": "대원집",
+      "englishName": "Daewon Jip",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.567411,
+      "longitude": 126.981653,
+      "address": "서울특별시 중구 을지로3길 30-4 (다동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 10000,
+        "max": 10000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/18001812/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "ojang-dong-hamheung-naengmyeon-euljiro",
+      "name": "함흥냉면",
+      "englishName": "Ojang-dong Hamheung Naengmyeon",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.564282,
+      "longitude": 126.999914,
+      "address": "서울특별시 중구 마른내로 108 (오장동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 12000,
+        "max": 15000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "tue": [],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/19866570/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "la-cantina-euljiro",
+      "name": "라칸티나",
+      "englishName": "La Cantina",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.566314,
+      "longitude": 126.979966,
+      "address": "서울특별시 중구 을지로 19, 삼성빌딩 1층 (을지로1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 23000,
+        "max": 23000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11724317/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "busanbokjip-euljiro",
+      "name": "부산복집",
+      "englishName": "Busan Bokjip",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.562327,
+      "longitude": 126.991973,
+      "address": "서울특별시 중구 수표로2길 25 (충무로3가,외4필지)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 35000,
+        "max": 35000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://www.data.go.kr/data/15132695/fileData.do",
+        "https://m.place.naver.com/restaurant/11724808/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "eunjusikdang-euljiro",
+      "name": "은주식당",
+      "englishName": "Eunju Sikdang",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.568685,
+      "longitude": 126.999751,
+      "address": "서울특별시 중구 창경궁로8길 32 (주교동)",
+      "indoor": true,
+      "solo": true,
+      "vegetarian": null,
+      "price": {
+        "min": 10000,
+        "max": 19000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "22:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://www.data.go.kr/data/15132695/fileData.do",
+        "https://place.map.kakao.com/8050105"
+      ],
+      "image": null
+    },
+    {
+      "id": "pungnam-euljiro",
+      "name": "풍남",
+      "englishName": "Pungnam",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.565674,
+      "longitude": 126.989983,
+      "address": "서울특별시 중구 수표로 50-1 (을지로3가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "15:00",
+            "close": "23:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "15:00",
+            "close": "23:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "15:00",
+            "close": "23:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "15:00",
+            "close": "23:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "15:00",
+            "close": "23:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "15:00",
+            "close": "23:30"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://www.data.go.kr/data/15132695/fileData.do",
+        "https://m.place.naver.com/restaurant/12011057/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "buminok-euljiro",
+      "name": "부민옥",
+      "englishName": "Buminok",
+      "area": "euljiro",
+      "kind": "food",
+      "latitude": 37.567528,
+      "longitude": 126.980174,
+      "address": "서울특별시 중구 다동길 24-12 (다동,(지상1층))",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 7000,
+        "max": 15000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "21:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11724792/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "wonjohanchi-myeongdong",
+      "name": "원조한치",
+      "englishName": "Wonjo Hanchi",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.564527,
+      "longitude": 126.984602,
+      "address": "서울특별시 중구 명동7길 14-5 (명동1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 17000,
+        "max": 35000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "15:30",
+            "close": "21:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11845616/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "seongwon-jeonju-kongnamul-gukbap-myeongdong",
+      "name": "성원식당",
+      "englishName": "Seongwon Jeonju Kongnamul Gukbap",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.563026,
+      "longitude": 126.985979,
+      "address": "서울특별시 중구 명동10길 19-10 (명동2가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 8000,
+        "max": 8000
+      },
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/1268404055/home",
+        "https://place.map.kakao.com/9852073"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeongdonggyoja-myeongdong",
+      "name": "주식회사 명동교자",
+      "englishName": "Myeongdong Gyoja",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.563424,
+      "longitude": 126.985093,
+      "address": "서울특별시 중구 명동10길 10 (명동2가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 12000,
+        "max": 13000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/18039088/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "geuraendeu-kichin-myeongdong",
+      "name": "그랜드 키친",
+      "englishName": "Grand Kitchen",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.564315,
+      "longitude": 126.985644,
+      "address": "서울특별시 중구 명동길 61 (명동1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "07:00",
+            "close": "21:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "07:00",
+            "close": "21:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "07:00",
+            "close": "21:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "07:00",
+            "close": "21:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "07:00",
+            "close": "21:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "07:00",
+            "close": "21:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "07:00",
+            "close": "14:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/1941317799/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeongdongmiseongok-myeongdong",
+      "name": "명동미성옥",
+      "englishName": "Myeongdongmiseongok",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.564169,
+      "longitude": 126.983971,
+      "address": "서울특별시 중구 명동길 25-11 (명동1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 13000,
+        "max": 15000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "06:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11727415/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeongdongbusanjip-myeongdong",
+      "name": "명동부산집",
+      "englishName": "Myeongdong Busan Jip",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.563137,
+      "longitude": 126.984857,
+      "address": "서울특별시 중구 명동8길 11-4 (명동2가,(지상1층))",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/21124668/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "ebeurissing-on-eo-wapeul-everything-on-a-waffle-myeongdong",
+      "name": "에브리씽 온 어 와플(Everything on a Waffle)",
+      "englishName": "Everything on a Waffle",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.559807,
+      "longitude": 126.985787,
+      "address": "서울특별시 중구 퇴계로20길 9, 1,2,3층 (남산동2가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://place.map.kakao.com/547966125"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeongdonggyoja-hu-myeongdong",
+      "name": "명동교자 후",
+      "englishName": "Myeongdong Gyoja Hu",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.562572,
+      "longitude": 126.985757,
+      "address": "서울특별시 중구 명동10길 29 (명동2가, 1,2,3,4층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 12000,
+        "max": 13000
+      },
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/1801246745/home",
+        "https://english.visitseoul.net/restaurants/Myeongdong-Kyoja-EN/ENP008570"
+      ],
+      "image": null
+    },
+    {
+      "id": "gaehwa-myeongdong",
+      "name": "개화",
+      "englishName": "Gaehwa",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.562114,
+      "longitude": 126.981813,
+      "address": "서울특별시 중구 남대문로 52-5 (명동2가, 1층.2층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 7000,
+        "max": 15000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "22:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "22:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "22:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "22:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "22:30"
+          }
+        ],
+        "sat": null,
+        "sun": [
+          {
+            "open": "11:30",
+            "close": "22:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11618456/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeong-dong-hamheung-myeonok-myeongdong",
+      "name": "명동함흥면옥",
+      "englishName": "Myeong-dong Hamheung Myeonok",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.562769,
+      "longitude": 126.985689,
+      "address": "서울특별시 중구 명동10길 35-19 (명동2가, 1층~2층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 11000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11477706/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "seoulbulgogi-myeongdong",
+      "name": "서울불고기",
+      "englishName": "Seoul Bulgogi",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.560997,
+      "longitude": 126.983444,
+      "address": "서울특별시 중구 명동2길 57 (충무로1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 16000,
+        "max": 17000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/37994746/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "hadongkwan-myeongdong",
+      "name": "하동관",
+      "englishName": "Hadongkwan",
+      "area": "myeongdong",
+      "kind": "food",
+      "latitude": 37.564454,
+      "longitude": 126.985115,
+      "address": "서울특별시 중구 명동9길 12 (명동1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 18000,
+        "max": 30000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "07:00",
+            "close": "16:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "07:00",
+            "close": "16:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "07:00",
+            "close": "16:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "07:00",
+            "close": "16:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "07:00",
+            "close": "16:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "07:00",
+            "close": "16:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11679353/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "gyodong-jeonseonsaeng-namdaemun",
+      "name": "교동 전선생",
+      "englishName": "Gyodong Jeonseonsaeng",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.558568,
+      "longitude": 126.980385,
+      "address": "서울특별시 중구 퇴계로10길 18 (회현동1가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "16:00",
+            "close": "23:50"
+          }
+        ],
+        "tue": [
+          {
+            "open": "16:00",
+            "close": "23:50"
+          }
+        ],
+        "wed": [
+          {
+            "open": "16:00",
+            "close": "23:50"
+          }
+        ],
+        "thu": [
+          {
+            "open": "16:00",
+            "close": "23:50"
+          }
+        ],
+        "fri": [
+          {
+            "open": "16:00",
+            "close": "23:50"
+          }
+        ],
+        "sat": [
+          {
+            "open": "17:00",
+            "close": "22:30"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/38404685/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "taesan-1970-seoulsicheongbonjeom-namdaemun",
+      "name": "태산 1970 서울시청본점",
+      "englishName": "Taesan 1970 Seoulsicheongbonjeom",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.561909,
+      "longitude": 126.973318,
+      "address": "서울특별시 중구 세종대로11길 47 (서소문동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 8000,
+        "max": 45000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/1194296592/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "maknaenehoejip-namdaemun",
+      "name": "막내네회집",
+      "englishName": "Maknaene Hoejip",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.559378,
+      "longitude": 126.976736,
+      "address": "서울특별시 중구 남대문시장2가길 2 (남창동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://place.map.kakao.com/10335617"
+      ],
+      "image": null
+    },
+    {
+      "id": "cheogajip-namdaemun",
+      "name": "처가집",
+      "englishName": "Cheogajip",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.562324,
+      "longitude": 126.97681,
+      "address": "서울특별시 중구 세종대로14길 6-16 (태평로2가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 17000,
+        "max": 19000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11726434/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "cheongsongok-namdaemun",
+      "name": "청송옥",
+      "englishName": "Cheongsongok",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.563478,
+      "longitude": 126.973071,
+      "address": "서울특별시 중구 서소문로11길 14, 1층 (서소문동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 11000,
+        "max": 11000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "21:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/11709589/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "neongkulsikdang-namdaemun",
+      "name": "넝쿨식당",
+      "englishName": "Neongkul Sikdang",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.559691,
+      "longitude": 126.976961,
+      "address": "서울특별시 중구 남대문시장길 18-10 (남창동)",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 10000,
+        "max": 10000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/1131204917/home",
+        "https://place.map.kakao.com/15669935"
+      ],
+      "image": null
+    },
+    {
+      "id": "maposeolreongtang-namdaemun",
+      "name": "마포설렁탕",
+      "englishName": "Mapo Seolleongtang",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.559402,
+      "longitude": 126.983218,
+      "address": "서울특별시 중구 소공로 46, c동 116, 117호 (회현동2가, 쌍용남산플래티넘)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 12000,
+        "max": 19000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "08:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "08:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "08:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "08:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "08:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "09:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "09:30",
+            "close": "18:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://m.place.naver.com/restaurant/20854094/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "yurim-myeon-namdaemun",
+      "name": "주식회사 유림면",
+      "englishName": "Yurim Myeon",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.564245,
+      "longitude": 126.976105,
+      "address": "서울특별시 중구 서소문로 139-1 (서소문동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 11000,
+        "max": 11000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "19:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "19:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11725657/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "namdo-hansik-jeongdeunnim-namdaemun",
+      "name": "남도한식",
+      "englishName": "Namdo Hansik Jeongdeunnim",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.562557,
+      "longitude": 126.978069,
+      "address": "서울특별시 중구 세종대로14길 22-5, 1,2층 (북창동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 25000,
+        "max": 28000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "21:50"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "21:50"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "21:50"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "21:50"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "21:50"
+          }
+        ],
+        "sat": [
+          {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/13277118/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "jinjuhoegwan-namdaemun",
+      "name": "진주회관",
+      "englishName": "Jinju Hoegwan",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.562384,
+      "longitude": 126.974488,
+      "address": "서울특별시 중구 세종대로11길 26 (서소문동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 11000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://www.data.go.kr/data/15132695/fileData.do",
+        "https://m.place.naver.com/restaurant/11679660/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "goryeo-samgyetang-namdaemun",
+      "name": "고려삼계탕",
+      "englishName": "Goryeo Samgyetang",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.562997,
+      "longitude": 126.972912,
+      "address": "서울특별시 중구 서소문로11길 1 (서소문동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 20000,
+        "max": 38000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:30",
+            "close": "20:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:30",
+            "close": "20:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://oraegage.co.kr/map",
+        "https://m.place.naver.com/restaurant/11544137/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "jinjujip-namdaemun",
+      "name": "진주집",
+      "englishName": "Jinju Jip",
+      "area": "namdaemun",
+      "kind": "food",
+      "latitude": 37.560022,
+      "longitude": 126.977095,
+      "address": "서울특별시 중구 남대문시장길 22-2 (남창동,지상1,2층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 10000,
+        "max": 29000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-12",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3010000",
+        "https://www.data.go.kr/data/15132695/fileData.do",
+        "https://m.place.naver.com/restaurant/11719946/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "umi-dakgalbi-chuncheon",
+      "name": "우미닭갈비본점",
+      "englishName": "Umidakgalbibonjeom",
+      "area": "chuncheon",
+      "kind": "food",
+      "latitude": 37.879547,
+      "longitude": 127.728053,
+      "address": "강원특별자치도 춘천시 금강로62번길 4 (조양동)",
+      "indoor": true,
+      "solo": true,
+      "vegetarian": null,
+      "price": {
+        "min": 10000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "09:30",
+            "close": "20:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "09:30",
+            "close": "20:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "09:30",
+            "close": "20:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "09:30",
+            "close": "20:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "09:30",
+            "close": "20:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "09:30",
+            "close": "20:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "09:30",
+            "close": "20:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=4181000",
+        "https://m.place.naver.com/restaurant/11589834/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "silbi-makguksu-chuncheon",
+      "name": "실비막국수",
+      "englishName": "Silbi Makguksu",
+      "area": "chuncheon",
+      "kind": "food",
+      "latitude": 37.883615,
+      "longitude": 127.72584,
+      "address": "강원특별자치도 춘천시 소양고개길 25 (소양로2가)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 9000,
+        "max": 14000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "19:00"
+          }
+        ],
+        "tue": [],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "19:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:30",
+            "close": "19:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=4181000",
+        "https://www.data.go.kr/data/15132695/fileData.do",
+        "https://m.place.naver.com/restaurant/11486239/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "nambu-makguksu-chuncheon",
+      "name": "본관남부막국수",
+      "englishName": "Bongwannambumakguksu",
+      "area": "chuncheon",
+      "kind": "food",
+      "latitude": 37.8723,
+      "longitude": 127.724362,
+      "address": "강원특별자치도 춘천시 춘천로81번길 16, 1,2층 (약사동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 9000,
+        "max": 10000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=4181000",
+        "https://place.map.kakao.com/25409120"
+      ],
+      "image": null
+    },
+    {
+      "id": "nami-island-nami",
+      "name": "남이섬",
+      "englishName": "Nami Island",
+      "area": "nami",
+      "kind": "see",
+      "latitude": 37.791441,
+      "longitude": 127.52521,
+      "address": "강원특별자치도 춘천시 남산면 남이섬길 1",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 19000,
+        "max": 19000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/11276521",
+        "https://namisum.com/",
+        "https://m.place.naver.com/restaurant/11491866/home"
+      ],
+      "image": {
+        "author": "Penmerahpenbiru",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:Winter_Sonata_Nami_Island.jpg",
+        "src": "/guide-photos/place-nami-island.webp"
+      }
+    },
+    {
+      "id": "soyanggang-skywalk-chuncheon",
+      "name": "소양강스카이워크",
+      "englishName": "Soyanggang Skywalk",
+      "area": "chuncheon",
+      "kind": "see",
+      "latitude": 37.893278,
+      "longitude": 127.723664,
+      "address": "강원특별자치도 춘천시 영서로 2663",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 2000,
+        "max": 2000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "tue": [],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://place.map.kakao.com/1323084049",
+        "https://m.place.naver.com/restaurant/38220085/home",
+        "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=216",
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": {
+        "author": "Youngjin",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:Soyang_River_Sky_Walk_02.jpg",
+        "src": "/guide-photos/place-soyanggang-skywalk.webp"
+      }
+    },
+    {
+      "id": "sinchon-sujebi-sinchon",
+      "name": "신촌수제비",
+      "englishName": "Sinchon Sujebi",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.555858,
+      "longitude": 126.936338,
+      "address": "서울특별시 서대문구 신촌로 87-8 (창천동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 6000,
+        "max": 6000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:40",
+            "close": "20:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:40",
+            "close": "20:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:40",
+            "close": "20:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:40",
+            "close": "20:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:40",
+            "close": "20:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:40",
+            "close": "20:30"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3120000",
+        "https://m.place.naver.com/restaurant/19878436/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "minerva-sinchon",
+      "name": "미네르바",
+      "englishName": "Minerva",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.557646,
+      "longitude": 126.937958,
+      "address": "서울특별시 서대문구 명물길 18 (창천동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 6000,
+        "max": 8500
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "sun": []
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3120000",
+        "https://m.place.naver.com/restaurant/35562920/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "beolttae-sikdang-sinchon",
+      "name": "벌떼식당",
+      "englishName": "Beoltte Sikdang",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.554646,
+      "longitude": 126.938112,
+      "address": "서울특별시 마포구 신촌로20길 12 (노고산동, 1층 일부)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 8000,
+        "max": 9000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        ],
+        "sat": [],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/13159335/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "homilbat-sinchon",
+      "name": "호밀밭",
+      "englishName": "Homilbat",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.558935,
+      "longitude": 126.94071,
+      "address": "서울특별시 서대문구 신촌역로 43 (창천동,79 (지상1층))",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 2500,
+        "max": 10900
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3120000",
+        "https://m.place.naver.com/restaurant/31394999/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "gami-bunsik-sinchon",
+      "name": "가미분식",
+      "englishName": "Gami Bunsik",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.558651,
+      "longitude": 126.945957,
+      "address": "서울특별시 서대문구 이화여대8길 2, 301나호,302호 (대현동)",
+      "indoor": true,
+      "solo": true,
+      "vegetarian": null,
+      "price": {
+        "min": 6000,
+        "max": 12000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "wed": [],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "20:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3120000",
+        "https://m.place.naver.com/restaurant/11605455/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "sarangchae-sinchon",
+      "name": "사랑채",
+      "englishName": "Sarangchae",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.555278,
+      "longitude": 126.934526,
+      "address": "서울특별시 마포구 신촌로12가길 36 (노고산동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 11000,
+        "max": 11000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/12000499/home",
+        "https://place.map.kakao.com/10439258"
+      ],
+      "image": null
+    },
+    {
+      "id": "santabi-sinchon",
+      "name": "산타비",
+      "englishName": "Santabi",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.557967,
+      "longitude": 126.946091,
+      "address": "서울특별시 서대문구 이화여대길 26, 2층 (대현동, 별관)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": true,
+      "price": null,
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3120000",
+        "https://m.place.naver.com/restaurant/31442520/home",
+        "https://place.map.kakao.com/16706348"
+      ],
+      "image": null
+    },
+    {
+      "id": "mureungdowon-sinchon",
+      "name": "무릉도원",
+      "englishName": "Mureungdowon",
+      "area": "sinchon",
+      "kind": "food",
+      "latitude": 37.558536,
+      "longitude": 126.946253,
+      "address": "서울특별시 서대문구 이화여대2가길 24, 2층 (대현동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 7000,
+        "max": 7000
+      },
+      "hours": {
+        "mon": [],
+        "tue": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:30",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3120000",
+        "https://m.place.naver.com/restaurant/11618476/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "former-sinchon-station-sinchon",
+      "name": "서울 구 신촌역사",
+      "englishName": "Seoul Former Sinchon Station Building",
+      "area": "sinchon",
+      "kind": "see",
+      "latitude": 37.559466,
+      "longitude": 126.94287,
+      "address": "서울특별시 서대문구 신촌역로 30",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/688688681",
+        "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=79&ccbaAsno=0001360000000&ccbaCtcd=11&ccbaCpno=4411101360000&header=view&pageNo=1&sngl=Y"
+      ],
+      "image": {
+        "author": "LERK",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:Korail-P314-Sinchon-station-entrance-south-20191022-180726.jpg",
+        "src": "/guide-photos/place-former-sinchon-station.webp"
+      }
+    },
+    {
+      "id": "yonsei-ro-sinchon",
+      "name": "연세로",
+      "englishName": "Yonsei-ro",
+      "area": "sinchon",
+      "kind": "see",
+      "latitude": 37.557588,
+      "longitude": 126.936902,
+      "address": "",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/7998456",
+        "https://english.visitseoul.net/attractions/Yonsei-Universitys-Stimson-Hall--Underwood-Hall--Appenzeller-Hall_/23993",
+        "https://www.khan.co.kr/article/202501131423001"
+      ],
+      "image": null
+    },
+    {
+      "id": "yonsei-baekyangro-sinchon",
+      "name": "연세대학교 백양로",
+      "englishName": "Yeonsedaehakgyo Baegyangro",
+      "area": "sinchon",
+      "kind": "see",
+      "latitude": 37.561268,
+      "longitude": 126.937062,
+      "address": "서울 서대문구 연세로 50",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/27179189"
+      ],
+      "image": {
+        "author": "Dr. Artur Braun (Arturbraun)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:Yonsei_University,_Seoul,_Korea.jpg",
+        "src": "/guide-photos/place-yonsei-baekyangro.webp"
+      }
+    },
+    {
+      "id": "yonsei-underwood-hall-sinchon",
+      "name": "연세대학교 언더우드관",
+      "englishName": "Underwood Hall, Yonsei University",
+      "area": "sinchon",
+      "kind": "see",
+      "latitude": 37.566419,
+      "longitude": 126.938746,
+      "address": "서울특별시 서대문구 연세로 50",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/17562020",
+        "https://english.visitseoul.net/attractions/Yonsei-Universitys-Stimson-Hall--Underwood-Hall--Appenzeller-Hall_/23993"
+      ],
+      "image": {
+        "author": "Gkrrnr3",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%96%B8%EB%8D%94%EC%9A%B0%EB%93%9C%EA%B4%80_%EC%B4%88%EC%97%AC%EB%A6%84.jpg",
+        "src": "/guide-photos/place-underwood-hall.webp"
+      }
+    },
+    {
+      "id": "hongdae-udon-hongdae",
+      "name": "홍대우동",
+      "englishName": "Hongdae Udon",
+      "area": "hongdae",
+      "kind": "food",
+      "latitude": 37.557459,
+      "longitude": 126.925439,
+      "address": "서울특별시 마포구 양화로 178-8 (동교동,1층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 6000,
+        "max": 9000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/1203522370/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "coffee-brown-hongdae",
+      "name": "커피브라운",
+      "englishName": "Coffee Brown",
+      "area": "hongdae",
+      "kind": "food",
+      "latitude": 37.555439,
+      "longitude": 126.923388,
+      "address": "서울특별시 마포구 어울마당로 119 (동교동)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 5500,
+        "max": 5500
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "10:00",
+            "close": "23:25"
+          }
+        ],
+        "tue": [
+          {
+            "open": "10:00",
+            "close": "23:25"
+          }
+        ],
+        "wed": [
+          {
+            "open": "10:00",
+            "close": "23:25"
+          }
+        ],
+        "thu": [
+          {
+            "open": "10:00",
+            "close": "23:25"
+          }
+        ],
+        "fri": [
+          {
+            "open": "10:00",
+            "close": "23:55"
+          }
+        ],
+        "sat": [
+          {
+            "open": "10:00",
+            "close": "23:55"
+          }
+        ],
+        "sun": [
+          {
+            "open": "10:00",
+            "close": "23:55"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/18788207/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "dongboseong-hongdae",
+      "name": "동보성",
+      "englishName": "Dongboseong",
+      "area": "hongdae",
+      "kind": "food",
+      "latitude": 37.558267,
+      "longitude": 126.924167,
+      "address": "서울특별시 마포구 양화로19길 16 (동교동, 1층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 8000,
+        "max": 16000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:00",
+            "close": "20:30"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/20917604/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "kaldi-coffee-hongdae",
+      "name": "칼디커피",
+      "englishName": "Kaldi Coffee",
+      "area": "hongdae",
+      "kind": "food",
+      "latitude": 37.555967,
+      "longitude": 126.927273,
+      "address": "서울특별시 마포구 와우산로29길 54 (서교동, 1,2층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 5000,
+        "max": 12000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "09:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/11816522/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "milo-coffee-hongdae",
+      "name": "밀로커피",
+      "englishName": "Milo Coffee",
+      "area": "hongdae",
+      "kind": "food",
+      "latitude": 37.55705,
+      "longitude": 126.926622,
+      "address": "서울특별시 마포구 양화로18안길 36 (동교동,지상1층)",
+      "indoor": true,
+      "solo": null,
+      "vegetarian": null,
+      "price": {
+        "min": 4500,
+        "max": 8000
+      },
+      "hours": {
+        "mon": [
+          {
+            "open": "12:00",
+            "close": "19:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "12:00",
+            "close": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "12:00",
+            "close": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "12:00",
+            "close": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "12:00",
+            "close": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "12:00",
+            "close": "20:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "12:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://file.localdata.go.kr/file/download/general_restaurants/info?orgCode=3130000",
+        "https://m.place.naver.com/restaurant/19873017/home"
+      ],
+      "image": null
+    },
+    {
+      "id": "gyeongui-line-forest-park-yeonnam-hongdae",
+      "name": "경의선숲길 연남동 구간",
+      "englishName": "Gyeongui Line Forest Park (Yeontral Park)",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.561602,
+      "longitude": 126.923099,
+      "address": "서울 마포구 연남동 375",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://place.map.kakao.com/27388917",
+        "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=14663",
+        "https://english.visitseoul.net/nature/Gyeongui-Line-Forest-Park_/37216",
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": {
+        "author": "Brit in Seoul",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page_url": "https://commons.wikimedia.org/wiki/File:Yeontral_Park,_Hongdae.png",
+        "src": "/guide-photos/place-yeontral-park.webp"
+      }
+    },
+    {
+      "id": "hongdae-r1-red-culture-market-hongdae",
+      "name": "홍대레드로드 R1",
+      "englishName": "Hongdae R1 Red Culture Market",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.556433,
+      "longitude": 126.926267,
+      "address": "서울 마포구 서교동 348-24",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/1042929852",
+        "https://english.visitseoul.net/attractions/Hongdae%20R1%20Red%20Culture%20Market_/48932"
+      ],
+      "image": null
+    },
+    {
+      "id": "hongdae-r2-busking-street-hongdae",
+      "name": "홍대레드로드 R2",
+      "englishName": "Hongdae R2 Busking Street",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.556247,
+      "longitude": 126.92498,
+      "address": "서울 마포구 서교동 350-5",
+      "indoor": false,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-13",
+      "sources": [
+        "https://place.map.kakao.com/1896001865",
+        "https://english.visitseoul.net/attractions/Hongdae%20R2%20Busking%20Street_/48933"
+      ],
+      "image": null
+    },
+    {
+      "id": "euljiro-shutter-gallery-euljiro",
+      "name": "을지로 셔터갤러리",
+      "englishName": "Euljiro Shutter Gallery",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.567195,
+      "longitude": 126.991791,
+      "address": "서울 중구 을지로13길 17",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-15",
+      "sources": [
+        "https://place.map.kakao.com/716748422",
+        "https://mediahub.seoul.go.kr/archives/2000562"
+      ],
+      "image": null
+    },
+    {
+      "id": "red-road-power-plant-hongdae",
+      "name": "레드로드 발전소",
+      "englishName": "Red Road Power Plant",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.556443,
+      "longitude": 126.929017,
+      "address": "서울 마포구 와우산로35길 50-4",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://place.map.kakao.com/905512654",
+        "https://mediahub.seoul.go.kr/archives/2012857"
+      ],
+      "image": null
+    },
+    {
+      "id": "soyanggang-maiden-statue-chuncheon",
+      "name": "소양강처녀상",
+      "englishName": "Statue of Soyanggang Maid",
+      "area": "chuncheon",
+      "kind": "see",
+      "latitude": 37.89392,
+      "longitude": 127.725289,
+      "address": "강원특별자치도 춘천시 근화동 8-1",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-15",
+      "sources": [
+        "https://place.map.kakao.com/12746564",
+        "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=331",
+        "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=628271"
+      ],
+      "image": null
+    },
+    {
+      "id": "pildong-art-culture-street-myeongdong",
+      "name": "필동문화예술거리 예술통",
+      "englishName": "Pildong Culture and Arts Street",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.560951,
+      "longitude": 126.992075,
+      "address": "서울 중구 필동1가 13-2",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://place.map.kakao.com/2106474843",
+        "https://mediahub.seoul.go.kr/archives/1260957"
+      ],
+      "image": null
+    },
+    {
+      "id": "euljiro-underpass-photo-zone-euljiro",
+      "name": "을지로 지하보도 트릭아트 서울도서관 서고 계단",
+      "englishName": "Euljiro Underpass Trick Art (Seoul Library Stairs)",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.566036,
+      "longitude": 126.982195,
+      "address": "서울 중구 을지로 지하 42",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://place.map.kakao.com/21160622",
+        "https://mediahub.seoul.go.kr/archives/2000506"
+      ],
+      "image": null
+    },
+    {
+      "id": "g-line-book-street-hongdae",
+      "name": "G-line Book Street",
+      "englishName": "G-line Book Street",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.556524,
+      "longitude": 126.928376,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "kt-g-sangsangmadang-arts-space-hongik-university-kt-g-hongdae",
+      "name": "KT&G 상상마당 홍대",
+      "englishName": "KT&G Sangsangmadang Arts Space (Hongik University) (KT&G 상상마당(홍대))",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.550936,
+      "longitude": 126.921043,
+      "address": "서울특별시 마포구 어울마당로 65",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "yeonsero-yonsei-university-street-hongdae",
+      "name": "연세로",
+      "englishName": "Yeonsero (Yonsei University Street)",
+      "area": "hongdae",
+      "kind": "see",
+      "latitude": 37.55578,
+      "longitude": 126.936553,
+      "address": "서울특별시 서대문구 연세로 일대",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "ewha-womans-university-museum-sinchon",
+      "name": "이화여대 자연사박물관",
+      "englishName": "Ewha Womans University Museum",
+      "area": "sinchon",
+      "kind": "see",
+      "latitude": 37.561763,
+      "longitude": 126.946596,
+      "address": "서울특별시 서대문구 이화여대길 52",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "ewha-welcome-center-sinchon",
+      "name": "이화여대 자연사박물관",
+      "englishName": "Ewha Welcome Center",
+      "area": "sinchon",
+      "kind": "see",
+      "latitude": 37.561763,
+      "longitude": 126.946596,
+      "address": "서울특별시 서대문구 이화여대길 52",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "sungnyemun-gate-namdaemun",
+      "name": "Sungnyemun Gate",
+      "englishName": "Sungnyemun Gate",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.559986,
+      "longitude": 126.975299,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeong-dong-namdaemun-bukchang-dong-da-dong-and-mugyo-dong-s-namdaemun",
+      "name": "Myeong-dong, Namdaemun, Bukchang-dong, Da-dong and Mugyo-dong Special Tourist Zone",
+      "englishName": "Myeong-dong, Namdaemun, Bukchang-dong, Da-dong and Mugyo-dong Special Tourist Zone",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.559977,
+      "longitude": 126.975305,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "bank-of-korea-money-museum-namdaemun",
+      "name": "Bank of Korea Money Museum",
+      "englishName": "Bank of Korea Money Museum",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.562113,
+      "longitude": 126.980535,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "jeongdong-observatory-namdaemun",
+      "name": "Jeongdong Observatory",
+      "englishName": "Jeongdong Observatory",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.56441,
+      "longitude": 126.975527,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "deoksugung-palace-s-daehanmun-gate-namdaemun",
+      "name": "덕수궁 대한문",
+      "englishName": "Deoksugung Palace's Daehanmun Gate",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.565107,
+      "longitude": 126.976591,
+      "address": "서울특별시 중구 세종대로 99 (정동)",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "seoul-museum-of-art-namdaemun",
+      "name": "Seoul Museum of Art (서울시립미술관(서소문본관))",
+      "englishName": "Seoul Museum of Art (서울시립미술관(서소문본관))",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.564163,
+      "longitude": 126.973694,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "korea-postage-stamp-museum-namdaemun",
+      "name": "Korea Postage Stamp Museum (우표박물관(구.우표문화누리))",
+      "englishName": "Korea Postage Stamp Museum (우표박물관(구.우표문화누리))",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.561569,
+      "longitude": 126.982149,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "appenzeller-noble-memorial-museum-namdaemun",
+      "name": "Appenzeller Noble Memorial Museum",
+      "englishName": "Appenzeller Noble Memorial Museum",
+      "area": "namdaemun",
+      "kind": "see",
+      "latitude": 37.563546,
+      "longitude": 126.972449,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "myeongdong-cathedral-myeongdong",
+      "name": "Myeongdong Cathedral",
+      "englishName": "Myeongdong Cathedral",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.563313,
+      "longitude": 126.987281,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "chojun-textile-quilt-art-museum-myeongdong",
+      "name": "초전섬유·퀼트박물관",
+      "englishName": "Chojun Textile & Quilt Art Museum",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.558183,
+      "longitude": 126.984249,
+      "address": "서울특별시 중구 퇴계로18길 66 (남산동1가)",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "seoul-plaza-myeongdong",
+      "name": "Seoul Plaza",
+      "englishName": "Seoul Plaza",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.56571,
+      "longitude": 126.978016,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "hikr-ground-myeongdong",
+      "name": "HiKR Ground",
+      "englishName": "HiKR Ground",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.568582,
+      "longitude": 126.981643,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "seoul-metropolitan-library-myeongdong",
+      "name": "Seoul Metropolitan Library",
+      "englishName": "Seoul Metropolitan Library",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.566599,
+      "longitude": 126.978371,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "myungbo-art-hall-myeongdong",
+      "name": "Myungbo Art Hall",
+      "englishName": "Myungbo Art Hall",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.564746,
+      "longitude": 126.993203,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "euljiro-nogari-alley-myeongdong",
+      "name": "Euljiro Nogari Alley",
+      "englishName": "Euljiro Nogari Alley",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.56633,
+      "longitude": 126.992664,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "bosingak-belfry-myeongdong",
+      "name": "보신각터",
+      "englishName": "Bosingak Belfry",
+      "area": "myeongdong",
+      "kind": "see",
+      "latitude": 37.569815,
+      "longitude": 126.983576,
+      "address": "서울특별시 종로구 종로 54",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "nkdb-north-korean-human-rights-exhibition-hall-euljiro",
+      "name": "NKDB North Korean Human Rights Exhibition Hall",
+      "englishName": "NKDB North Korean Human Rights Exhibition Hall",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.569726,
+      "longitude": 126.987406,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "tapgol-park-euljiro",
+      "name": "Tapgol Park",
+      "englishName": "Tapgol Park",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.571059,
+      "longitude": 126.988301,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "seosulla-gil-road-euljiro",
+      "name": "서순라길",
+      "englishName": "Seosulla-gil Road",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.570421,
+      "longitude": 126.994217,
+      "address": "서울특별시 종로구 종로 150-3 (종로3가)",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "dynamic-maze-insa-dong-euljiro",
+      "name": "Dynamic Maze (Insa-dong) (다이나믹 메이즈 (서울 인사동점))",
+      "englishName": "Dynamic Maze (Insa-dong) (다이나믹 메이즈 (서울 인사동점))",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.571884,
+      "longitude": 126.987203,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "alive-museum-insa-dong-branch-euljiro",
+      "name": "한국미술관",
+      "englishName": "Alive Museum (Insa-dong Branch) [박물관은 살아있다(인사동점)]",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.571884,
+      "longitude": 126.987203,
+      "address": "서울특별시 종로구 인사동길 12 (인사동)",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "namsangol-hanok-village-euljiro",
+      "name": "Namsangol Hanok Village",
+      "englishName": "Namsangol Hanok Village",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.559125,
+      "longitude": 126.994006,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "insadong-cultural-street-euljiro",
+      "name": "Insadong Cultural Street",
+      "englishName": "Insadong Cultural Street",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.572631,
+      "longitude": 126.986023,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "haepungbuwongun-yun-taekyeong-s-jaesil-euljiro",
+      "name": "해풍부원군윤택영댁재실",
+      "englishName": "Haepungbuwongun Yun Taekyeong's Jaesil",
+      "area": "euljiro",
+      "kind": "see",
+      "latitude": 37.558364,
+      "longitude": 126.994403,
+      "address": "서울특별시 중구 퇴계로34길 28",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do",
+        "https://www.data.go.kr/data/15101578/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "chuncheon-myeongdong-street-chuncheon",
+      "name": "Chuncheon Myeongdong Street",
+      "englishName": "Chuncheon Myeongdong Street",
+      "area": "chuncheon",
+      "kind": "see",
+      "latitude": 37.880048,
+      "longitude": 127.727549,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "chuncheon-art-gallery-chuncheon",
+      "name": "Chuncheon Art Gallery",
+      "englishName": "Chuncheon Art Gallery",
+      "area": "chuncheon",
+      "kind": "see",
+      "latitude": 37.882479,
+      "longitude": 127.73116,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "chuncheondaegyo-bridge-chuncheon",
+      "name": "Chuncheondaegyo Bridge",
+      "englishName": "Chuncheondaegyo Bridge",
+      "area": "chuncheon",
+      "kind": "see",
+      "latitude": 37.8861,
+      "longitude": 127.713911,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    },
+    {
+      "id": "gongjicheon-stream-gold-scales-theme-street-chuncheon",
+      "name": "Gongjicheon Stream (Gold Scales Theme Street) (공지천(황금비늘테마거리))",
+      "englishName": "Gongjicheon Stream (Gold Scales Theme Street) (공지천(황금비늘테마거리))",
+      "area": "chuncheon",
+      "kind": "see",
+      "latitude": 37.874648,
+      "longitude": 127.709496,
+      "address": "",
+      "indoor": null,
+      "solo": null,
+      "vegetarian": null,
+      "price": null,
+      "hours": null,
+      "checkedOn": "2026-09-16",
+      "sources": [
+        "https://www.data.go.kr/data/15101753/openapi.do"
+      ],
+      "image": null
+    }
+  ],
+  "courses": [
+    {
+      "id": "sinchon-college-student",
+      "title": "한국 대학생처럼 신촌 걷기",
+      "area": "sinchon",
+      "placeIds": [
+        "former-sinchon-station-sinchon",
+        "sinchon-sujebi-sinchon",
+        "yonsei-ro-sinchon",
+        "minerva-sinchon",
+        "yonsei-baekyangro-sinchon",
+        "yonsei-underwood-hall-sinchon"
+      ],
+      "minutes": 184,
+      "checkedOn": "2026-09-16"
+    },
+    {
+      "id": "yeonnam-hongdae-couple",
+      "title": "한국 연인처럼 연남·홍대 걷기",
+      "area": "hongdae",
+      "placeIds": [
+        "gyeongui-line-forest-park-yeonnam-hongdae",
+        "hongdae-udon-hongdae",
+        "hongdae-r1-red-culture-market-hongdae",
+        "coffee-brown-hongdae",
+        "hongdae-r2-busking-street-hongdae"
+      ],
+      "minutes": 181,
+      "checkedOn": "2026-09-16"
+    }
+  ]
+}

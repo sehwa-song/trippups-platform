@@ -1,0 +1,27 @@
+.carousel-image { opacity: 0; transform: scale(1.025); transition: opacity 900ms ease, transform 6500ms linear; }
+.hero-panel { touch-action: pan-y; }
+.carousel-image[data-active=true] { opacity: 1; transform: scale(1); }
+.carousel-caption { position: absolute; bottom: 2rem; left: clamp(1.75rem, 6vw, 6rem); display: grid; gap: .25rem; color: var(--text-light); }
+.carousel-caption > span { font-size: .65rem; font-weight: 650; letter-spacing: .16em; color: #ffdab8; }
+.carousel-caption strong { font-size: var(--text-sm); font-weight: 600; }
+.carousel-caption small { font-size: var(--text-xs); opacity: .85; }
+.carousel-controls { position: absolute; bottom: 2rem; right: 2rem; display: flex; align-items: center; gap: .4rem; color: var(--text-light); }
+.carousel-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(255 249 243 / 40%); border-radius: 50%; background: rgb(43 25 20 / 18%); color: inherit; font: inherit; cursor: pointer; backdrop-filter: blur(8px); }
+.carousel-controls button:hover { background: var(--accent-primary); }
+.carousel-controls button:disabled { opacity: .5; cursor: default; }
+.carousel-count { display: flex; align-items: center; gap: .6rem; margin-right: .7rem; font-size: var(--text-xs); }
+.carousel-count i { width: 2.5rem; height: 1px; background: rgb(255 249 243 / 55%); }
+.carousel-dots { display: flex; position: absolute; top: 1.5rem; right: 2rem; }
+.carousel-dots button { display: grid; place-items: center; border: 0; width: 32px; height: 44px; background: transparent; cursor: pointer; }
+.carousel-dots span { display: block; width: 6px; height: 6px; border-radius: 1rem; background: rgb(255 249 243 / 45%); transition: width 160ms; }
+.carousel-dots [aria-pressed=true] span { width: 23px; background: var(--text-light); }
+.hero-content { padding-bottom: 7rem; }
+@media (max-width:700px) {
+  .hero-panel { min-height: 36rem; }
+  .hero-content { padding-bottom: 9rem; }
+  .carousel-caption { left: 1.4rem; bottom: 5.4rem; }
+  .carousel-caption small { display: none; }
+  .carousel-controls { left: 1.4rem; right: auto; bottom: 1.4rem; }
+  .carousel-dots { top: 1rem; right: 1.2rem; }
+}
+@media (prefers-reduced-motion:reduce) { .carousel-image, .carousel-image[data-active=true] { transition: none; transform: none; } }

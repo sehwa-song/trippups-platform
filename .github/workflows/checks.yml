@@ -62,3 +62,35 @@ jobs:
           path: ~/.cache/firebase/emulators
           key: firestore-emulator-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
       - run: npm run test:firebase
+
+  deployment:
+    runs-on: ubuntu-latest
+    env:
+      APP_HTTP_PORT: '18088'
+      TRIPPUPS_RELEASE: ci
+      FIREBASE_CREDENTIALS_FILE: ./tmp/ci/firebase-admin.json
+      VITE_FIREBASE_API_KEY: demo-key
+      VITE_FIREBASE_AUTH_DOMAIN: demo-deployment.firebaseapp.com
+      VITE_FIREBASE_PROJECT_ID: demo-deployment
+      VITE_FIREBASE_STORAGE_BUCKET: demo-deployment.firebasestorage.app
+      VITE_FIREBASE_MESSAGING_SENDER_ID: '1234567890'
+      VITE_FIREBASE_APP_ID: '1:1234567890:web:demo'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated configuration
+        run: |
+          mkdir -p tmp/ci
+          printf '{}\n' > tmp/ci/firebase-admin.json
+          printf 'FIREBASE_PROJECT_ID=demo-deployment\n' > backend/.env
+      - name: Build production containers
+        run: docker compose -p trippups-ci build
+      - name: Start production containers
+        run: docker compose -p trippups-ci up -d --wait --wait-timeout 120
+      - name: Check SPA routes and API proxy
+        run: python3 deploy/smoke.py http://127.0.0.1:18088
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose -p trippups-ci logs --tail 100
+      - name: Stop test containers
+        if: always()
+        run: docker compose -p trippups-ci down

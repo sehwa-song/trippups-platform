@@ -32,10 +32,10 @@
   height: 4rem;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--mint-hover);
+  border: 1px solid var(--accent-hover);
   border-radius: 50%;
-  background: var(--mint-soft);
-  color: var(--mint-text);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -47,6 +47,7 @@
 .account-photo-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; width: 100%; }
 .account-photo-controls .account-field { min-width: 0; }
 .account-photo-controls input { width: 100%; }
+.account-photo-controls input[type='file'] { min-height: 48px; padding: 0; border: 0; background: transparent; font-size: var(--text-sm); }
 
 .account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .account-field { display: grid; gap: 0.35rem; font-weight: 600; }
@@ -62,17 +63,18 @@
 .account-field textarea { resize: vertical; }
 .account-field input::file-selector-button {
   margin-inline-end: 0.6rem;
-  padding: 0.25rem 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
   border: 1px solid var(--border-control);
-  border-radius: 0.4rem;
-  background: var(--bg-soft);
-  color: var(--text-primary);
+  border-radius: var(--radius-button);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
   font: inherit;
   cursor: pointer;
 }
 .account-interests h2 { margin: 0 0 0.5rem; font-size: 1rem; }
 .account-form button[type='submit'] { justify-self: start; }
-.account-form > p { margin: 0.85rem 0 0; color: var(--mint-ink); }
+.account-form > p { margin: 0.85rem 0 0; color: var(--accent-ink); }
 .account-form > [role='alert'] { color: var(--error); }
 
 @media (max-width: 520px) {

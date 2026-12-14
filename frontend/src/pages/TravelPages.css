@@ -51,7 +51,7 @@
 }
 
 .travel-button:disabled { opacity: 0.58; cursor: not-allowed; }
-.travel-text-link { color: var(--mint-ink); text-underline-offset: 0.2em; }
+.travel-text-link { color: var(--accent-ink); text-underline-offset: 0.2em; }
 
 .travel-state,
 .travel-category-panel {
@@ -67,7 +67,7 @@
 .travel-state button { margin-top: 0.65rem; }
 .travel-state[role='alert'], .travel-state [role='alert'] { color: var(--error); }
 .travel-category-panel h2 { color: var(--text-primary); font-size: 1rem; }
-.travel-category-panel p { margin-top: 0.3rem; font-size: 0.82rem; }
+.travel-category-panel p { margin-top: 0.3rem; font-size: var(--text-sm); }
 
 .travel-category-options,
 .travel-tags {
@@ -85,11 +85,11 @@
   background: var(--surface);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .travel-category-options button { min-height: 40px; cursor: pointer; }
-.travel-category-options button:hover:not(:disabled) { border-color: var(--mint-ink); }
+.travel-category-options button:hover:not(:disabled) { border-color: var(--accent-ink); }
 .travel-category-options button:disabled { cursor: wait; opacity: 0.65; }
 
 .travel-deck {
@@ -129,7 +129,7 @@
   border: 1px solid currentColor;
   border-radius: 0.5rem;
   background: var(--bg-soft);
-  color: var(--mint-ink);
+  color: var(--accent-ink);
   font-weight: 800;
   pointer-events: none;
 }
@@ -155,11 +155,11 @@
   border-radius: 0.35rem;
   background: var(--photo-scrim);
   color: var(--text-light);
-  font-size: 0.67rem;
+  font-size: var(--text-xs);
 }
 
 .travel-card-body { padding: clamp(0.8rem, 2.4vw, 1.2rem); overflow-wrap: anywhere; }
-.travel-card-location { color: var(--secondary-ink); font-size: 0.85rem; font-weight: 700; }
+.travel-card-location { color: var(--secondary-ink); font-size: var(--text-sm); font-weight: 700; }
 .travel-card-body h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); }
 .travel-card-description { margin-top: 0.3rem; color: var(--text-secondary); white-space: pre-line; }
 
@@ -172,7 +172,7 @@
 }
 
 .travel-tags { padding: 0; list-style: none; }
-.travel-card-address { margin-top: 0.6rem; color: var(--text-secondary); font-size: 0.82rem; }
+.travel-card-address { margin-top: 0.6rem; color: var(--text-secondary); font-size: var(--text-sm); }
 
 .swipe-actions {
   display: grid;
@@ -197,7 +197,7 @@
   padding: 0.35rem 0.65rem;
 }
 
-.travel-saved-filters p { margin-left: auto; color: var(--mint-ink); }
+.travel-saved-filters p { margin-left: auto; color: var(--accent-ink); }
 
 .travel-saved-grid {
   display: grid;

@@ -1,0 +1,51 @@
+.mates-page { width: min(calc(100% - 2 * var(--gutter)), var(--content-width)); margin: auto; }
+.mates-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: center; }
+.mates-intro { display: flex; align-items: center; gap: 1.5rem; background: var(--sunset-wash); padding: 1.7rem 2rem; border: 1px solid var(--border-soft); border-radius: var(--radius-card); margin: 2rem 0; }
+.mates-sun { font-size: 2.5rem; color: var(--accent-primary); }
+.mates-intro p { flex: 1; margin: 0; font-size: var(--text-lg); font-weight: 600; }
+.mates-intro small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--text-secondary); margin-top: .35rem; }
+.mates-intro a { color: var(--accent-ink); font-size: var(--text-sm); }
+.mates-toolbar { padding: 1.5rem 0; }
+.mates-tabs { display: flex; gap: .6rem; margin-bottom: 1.25rem; }
+.mates-tabs [aria-pressed=true], .mates-interests [aria-pressed=true] { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent-primary); }
+.mates-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.mates-filters label, .mate-editor label { display: grid; gap: .5rem; color: var(--text-secondary); font-size: var(--text-sm); }
+.mates-filters label { flex: 1 1 140px; }
+.mates-filters .mates-search { flex: 2 1 220px; }
+.mates-page input, .mates-page select, .mates-page textarea { width: 100%; padding: .8rem 1rem; border: 1px solid var(--border-control); border-radius: .75rem; background: var(--surface); color: var(--text-primary); font: inherit; font-size: var(--text-md); }
+.mates-count { font-size: var(--text-sm); color: var(--text-secondary); margin: 1rem 0; }
+.mates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.mate-card, .mate-editor { padding: 2rem; border: 1px solid var(--border-soft); background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.mate-card { display: flex; flex-direction: column; min-width: 0; }
+.mate-card-top, .mates-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mate-card-top { font-size: var(--text-sm); color: var(--accent-ink); }
+.mate-status { padding: .2rem .7rem; border-radius: 2rem; background: var(--bg-soft); color: var(--text-secondary); white-space: nowrap; }
+.mate-status.is-open { background: var(--accent-soft); color: var(--accent-ink); }
+.mate-card h2 { margin: 1.1rem 0 .5rem; font-size: 1.4rem; line-height: 1.45; overflow-wrap: anywhere; }
+.mate-dates { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); }
+.mate-description { white-space: pre-wrap; overflow-wrap: anywhere; margin: 1.25rem 0; }
+.mate-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
+.mate-tags span { padding: .3rem .65rem; border-radius: .4rem; background: var(--bg-soft); color: var(--accent-ink); font-size: var(--text-xs); }
+.mate-author { display: flex; align-items: center; gap: .7rem; padding: 1.25rem 0; font-size: var(--text-sm); }
+.mate-author > span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--sunset-soft); color: var(--accent-ink); }
+.mate-author strong { overflow-wrap: anywhere; }
+.mate-actions { border-top: 1px solid var(--border-soft); padding-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.mate-actions a { overflow-wrap: anywhere; max-width: 100%; }
+.mate-editor { margin: 2rem 0; max-width: none; }
+.mates-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.mates-interests { border: 0; padding: 0; margin: 0; }
+.mates-interests legend { font-size: var(--text-sm); margin-bottom: .6rem; }
+.mate-privacy { font-size: var(--text-sm); color: var(--text-secondary); }
+.mate-confirm { background: var(--bg-soft); padding: 1rem; border-radius: .7rem; margin-top: 1rem; }
+.mate-confirm button { margin-right: .5rem; }
+.mates-empty { padding: 4rem 1rem; text-align: center; border: 1px dashed var(--border-control); border-radius: var(--radius-card); background: var(--surface); }
+.mates-empty > span { color: var(--accent-primary); font-size: 3rem; }
+.mates-empty h2 { font-size: 1.4rem; }
+.mates-empty p { color: var(--text-secondary); word-break: keep-all; }
+@media (max-width: 700px) {
+  .mates-heading, .mates-intro { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .mates-grid, .mates-form-grid { grid-template-columns: 1fr; }
+  .mate-card, .mate-editor, .mates-intro { padding: 1.25rem; }
+  .mates-filters label { min-width: 0; flex-basis: calc(50% - .75rem); }
+  .mates-filters .mates-search { flex-basis: 100%; }
+}

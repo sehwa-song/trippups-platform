@@ -19,6 +19,8 @@ Cloud Firestore 데이터베이스를 준비하고 아래 문서 경로를 사�
 | `users/{uid}/travelPreferences/main` | 프로필 최초 생성 시 불러오는 기존 선호 카테고리 데이터 |
 | `users/{uid}/trips/{tripId}` | `schemaVersion: 2`, 여행명, 지역, 기간, 예산, 스타일, 날짜별 ID 목록과 서버 타임스탬프 |
 | `users/{uid}/trips/{tripId}/days/{0..6}` | 일자 인덱스, 방문 목록, 장소 ID 목록, 서버 타임스탬프. 축제 일자는 UTC 자정의 Firestore Timestamp |
+| `matePosts/{postId}` | 공개 모집 제목·닉네임·지역·기간·속도·관심사·소개·작성자 UID·모집 상태·서버 시각 |
+| `matePosts/{postId}/private/contact` | 작성자가 입력한 연락 이메일과 서버 수정 시각. 목록 조회 불가 |
 
 최초 로그인 시 인증 프로필의 닉네임과 사진을 가져오고, 기존 선호 카테고리가 있으면 새 프로필에 복사합니다. 이후 `/account`와 스와이프 화면은 `travelInterests`를 함께 사용합니다. 언어 기본값은 한국어입니다. 인증 이메일은 Firebase Authentication에서 가져옵니다. 사용자 문서는 본인 전용이며, 공개 표시용 데이터가 필요해지면 공개 범위를 정해 별도 문서로 관리할 수 있습니다. [Firestore 필드 접근 제어](https://firebase.google.com/docs/firestore/security/rules-fields)
 
@@ -26,7 +28,7 @@ Cloud Firestore 데이터베이스를 준비하고 아래 문서 경로를 사�
 
 관심 있음과 관심 없음은 각각 `interested`, `dismissed`로 기록합니다. 관심 목록에서 제거하면 상태가 `removed`로 바뀌어 선택 이력이 남고 동일한 여행지는 덱에서 계속 제외됩니다. 일정 생성은 관심 상태의 콘텐츠 ID를 추천 요청에 사용합니다.
 
-[`firestore.rules`](./firestore.rules)는 본인 UID의 프로필 단건 조회·생성·수정과 기존 여행지 접근만 허용합니다. 프로필은 필드와 값의 범위를 검증하고 UID 및 생성 시각 수정을 차단합니다. 운영 적용 전 Firebase 콘솔에서 기본 데이터베이스와 배포 중인 규칙을 확인합니다. 기본 데이터베이스를 새로 생성해야 한다면 프로젝트 담당자가 리전을 결정합니다. 생성 후 위치 변경이 불가능하므로 한국 사용자 중심 서비스에는 서울 리전(`asia-northeast3`)을 우선 검토합니다. 운영 규칙을 확인하고 변경분을 병합한 뒤 `firebase/`에서 `firebase deploy --only firestore:rules --project <프로젝트-ID>`로 적용합니다. 프로필 규칙은 로컬에서 관리 중이며 운영에 배포되지 않았습니다. [Firestore 위치](https://firebase.google.com/docs/firestore/locations) [보안 규칙](https://firebase.google.com/docs/firestore/security/get-started?hl=ko)
+[`firestore.rules`](./firestore.rules)의 `users` 경로는 본인 UID의 프로필 단건 조회·생성·수정과 여행지·일정 접근만 허용합니다. 별도 `matePosts`의 공개 범위는 아래에 설명합니다. 프로필은 필드와 값의 범위를 검증하고 UID 및 생성 시각 수정을 차단합니다. 운영 적용 전 Firebase 콘솔에서 기본 데이터베이스와 배포 중인 규칙을 확인합니다. 기본 데이터베이스를 새로 생성해야 한다면 프로젝트 담당자가 리전을 결정합니다. 생성 후 위치 변경이 불가능하므로 한국 사용자 중심 서비스에는 서울 리전(`asia-northeast3`)을 우선 검토합니다. 운영 규칙을 확인하고 변경분을 병합한 뒤 `firebase/`에서 `firebase deploy --only firestore:rules --project <프로젝트-ID>`로 적용합니다. 프로필 규칙은 로컬에서 관리 중이며 운영에 배포되지 않았습니다. [Firestore 위치](https://firebase.google.com/docs/firestore/locations) [보안 규칙](https://firebase.google.com/docs/firestore/security/get-started?hl=ko)
 
 로컬 검증에는 `firebase/`에서 `firebase emulators:start --only auth,firestore --project demo-trippups`를 실행합니다. 웹 개발 서버에 같은 데모 프로젝트 ID와 `VITE_USE_FIREBASE_EMULATORS=true`를 설정하면 인증·저장 요청이 로컬 에뮬레이터로 연결됩니다. FastAPI를 테스트하려면 실행 프로세스에도 `FIREBASE_PROJECT_ID=demo-trippups`와 `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`를 설정합니다. 에뮬레이터 설정은 로컬 데모 프로젝트에 사용합니다. [Firebase 로컬 에뮬레이터](https://firebase.google.com/docs/emulator-suite/connect_auth)
 
@@ -40,6 +42,12 @@ Cloud Firestore 데이터베이스를 준비하고 아래 문서 경로를 사�
 
 ## Emulator 자동화와 제품 화면 검증
 
-Node 24.12 이상, Java 21 이상을 준비하고 `frontend/`에서 `npm.cmd ci` 후 `npm.cmd run test:firebase`를 실행합니다. 공식 `@firebase/rules-unit-testing`과 실제 제품 저장 모듈을 사용한 19개 테스트가 로컬에서 통과했습니다. 테스트는 `demo-trippups`, `127.0.0.1:8080`, `127.0.0.1:9099`만 사용합니다.
+Node 24.12 이상, Java 21 이상을 준비하고 `frontend/`에서 `npm.cmd ci` 후 `npm.cmd run test:firebase`를 실행합니다. 공식 `@firebase/rules-unit-testing`과 실제 제품 저장 모듈을 사용한 23개 테스트가 로컬에서 통과했습니다. 테스트는 `demo-trippups`, `127.0.0.1:8080`, `127.0.0.1:9099`만 사용합니다.
 
 제품 화면을 확인하려면 터미널을 나눠 `frontend/`의 `npm.cmd run emulators`, `backend/`의 `.\.venv\Scripts\python.exe -m tests.serve_demo`, `frontend/`의 `npm.cmd run dev:emulator`를 실행하고 `http://127.0.0.1:5174/trips`를 엽니다. 상세 결과·재현 방법·운영에서 남은 확인은 [Firebase 검증 기록](../docs/verification/firebase.md)을 참고합니다.
+
+## 여행 메이트 공개 범위
+
+`matePosts`는 게스트도 읽는 별도 공개 컬렉션이며 기존 `users` 문서의 비공개 정책을 유지합니다. 공개 문서에는 연락 이메일 필드를 허용하지 않습니다. 연락처는 로그인한 회원이 모집 중이고 한국 시간으로 여행 종료일이 지나지 않은 글에서 단건 조회할 수 있습니다. 작성자는 마감·기간 종료 후에도 본인 연락처를 조회합니다. 마감·만료는 이후 조회를 제한하며, 이미 확인한 이메일을 회수하지는 않습니다.
+
+등록은 공개 글과 연락처를 하나의 배치로 저장합니다. 수정·상태 변경·삭제는 서버 수정 시각으로 충돌을 확인하며, 삭제는 연락처와 공개 글을 같은 트랜잭션에서 제거해야 합니다. Rules에서도 소유권·필드·실제 날짜·최대 30일·서버 시각과 원자적 생성/삭제를 검증합니다. 제품 코드와 이 Rules를 함께 배포해야 하며 이번 메이트 규칙은 운영에 아직 반영하지 않았습니다.

@@ -63,6 +63,7 @@ function ActivityArchive() {
     <div className="activity-shell">
       <section className="activity-hero" aria-labelledby="activity-title">
         <div className="activity-hero-copy">
+          <span className="page-eyebrow">GOOD COMPANY, GREAT MEMORIES</span>
           <h1 id="activity-title">우리는 이렇게<br /> 활동해요.</h1>
           <p>여행과 문화, 사람을 연결하는 TripPups의 순간들</p>
           <p>서울에서 함께 전시를 보고 동네를 걸으며 만난 사람들. TripPups 커뮤니티가 함께한 순간을 사진으로 남겼습니다.</p>

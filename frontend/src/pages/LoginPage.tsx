@@ -30,7 +30,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const requestedPath = location.state?.returnTo
-  const returnTo = ['/saved', '/account', '/trips'].includes(requestedPath) ? requestedPath : '/swipe'
+  const returnTo = ['/saved', '/account', '/trips', '/mates'].includes(requestedPath) ? requestedPath : '/swipe'
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -84,7 +84,7 @@ export default function LoginPage() {
   return (
     <section className="travel-page travel-auth-page" aria-labelledby="login-title">
       <div className="travel-auth-card">
-        <h1 id="login-title">{mode === 'login' ? '로그인' : '회원가입'}</h1>
+        <span className="page-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1 id="login-title">{mode === 'login' ? '로그인' : '회원가입'}</h1>
         {!firebaseAuth && <p className="travel-state" role="status">Firebase 웹 앱 설정을 추가하면 로그인과 계정별 저장을 사용할 수 있습니다.</p>}
         {firebaseAuth && user === undefined && <p role="status">로그인 상태를 확인하는 중입니다.</p>}
         {firebaseAuth && user === null && (

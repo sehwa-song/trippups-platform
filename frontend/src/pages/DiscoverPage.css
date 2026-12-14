@@ -42,7 +42,7 @@
 }
 
 .discover-search:focus-within {
-  border-color: var(--mint-ink);
+  border-color: var(--accent-ink);
   box-shadow: 0 0 0 3px var(--focus-glow);
 }
 
@@ -56,7 +56,7 @@
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.94rem;
+  font-size: var(--text-sm);
   text-overflow: ellipsis;
 }
 
@@ -94,15 +94,15 @@
   background: var(--surface);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
 }
 
 .discover-keywords button:hover:not([aria-pressed='true']) {
-  border-color: var(--mint-ink);
-  background: var(--mint-soft);
-  color: var(--mint-ink);
+  border-color: var(--accent-ink);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .discover-filter-feedback {
@@ -112,7 +112,7 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
 }
 
 .discover-filter-feedback button {
@@ -123,7 +123,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--mint-ink);
+  color: var(--accent-ink);
   font: inherit;
   white-space: nowrap;
   cursor: pointer;
@@ -168,7 +168,7 @@
 .discover-map-header p {
   margin-top: 0.2rem;
   color: var(--text-secondary);
-  font-size: 0.83rem;
+  font-size: var(--text-sm);
 }
 
 .discover-map-stage {
@@ -220,7 +220,7 @@
 
 .discover-map-region[data-selected='true'] {
   fill: url(#discover-selected-land);
-  stroke: var(--mint-ink);
+  stroke: var(--accent-ink);
   stroke-width: 1.55px;
 }
 
@@ -233,12 +233,12 @@
 
 .discover-map-point line { stroke: var(--border-control); }
 .discover-map-point[data-muted='true'] { opacity: 0.5; }
-.discover-map-point[data-selected='true'] { fill: var(--mint-ink); }
-.discover-map-point[data-selected='true'] line { stroke: var(--mint-ink); }
+.discover-map-point[data-selected='true'] { fill: var(--accent-ink); }
+.discover-map-point[data-selected='true'] line { stroke: var(--accent-ink); }
 
 .discover-map-halo {
-  fill: var(--mint-glow);
-  stroke: var(--mint-ink);
+  fill: var(--accent-glow);
+  stroke: var(--accent-ink);
   stroke-width: 1px;
 }
 
@@ -272,8 +272,8 @@
 .discover-map-marker[data-muted='true'] { color: var(--text-secondary); }
 
 .discover-map-marker:hover span {
-  border-color: var(--mint-ink);
-  color: var(--mint-ink);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 .discover-map-marker[aria-pressed='true'] {
@@ -282,15 +282,15 @@
 }
 
 .discover-map-marker[aria-pressed='true'] span {
-  border-color: var(--mint-hover);
-  background: var(--mint-primary);
-  color: var(--mint-text);
-  box-shadow: 0 0 16px var(--mint-glow);
+  border-color: var(--accent-hover);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 
 .discover-map-marker:focus-visible {
   z-index: 2;
-  outline-color: var(--mint-ink);
+  outline-color: var(--accent-ink);
   outline-offset: 1px;
 }
 
@@ -301,7 +301,7 @@
   gap: 0.35rem 1rem;
   padding: 0.6rem clamp(1rem, 2.5vw, 1.75rem) 1rem;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .discover-map-legend {
@@ -314,8 +314,8 @@
   width: 0.52rem;
   height: 0.52rem;
   border-radius: 50%;
-  background: var(--mint-ink);
-  box-shadow: 0 0 0 3px var(--mint-glow);
+  background: var(--accent-ink);
+  box-shadow: 0 0 0 3px var(--accent-glow);
   content: '';
 }
 
@@ -361,7 +361,7 @@
 
 .discover-region-title span {
   color: var(--sunset-peach);
-  font-size: 0.81rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -375,13 +375,13 @@
 .discover-photo-credit {
   margin-top: 0.35rem;
   color: var(--text-secondary);
-  font-size: 0.66rem;
+  font-size: var(--text-xs);
 }
 
 .discover-region-description {
   margin-top: 0.85rem;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   word-break: keep-all;
 }
 
@@ -407,7 +407,7 @@
 .discover-place-icon svg {
   width: 1.15rem;
   height: 1.15rem;
-  color: var(--mint-ink);
+  color: var(--accent-ink);
 }
 
 .discover-festivals,
@@ -434,7 +434,7 @@
   padding: 0;
 }
 
-.discover-festivals li:has(button[aria-pressed='true']) { border-color: var(--mint-hover); background: var(--mint-soft); }
+.discover-festivals li:has(button[aria-pressed='true']) { border-color: var(--accent-hover); background: var(--accent-soft); }
 
 .discover-festivals button {
   display: flex;
@@ -452,14 +452,14 @@
   cursor: pointer;
 }
 
-.discover-festivals button:hover { background: var(--mint-glow); }
+.discover-festivals button:hover { background: var(--accent-glow); }
 .festival-row-text, .festival-row-title, .festival-row-meta { display: block; }
 
 .festival-row-title,
 .discover-festival-detail h4,
 .discover-attractions h4 {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.35;
   word-break: keep-all;
@@ -470,7 +470,7 @@
 .discover-attractions p {
   margin-top: 0.18rem;
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
   word-break: keep-all;
 }
@@ -481,7 +481,7 @@
   border-radius: 999px;
   background: var(--sunset-soft);
   color: var(--secondary-ink);
-  font-size: 0.71rem;
+  font-size: var(--text-xs);
 }
 
 .discover-map-column { min-width: 0; }
@@ -502,13 +502,13 @@
   background: var(--surface);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.83rem;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
 .festival-map-switch button:hover:not([aria-pressed='true']) {
-  border-color: var(--mint-ink);
-  color: var(--mint-ink);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 .festival-map-heading {
@@ -525,7 +525,7 @@
   align-items: center;
   gap: 0.45rem;
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .festival-map-region select {
@@ -534,13 +534,13 @@
 
 .festival-map-canvas {
   height: clamp(22rem, 42vw, 35rem);
-  background: var(--mint-soft);
+  background: var(--accent-soft);
 }
 
 .festival-map-message {
   padding: 0.4rem clamp(1rem, 2.5vw, 1.75rem) 1rem;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   word-break: keep-all;
 }
 
@@ -564,8 +564,8 @@
 
 .festival-map-pin[data-state='selected']::before {
   transform: scale(1.45);
-  background: var(--mint-primary);
-  box-shadow: 0 0 0 4px var(--mint-glow), 0 0 14px var(--focus-glow);
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--accent-glow), 0 0 14px var(--focus-glow);
 }
 
 .festival-filters {
@@ -583,7 +583,7 @@
   min-width: 0;
   gap: 0.25rem;
   color: var(--text-secondary);
-  font-size: 0.77rem;
+  font-size: var(--text-xs);
 }
 
 .festival-filter-options {
@@ -599,21 +599,21 @@
   min-height: 44px;
   padding: 0.4rem 0.45rem;
   font: inherit;
-  font-size: 0.83rem;
+  font-size: var(--text-sm);
 }
 
 .festival-filters input::placeholder { color: var(--text-secondary); }
 
 .festival-filters input:focus-visible,
 .festival-filters select:focus-visible {
-  outline: 2px solid var(--mint-ink);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 1px;
 }
 
 .festival-filters input:not(:placeholder-shown),
 .festival-filters select[data-active='true'] {
-  border-color: var(--mint-ink);
-  color: var(--mint-ink);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 .festival-filter-summary {
@@ -623,10 +623,10 @@
   justify-content: space-between;
   gap: 0.5rem;
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
-.festival-filter-summary strong { color: var(--mint-ink); }
+.festival-filter-summary strong { color: var(--accent-ink); }
 
 .festival-filter-summary button {
   min-height: 36px;
@@ -634,12 +634,12 @@
   border: 1px solid var(--border-soft);
   border-radius: 0.55rem;
   background: transparent;
-  color: var(--mint-ink);
+  color: var(--accent-ink);
   font: inherit;
   cursor: pointer;
 }
 
-.festival-filter-summary button:hover:not(:disabled) { border-color: var(--mint-ink); }
+.festival-filter-summary button:hover:not(:disabled) { border-color: var(--accent-ink); }
 .festival-filter-summary button:disabled { color: var(--text-secondary); cursor: default; }
 
 .discover-festival-detail {
@@ -671,8 +671,8 @@
 .discover-festival-detail a {
   display: inline-block;
   margin-top: 0.45rem;
-  color: var(--mint-ink);
-  font-size: 0.82rem;
+  color: var(--accent-ink);
+  font-size: var(--text-sm);
   text-underline-offset: 0.2em;
 }
 
@@ -682,7 +682,7 @@
   border-radius: 0.7rem;
   background: var(--bg-soft);
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   word-break: keep-all;
 }
 
@@ -698,7 +698,7 @@
 .discover-attractions h4 span {
   margin-left: 0.2rem;
   color: var(--text-secondary);
-  font-size: 0.71rem;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -716,9 +716,9 @@
   .discover-keywords button {
     min-height: 2.6rem;
     padding-inline: 0.65rem;
-    font-size: 0.78rem;
+    font-size: var(--text-xs);
   }
 
   .discover-map-sea { font-size: 16px; }
-  .discover-filter-feedback { font-size: 0.76rem; }
+  .discover-filter-feedback { font-size: var(--text-xs); }
 }

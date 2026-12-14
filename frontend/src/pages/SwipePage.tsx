@@ -7,6 +7,7 @@ import { useProfile } from '../features/profile/ProfileProvider'
 import { saveUserProfile } from '../features/profile/profileStore'
 import DestinationContent from '../features/travel/DestinationContent'
 import './TravelPages.css'
+import TravelCheckbox from '../components/ui/TravelCheckbox'
 
 const swipeDistance = 75
 const exitDuration = 220
@@ -118,6 +119,7 @@ function SwipeDeck({ uid, choices, categories }: { uid?: string; choices: Travel
     <div className="travel-state" role="alert">
       <p>{feedError}</p>
       <button className="travel-button" type="button" onClick={() => setFeedError('')}>다시 불러오기</button>
+      <Link className="travel-button" to="/guide">로컬 가이드에서 여행지 둘러보기 ↗</Link>
     </div>
   )
 
@@ -180,7 +182,7 @@ export default function SwipePage() {
       <div className="travel-shell">
         <header className="travel-heading">
           <div>
-            <h1 id="swipe-title">여행지 스와이프</h1>
+            <span className="page-eyebrow">FOLLOW YOUR CURIOSITY</span><h1 id="swipe-title">여행지 스와이프</h1>
             <p>오른쪽으로 밀면 관심 여행지에 저장되고, 왼쪽으로 밀면 다음 여행지로 넘어갑니다.</p>
           </div>
           <Link className="travel-button" to="/saved">관심 여행지 모아보기</Link>
@@ -192,9 +194,9 @@ export default function SwipePage() {
             <h2>선호 카테고리</h2>
             <div className="travel-category-options" role="group" aria-label="선호 카테고리">
               {categoryOptions.map((category) => (
-                <button type="button" key={category} aria-pressed={categories.includes(category)} disabled={!profile || loading || error || saving} onClick={() => void toggleCategory(category)}>
+                <TravelCheckbox key={category} checked={categories.includes(category)} disabled={!profile || loading || error || saving} onChange={() => void toggleCategory(category)}>
                   {travelCategories[category]}
-                </button>
+                </TravelCheckbox>
               ))}
             </div>
             {!profileLoading && !categories.length && <p>카테고리 전체 표시</p>}

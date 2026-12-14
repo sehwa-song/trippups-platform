@@ -57,7 +57,19 @@ python -m venv .venv
 
 실제 기능에 적용한 패턴은 Strategy, Adapter, Facade, Builder, Command, Memento, Observer, Proxy의 8종입니다. [패턴별 구조·코드와 선택 이유](./docs/design-patterns/index.md), [검증 결과와 다음 단계](./docs/verification/design-patterns.md)를 참고합니다.
 
+## 노을빛 디자인과 여행 메이트
+
+제공된 황금빛 여행 가방 로고를 공통 브랜드로 적용하고 홈부터 내부 화면까지 사진·타이포·버튼·카드 규칙을 정리했습니다. [브랜드와 화면 통일 기록](./docs/development-log/07-golden-brand-and-consistent-visuals.md)을 참고합니다.
+
+화면 전체는 따뜻한 크림 배경, 테라코타 주황색 버튼, 피치색 보조 요소와 Pretendard Variable 글꼴을 사용합니다. 색·글자 크기·카드·입력창은 `frontend/src/styles.css`와 `frontend/src/theme.css`에서 관리합니다. 글꼴 파일은 자체 제공하며 SIL OFL 라이선스를 함께 보관합니다.
+
+`/mates`에서는 공개 모집글을 읽고 지역·기간·속도·검색어로 찾습니다. 로그인하면 모집글 등록·수정·마감·재모집·삭제가 가능하며, 프로필의 공통 관심사가 많은 글을 우선 표시합니다. 작성자가 별도로 입력한 연락 이메일은 비공개 하위 문서에 저장하고, 모집 중에는 로그인 회원만, 마감 후에는 작성자만 조회합니다. 연락 버튼은 이메일 앱을 여는 링크입니다. 최근 100개 글을 기준으로 검색하며 실시간 채팅은 제공하지 않습니다.
+
+새 Firestore Rules는 로컬 검증을 완료했으며 **운영 반영이 필요합니다**. [디자인·기능 변경과 검증 기록](./docs/development-log/05-sunset-and-mates.md)을 참고합니다.
+
 ## 테스트와 빌드
+
+기존 사이트 소스에서 옮긴 `/guide`는 장소 101곳과 산책 코스 2개, 지역·조건 검색과 브라우저 관심 장소 저장을 제공합니다. `/tools`는 준비물 체크·추가, 일행 전체 예산 계산과 1인 분담, 메모 저장을 지원합니다. 홈에는 분할 오프닝과 3장 사진 배너, 지역·취향 검색을 추가했습니다. [이식 범위와 디자인·검증 기록](./docs/development-log/06-legacy-guide-and-details.md), [사진 출처](./docs/guide-photo-credits.md)를 참고합니다.
 
 프런트엔드는 Node.js 24.12 이상을 사용합니다. `frontend/`에서 실행합니다.
 
@@ -78,3 +90,7 @@ npm.cmd run build
 GitHub Actions는 push와 Pull Request에서 테스트·빌드를 실행하도록 설정했습니다. 실행 결과는 저장소의 Actions에서 확인합니다.
 
 Firebase 권한·저장 검증은 Java 21 이상을 준비한 뒤 `frontend/`에서 `npm.cmd run test:firebase`로 실행합니다. 로컬 Auth·Firestore Emulator를 시작하고 테스트 후 종료합니다. 제품 화면의 로컬 가입·저장·재로그인 및 실패·충돌 재현 방법은 [Firebase 검증 기록](./docs/verification/firebase.md)에 정리했습니다. `npm.cmd run dev:emulator`는 `.env.local`을 변경하지 않는 별도의 demo 설정입니다.
+
+## JCloud 배포
+
+운영 구성은 [compose.yaml](./compose.yaml), [JCloud 배포 절차와 확인 결과](./docs/deployment/jcloud.md)에 정리했습니다. Nginx가 React 화면과 같은 주소의 API 프록시를 제공하며, 환경 변수와 서비스 계정 파일은 서버에서 별도로 준비합니다. `python deploy/package_release.py`로 비밀 파일이 제외된 배포 소스 패키지를 생성합니다. 서버에서는 설정 준비 후 `bash deploy/up.sh`, 외부 주소에서는 `python3 deploy/smoke.py <주소>`로 검증합니다.

@@ -25,3 +25,7 @@ backend/.env
 # Firebase Emulator 실행 로그
 *-debug.log
 *-debug.*.log
+
+# 운영 서비스 계정 파일
+/deploy/secrets/
+!.env.deploy.example

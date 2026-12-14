@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import FestivalGoogleMap, { type FestivalSelection } from '../features/discover/FestivalGoogleMap'
 import KoreaMap from '../features/discover/KoreaMap'
 import {
@@ -8,6 +9,7 @@ import {
 import { googleMapsConfigured } from '../features/discover/googleMaps'
 import { findRegions, keywords, regions, type RegionId } from '../features/discover/regions'
 import './DiscoverPage.css'
+import TravelSelect from '../components/ui/TravelSelect'
 
 const iconPaths = {
   search: 'm21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',
@@ -38,9 +40,10 @@ function FestivalPeriod({ startDate, endDate }: Pick<Festival, 'startDate' | 'en
 }
 
 export default function DiscoverPage() {
-  const [selectedId, setSelectedId] = useState<RegionId>('seoul')
-  const [searchText, setSearchText] = useState('')
-  const [filter, setFilter] = useState<Filter | null>(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const selectedId = regions.find(region => region.id === searchParams.get('region'))?.id ?? 'seoul'
+  const [searchText, setSearchText] = useState(() => searchParams.get('q') ?? '')
+  const [filter, setFilter] = useState<Filter | null>(() => searchParams.get('q') ? { value: searchParams.get('q')!, source: 'search' } : null)
   const [festivals, setFestivals] = useState<Festival[]>([])
   const [festivalsLoading, setFestivalsLoading] = useState(true)
   const [festivalError, setFestivalError] = useState<string | null>(null)
@@ -48,9 +51,12 @@ export default function DiscoverPage() {
   const [festivalSelection, setFestivalSelection] = useState<FestivalSelection | null>(null)
   const [festivalFilters, setFestivalFilters] = useState<FestivalFilters>(defaultFestivalFilters)
   const [allFestivalRegions, setAllFestivalRegions] = useState(false)
+  const [loadAttempt, setLoadAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
+    setFestivalsLoading(true)
+    setFestivalError(null)
 
     async function loadFestivals() {
       try {
@@ -67,7 +73,7 @@ export default function DiscoverPage() {
 
     void loadFestivals()
     return () => controller.abort()
-  }, [])
+  }, [loadAttempt])
 
   const selected = regions.find(({ id }) => id === selectedId) ?? regions[0]
   const festivalRegion = allFestivalRegions ? 'all' : selectedId
@@ -96,7 +102,7 @@ export default function DiscoverPage() {
   }
 
   function updateRegion(id: RegionId) {
-    setSelectedId(id)
+    setSearchParams(previous => { const next = new URLSearchParams(previous); next.set('region', id); return next }, { replace: true })
     setAllFestivalRegions(false)
   }
 
@@ -148,7 +154,7 @@ export default function DiscoverPage() {
       <div className="discover-shell">
         <header className="discover-heading">
           <div>
-            <h1 id="discover-title">여행지 탐색</h1>
+            <span className="page-eyebrow">EXPLORE KOREA</span><h1 id="discover-title">여행지 탐색</h1>
             <p>서울에서 제주까지, 지도에서 다음 여행지를 찾아보세요.</p>
           </div>
 
@@ -248,33 +254,15 @@ export default function DiscoverPage() {
                 <div className="festival-filter-options">
                   <label>
                     <span>지역</span>
-                    <select value={festivalRegion} data-active={festivalRegion !== 'all'} onChange={(event) => selectFestivalRegion(event.target.value as FestivalRegion)}>
-                      <option value="all">전체 지역</option>
-                      {regions.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-                    </select>
+                    <TravelSelect label="축제 지역" value={festivalRegion} onChange={value => selectFestivalRegion(value as FestivalRegion)} options={[{value:'all',label:'전체 지역'},...regions.map(({id,name})=>({value:id,label:name}))]} />
                   </label>
                   <label>
                     <span>진행 상태</span>
-                    <select
-                      value={festivalFilters.status}
-                      data-active={festivalFilters.status !== 'all'}
-                      onChange={(event) => setFestivalFilters({ ...festivalFilters, status: event.target.value as FestivalFilters['status'] })}
-                    >
-                      <option value="all">전체</option>
-                      <option value="ongoing">진행 중</option>
-                      <option value="upcoming">예정</option>
-                    </select>
+                    <TravelSelect label="축제 진행 상태" value={festivalFilters.status} onChange={value => setFestivalFilters({ ...festivalFilters, status: value as FestivalFilters['status'] })} options={[{value:'all',label:'전체'},{value:'ongoing',label:'진행 중'},{value:'upcoming',label:'예정'}]} />
                   </label>
                   <label>
                     <span>개최 월</span>
-                    <select
-                      value={festivalFilters.month}
-                      data-active={festivalFilters.month !== 0}
-                      onChange={(event) => setFestivalFilters({ ...festivalFilters, month: Number(event.target.value) })}
-                    >
-                      <option value={0}>전체 월</option>
-                      {festivalMonths.map((month) => <option key={month} value={month}>{month}월</option>)}
-                    </select>
+                    <TravelSelect label="축제 개최 월" value={String(festivalFilters.month)} onChange={value => setFestivalFilters({ ...festivalFilters, month: Number(value) })} options={[{value:'0',label:'전체 월'},...festivalMonths.map(month=>({value:String(month),label:`${month}월`}))]} />
                   </label>
                 </div>
                 <div className="festival-filter-summary">
@@ -296,7 +284,7 @@ export default function DiscoverPage() {
                 </section>
               )}
               {festivalsLoading && <p className="discover-festival-message" role="status">축제 정보를 불러오는 중입니다.</p>}
-              {festivalError && <p className="discover-festival-message" role="alert">{festivalError}</p>}
+              {festivalError && <div className="discover-festival-message"><p role="alert">{festivalError}</p><button className="travel-button" type="button" onClick={() => setLoadAttempt(previous => previous + 1)}>다시 불러오기</button></div>}
               {!festivalsLoading && !festivalError && (
                 filteredFestivals.length ? (
                   <ul className="discover-festivals">
@@ -336,6 +324,7 @@ export default function DiscoverPage() {
                     <div>
                       <h4>{name} <span>{location}</span></h4>
                       <p>{description}</p>
+                      <a className="travel-text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location} ${name}`)}`} target="_blank" rel="noreferrer">위치 보기 ↗</a>
                     </div>
                   </li>
                 ))}
