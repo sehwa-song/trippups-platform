@@ -22,6 +22,9 @@ def esc(value):
     return html.escape(str(value))
 
 
+JCLOUD_LINK = f'<a href="{esc(META["jcloud_url"])}">{esc(META["jcloud_url"])}</a>'
+
+
 def uri(path, mime):
     return 'data:' + mime + ';base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
 
@@ -170,9 +173,9 @@ page('TripPups', f'''
 ('과목',esc(META['course'])),('성명 / 학번',esc(META['name'])+' / '+esc(META['student_id'])),
 ('진행 형태',esc(META['team'])),('작성 기준일',esc(META['date'])+' · 한국 시간'),
 ('저장소',f'<a href="{REPO}">sehwa-song/trippups-platform</a>'),
-('JCloud 주소',esc(META['jcloud_url']))],[27,73])}</div>
+('JCloud 주소',JCLOUD_LINK)],[27,73])}</div>
 <p class="cover-summary">React · TypeScript · Firebase Authentication · Cloud Firestore<br>FastAPI · 한국관광공사 TourAPI · 디자인 패턴 8종</p>
-{callout('제출 전 확인 필요: 학번·팀 정보, JCloud 실제 배포, 시연 영상, 최종 커밋 SHA를 확정해야 한다. 로컬·실제 외부 API·사용자 확인 결과를 구분해 기록했다.','pending')}
+{callout('송세화(202346113)의 개인 프로젝트다. JCloud 배포와 외부 접속을 확인했다. 제출 전 시연 영상 링크와 최종 커밋 SHA를 확정해야 하며, 실제 계정의 연속 저장 시나리오는 별도 확인 항목으로 구분한다.','pending')}
 ''',cls='cover')
 
 page('서비스 소개와 구현 범위',f'''
@@ -225,7 +228,7 @@ page('Firebase 인증과 접근 권한',f'''
 ('일정 저장 요청','유효한 값과 연결된 날짜 문서의 원자적 변경','중복 장소, 날짜 문서만 독립 변경, 잘못된 기간')],[24,39,37])}
 <h3>실제 문제 해결과 검증 범위</h3><p>처음 배포된 규칙에는 프로필·선택 이력만 있고 trips·matePosts 권한이 누락되어 실제 조회가 permission-denied로 실패했다. 사용자가 저장소 규칙을 CLI로 배포한 뒤 목록 조회와 모집글 등록 화면을 확인했다. 이후 사용자는 새로고침·수정·삭제·다른 계정 확인을 모두 마쳤다고 전달했다.</p>
 {callout('검증 구분: 모집글 등록·조회 화면은 사용자 제공 증거, 나머지 CRUD·권한 결과는 사용자 확인에 기반한다. 에뮬레이터 직접 권한 테스트와 구분한다. 최종 보고서에는 A·B 직접 요청의 허용·거절 화면을 첨부하면 재현 근거가 강화된다.','pending')}
-<p class="small">운영 프로젝트는 trippups이며 에뮬레이터 설정은 꺼져 있다. 비로그인 /trips → /login 이동은 에이전트가 실제 로컬 화면에서 재확인했다. 실제 계정으로 새 로그인 과정을 이 보고서 작성 중 다시 수행한 것은 아니다.</p>
+<p class="small">운영 프로젝트는 trippups이며 에뮬레이터 설정은 꺼져 있다. JCloud 외부 브라우저에서 비로그인 /trips → /login 이동과 로그인 폼 표시를 확인했다. 실제 계정으로 새 로그인 과정을 이 보고서 작성 중 다시 수행한 것은 아니다.</p>
 ''','02 · 화면·데이터 설계')
 
 page('디자인 패턴 적용 개요',f'''
@@ -259,16 +262,17 @@ page('검증 결과와 오류 개선',f'''
 ('실행 중인 앱 API 프록시','HTTP 200 / 5건','localhost:5173/api/destinations?category=culture&page=1'),
 ('GitHub Actions','4개 job 성공',f'HEAD 454e741의 <a href="{CI}">frontend·backend·firebase·deployment</a>'),
 ('반응형 로고·레이아웃','가로 넘침 없음','실제 1440·768·390·320px / PC 간격 10px·모바일 8px')],[29,22,49])}
+<p class="small">JCloud 외부 검사도 통과했다. 관광정보 문화 5건·상세 179자, 축제 29건이 HTTP 200으로 반환되었고 지도·마커 표시를 확인했다. 웹·API 컨테이너는 healthy이며 서버 Firebase 자격 증명도 검증했다.</p>
 <h3>관광정보 API: 성공 응답을 오류로 처리하던 문제</h3><p>공식 API는 HTTP 200, resultCode "0000", resultMsg "OK"를 반환했다. 기존 코드는 "00"과 "0"만 성공으로 인식해 정상 응답을 502로 표시했다. "0000"을 성공 코드에 추가하고, 오류 코드가 성공으로 바뀌지 않는 회귀 테스트를 추가했다.</p>
 {source('backend/app/destinations.py','        if code not in',2)}
 <h3>저장 실패와 원본 보존</h3><p>에뮬레이터 검증에서는 쓰기 거절 시 성공 메시지를 표시하지 않고 입력 초안과 기존 데이터를 유지했다. 다른 화면이 먼저 수정한 일정의 오래된 저장은 충돌 안내와 함께 거절했다. 실제 Firebase의 메이트 CRUD는 사용자 확인 결과로 별도 기록한다.</p>
-{callout('제한: 실제 Firebase 계정으로 로그인 → TourAPI 일정 생성 → Firestore 저장을 연속 수행한 전체 시나리오와 JCloud 외부 접속은 최종 확인 요청이다. 현재 증거만으로 전체 운영 검증을 완료했다고 표현하지 않는다.','pending')}
+{callout('제한: JCloud 외부 접속·공개 조회·서버 자격 증명 검증은 완료했다. 실제 Firebase 계정으로 새 로그인 → TourAPI 일정 생성 → Firestore 저장·새로고침을 연속 수행하는 시나리오는 최종 확인 요청이다.','pending')}
 ''','04 · 검증 결과')
 
 page('배포 구성과 재현 방법',f'''
 <p>JCloud에서는 Nginx가 React 빌드 결과를 제공하고 같은 주소의 /api 요청을 내부 FastAPI 컨테이너로 전달한다. 직접 경로 접속·새로고침은 SPA 라우팅으로 처리한다. Firebase 설정은 프런트엔드 빌드에 반영하고, 서버 키·서비스 계정은 서버 런타임에서 제공한다.</p>
 {diagram([(0,0,'외부 브라우저','JCloud 서비스 URL'),(1,0,'Nginx / React dist','프런트엔드 정적 화면'),(2,0,'FastAPI 컨테이너','/api 프록시'),(1,1,'Firebase','Auth / Firestore 직접 연결'),(2,1,'공공데이터포털','관광지·축제 조회')],[(0,1),(1,2),(1,3),(2,4)],185)}
-{table(['항목','현재 상태'],[('로컬 컨테이너 구성','Dockerfile·compose.yaml·Nginx·배포 스크립트가 있음'),('GitHub deployment job','컨테이너 빌드·SPA 경로·API 프록시 스모크 검사 성공. 실제 JCloud 배포와 구분'),('JCloud 실제 외부 접속',esc(META['jcloud_url'])),('배포 후 Firebase 도메인 설정','확인 요청: 실제 서비스 주소의 승인 도메인·로그인 제공업체'),('최종 서비스 유지','확인 요청: 채점 기간 동안 서버와 접근 권한 유지')],[34,66])}
+{table(['항목','현재 상태'],[('JCloud 서버·컨테이너','Ubuntu 24.04 / Docker Engine·Compose 설치. 웹·API 모두 healthy, 내부 HTTP 80번 포트 사용'),('GitHub deployment job','기존 CI 빌드·스모크 검사 성공과 실제 서버 배포를 구분'),('JCloud 실제 외부 접속',JCLOUD_LINK+'<br>홈·SPA 경로·API 프록시·정적 파일 검사 통과'),('Firebase·지도 도메인','승인 도메인 s.jedutools.io, 지도 허용 사이트에 배포 주소 추가. 지도·마커 표시 확인'),('최종 서비스 유지','채점 기간 동안 서버와 접근 권한 유지 필요')],[34,66])}
 <h3>로컬 실행·테스트</h3><pre>cd frontend
 npm.cmd ci
 npm.cmd run dev
@@ -285,11 +289,11 @@ page('개발 과정·기여와 자료 활용',f'''
 <h3>기존 코드와 직접 변경한 부분</h3><p>사용자 제공 Tour_modoo-dev.zip에서 장소·코스·사진 출처 자료와 가이드·준비 도구의 기능 흐름을 참고했다. 공개 출처가 있는 장소 101곳, 산책 코스 2개와 사진 7개를 이식했고, 현재 React/Firebase 구조에 맞춰 검색·조건 필터·저장·예산·체크리스트를 재구현했다. 외부 로그인 서버·운영 CRM·AI 전화 예약은 이식 범위에서 제외했다.</p>
 <h3>AI 사용과 사용자 확인</h3><p>코드·문서 초안, 디자인 조정, 테스트 작성, API·브라우저 검증에 Codex를 사용했다. Firebase 서비스별 역할, 권한 규칙, TourAPI 성공 코드 등은 소스·실제 응답·테스트로 대조했다. 최종 로고는 사용자가 제공한 생성 이미지이며 원본과 투명 배경을 유지하고 표시 영역만 조정했다. 제출자는 각 코드와 설계 선택을 직접 확인하고 설명해야 한다.</p>
 <h3>출처와 라이선스</h3><p>로컬 사진은 docs/guide-photo-credits.md에 원본·저작자·라이선스를 기록했다. TourAPI 이미지는 코드상 공공누리 제1유형으로 확인된 이미지에 한해 표시한다. Pretendard Variable은 자체 제공하며 SIL OFL 라이선스 파일을 함께 보관한다. 사진은 화면에 맞춰 크롭되어 표시될 수 있다.</p>
-{table(['개인·팀 기여 항목','제출 전 확정 내용'],[('성명·학번',esc(META['name'])+' / '+esc(META['student_id'])),('진행 형태',esc(META['team'])),('개인별 담당·검증','확인 요청: 설계·구현·테스트·문서 기여와 관련 커밋/PR'),('Issue·PR 기록','현재 GitHub 조회 기준 Issue·PR 기록 없음. 실제 커밋과 검증 기록으로 변경 근거 제시')],[29,71])}
+{table(['개인 프로젝트 기여 항목','내용'],[('성명·학번',esc(META['name'])+' / '+esc(META['student_id'])),('진행 형태',esc(META['team'])),('개인별 담당·검증','송세화 1인 진행. 기존 자료와 AI 활용 범위는 본문에 별도 기재하며 실제 커밋·검증 기록을 근거로 제시한다.'),('Issue·PR 기록','기존 GitHub 조회 기준 Issue·PR 기록 없음. 커밋과 검증 기록으로 변경 근거 제시')],[29,71])}
 ''','05 · 개발 과정·기여')
 
 page('제출 전 확인과 참고 자료',f'''
-{table(['제출 항목','현재 기록 / 확인 요청'],[('GitHub 저장소',f'<a href="{REPO}">{REPO}</a>'),('검토 기준 HEAD','<code>'+esc(HEAD)+'</code><br>로고·보고서는 작업 트리 변경이므로 이 SHA가 최종 제출 버전은 아님'),('최종 제출 SHA',esc(META['submission_sha'])),('JCloud 접속 주소',esc(META['jcloud_url'])),('로그인 방법·테스트 계정','이메일·비밀번호 또는 Google 로그인. 채점용 A·B 계정 정보는 LMS에만 기입'),('1~3분 영상',esc(META['video_url'])),('LMS 제출','확인 요청: 보고서 PDF, 저장소·영상 열람 권한, 이름·학번·팀 정보. 2인 팀은 모두 제출')],[28,72])}
+{table(['제출 항목','현재 기록 / 확인 요청'],[('GitHub 저장소',f'<a href="{REPO}">{REPO}</a>'),('검토 기준 HEAD','<code>'+esc(HEAD)+'</code><br>배포 수정·보고서 정보는 작업 트리 변경이므로 최종 제출 SHA는 별도 확정'),('최종 제출 SHA',esc(META['submission_sha'])),('JCloud 접속 주소',JCLOUD_LINK),('로그인 방법·테스트 계정','이메일·비밀번호 또는 Google 로그인. 채점용 A·B 계정 정보는 LMS에만 기입'),('1~3분 영상',esc(META['video_url'])),('LMS 제출','송세화 / 202346113 / 개인 프로젝트. 확인 요청: 보고서 PDF 첨부, 저장소·영상 열람 권한과 제출 상태')],[28,72])}
 <h3>참고 자료와 저장소 내 근거</h3>
 <ol class="sources">
 <li>수업 제공 「Term_Project_안내문 (1).pdf」, 8쪽. 필수 기술·패턴 8종·JCloud 배포·보고서 구성·시연·LMS 제출 기준.</li>

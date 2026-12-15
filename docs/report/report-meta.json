@@ -1,10 +1,10 @@
 {
-  "name": "확인 요청",
-  "student_id": "확인 요청",
-  "team": "확인 요청: 개인 또는 2인 팀",
+  "name": "송세화",
+  "student_id": "202346113",
+  "team": "개인 프로젝트 (1인)",
   "course": "초급프로젝트 일반 분반",
   "date": "2026-12-15",
-  "jcloud_url": "확인 요청: 배포 주소 미확인",
+  "jcloud_url": "http://s.jedutools.io:23133/mates",
   "video_url": "확인 요청: 1~3분 시연 영상",
   "submission_sha": "확인 요청: 최종 커밋·푸시 후 기입"
 }

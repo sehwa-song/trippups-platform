@@ -1,7 +1,8 @@
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# The web build does not run Firebase CLI native development tools such as re2.
+RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY frontend/ ./
 ARG VITE_FIREBASE_API_KEY
 ARG VITE_FIREBASE_AUTH_DOMAIN
@@ -23,8 +24,8 @@ RUN node -e "for (const key of ['API_KEY','AUTH_DOMAIN','PROJECT_ID','STORAGE_BU
 RUN npm run build
 
 FROM nginx:stable-alpine
-COPY deploy/nginx.conf /etc/nginx/nginx.conf
-COPY --from=build /app/dist/ /usr/share/nginx/html/
+COPY --chmod=0644 deploy/nginx.conf /etc/nginx/nginx.conf
+COPY --from=build --chown=nginx:nginx /app/dist/ /usr/share/nginx/html/
 USER nginx
 EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]

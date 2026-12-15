@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'tmp/releases'
 ITEMS = ['compose.yaml', '.dockerignore', '.env.deploy.example', 'frontend/Dockerfile',
     'frontend/package.json', 'frontend/package-lock.json', 'frontend/index.html',
-    'frontend/tsconfig.json', 'frontend/vite.config.ts', 'frontend/src',
+    'frontend/tsconfig.json', 'frontend/vite.config.ts', 'frontend/src', 'frontend/public',
     'backend/Dockerfile', 'backend/.dockerignore', 'backend/requirements.txt', 'backend/app', 'deploy']
 
 def include(path):
@@ -37,7 +37,12 @@ def main():
     archive = OUTPUT / f'trippups-{revision[:12]}-{digest[:12]}.tar.gz'
     with tarfile.open(archive, 'w:gz') as bundle:
         for name, file in sorted(files.items()):
-            bundle.add(file, arcname=name, recursive=False)
+            entry = bundle.gettarinfo(str(file), arcname=name)
+            entry.mode = 0o755 if file.suffix == '.sh' else 0o644
+            entry.uid = entry.gid = 0
+            entry.uname = entry.gname = ''
+            with file.open('rb') as source:
+                bundle.addfile(entry, source)
         entry = tarfile.TarInfo('release-manifest.json')
         entry.size = len(manifest)
         bundle.addfile(entry, io.BytesIO(manifest))

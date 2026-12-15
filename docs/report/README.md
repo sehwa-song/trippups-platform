@@ -20,5 +20,6 @@ python docs/report/build_report.py
 - Firebase 에뮬레이터 23개는 기존 검증 기록이며 작성 중 새로 실행한 결과와 구분했다.
 - 실제 Firebase 메이트 저장 화면과 사용자의 CRUD 확인을 운영 근거로 기록했다. 새 로그인·실제 일정 생성부터 DB 저장까지의 연속 시나리오는 별도 확인 항목이다.
 - TourAPI는 실제 6개 카테고리 30건·상세 조회와 앱 프록시의 HTTP 200을 확인했다.
-- JCloud 실제 배포, 시연 영상, 최종 제출 SHA는 확인 요청이다. GitHub deployment job은 실제 JCloud 배포가 아니다.
+- 송세화(202346113)의 개인 프로젝트이며 제출용 JCloud 주소는 `http://s.jedutools.io:23133/mates`로 반영했다.
+- JCloud 실제 배포·외부 HTTP·공공데이터 조회·지도 표시·서버 자격 증명은 확인했다. 실제 계정의 새 로그인·일정 저장 연속 시나리오, 시연 영상 링크, 최종 제출 SHA는 별도 확인 항목이다. GitHub deployment job과 실제 JCloud 배포는 구분한다.
 - 화면 사진은 로컬 실제 화면을 screen 미디어 PDF로 렌더링해 얻었다. 출력 시 생기는 화면 밖 본문 이동 링크의 인쇄 잔상은 캡처 페이지의 DOM에서만 숨겼다. 제품 코드의 접근성 링크는 유지한다.

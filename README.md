@@ -94,4 +94,6 @@ Firebase 권한·저장 검증은 Java 21 이상을 준비한 뒤 `frontend/`에
 
 ## JCloud 배포
 
+배포 주소: **[TripPups 열기](http://s.jedutools.io:23133)**. 2026-12-15 JCloud Ubuntu 서버에서 웹·API 컨테이너 실행, 외부 HTTP 검사, 관광정보·축제 조회와 Google Maps 표시를 확인했습니다. 상세한 검증 범위와 서버 관리 명령어는 [배포 기록](./docs/deployment/jcloud.md)을 참고합니다.
+
 운영 구성은 [compose.yaml](./compose.yaml), [JCloud 배포 절차와 확인 결과](./docs/deployment/jcloud.md)에 정리했습니다. Nginx가 React 화면과 같은 주소의 API 프록시를 제공하며, 환경 변수와 서비스 계정 파일은 서버에서 별도로 준비합니다. `python deploy/package_release.py`로 비밀 파일이 제외된 배포 소스 패키지를 생성합니다. 서버에서는 설정 준비 후 `bash deploy/up.sh`, 외부 주소에서는 `python3 deploy/smoke.py <주소>`로 검증합니다.

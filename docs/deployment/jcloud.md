@@ -2,7 +2,64 @@
 
 React 빌드 결과는 Nginx가 제공하고, 같은 주소의 `/api/` 요청은 내부 FastAPI 컨테이너로 전달한다. `/trips`, `/saved`, `/account`의 직접 접속·새로고침은 `index.html`로 처리한다. 프런트엔드의 Firebase 설정은 빌드에 들어가며 서버 API 키와 서비스 계정은 런타임 설정으로만 제공한다.
 
-## 2026-12-14 확인 결과
+## 2026-12-15 실제 JCloud 배포 결과
+
+배포 주소는 **http://s.jedutools.io:23133**이며 JCloud 내부 HTTP 포트 `80`으로 연결됩니다. SSH는 사용자 `ubuntu`, 호스트 `113.198.66.75`, 외부 포트 `13133`으로 접속했습니다. Xshell에 저장된 서버 RSA 공개 호스트키와 로컬 개인키를 사용했으며 기존 SSH 설정·개인키 파일은 수정하지 않았습니다.
+
+| 항목 | 실제 확인 결과 |
+| --- | --- |
+| 서버 | Ubuntu 24.04, 메모리 약 4 GiB, 배포 후 남은 루트 디스크 약 15 GiB |
+| Docker | Engine 29.10.2, Compose 5.8.1 설치, 부팅 시 Docker 실행 활성화 |
+| 컨테이너 | `trippups-web-1`, `trippups-api-1` 모두 `healthy`, `unless-stopped` 재시작 정책 |
+| 공개 포트 | 호스트 `80` → 웹 컨테이너 `8080`; API `8000`은 내부 네트워크에서만 사용 |
+| 웹서버 | `nginx -t` 성공, 읽기 전용 컨테이너 유지 |
+| 외부 HTTP 검사 | 홈, SPA 직접 경로 9개, 헬스, 비로그인 인증 API의 401 응답 통과 |
+| 정적 파일 | 초기 JS/CSS/preload와 로컬 가이드 사진을 합쳐 11개 HTTP 200; 누락된 정적 파일·환경 파일·개발 소스는 404 |
+| 관광정보 API | 문화 카테고리 5건 HTTP 200, 상세 설명 179자 HTTP 200; 스와이프 화면의 실제 장소·다음 카드 동작 확인 |
+| 축제 API | 외부 `/api/festivals` HTTP 200, 진행 중·예정 축제 29건 반환 |
+| Firebase | API 컨테이너에서 서비스 계정 토큰 발급 성공, 프로젝트 `trippups` 일치; 공개 모집 목록 오류 없이 조회 |
+| Firebase 로그인 설정 | 기존 승인 도메인을 유지하고 `s.jedutools.io` 추가; 이메일·비밀번호·Google 로그인 UI 표시, 비로그인 `/trips` → `/login` 확인 |
+| Google Maps | 기존 사이트·API 제한을 보존하고 `http://s.jedutools.io:23133/*` 추가; 외부 브라우저에서 지도와 축제 마커 표시 확인 |
+| 디자인 자산 | 최종 지구본 로고, Pretendard 글꼴, 흰 배경 확인; 홈의 깨진 이미지·가로 넘침 없음 |
+| 비밀 파일 | 프런트·백엔드 환경 파일 `0600`, 서비스 계정 `0640` 및 GID `10001`; 소스 아카이브와 Git 추적에서 비밀 파일 제외 |
+
+이번 검증에서는 개인 계정으로 로그인하거나 여행 데이터를 새로 쓰지 않았습니다. 배포 사이트에서 본인 계정의 로그인·저장·새로고침·재로그인 후 유지 여부는 최종 시연 전에 확인합니다. 로그인 폼 표시, 공개 데이터 조회, 서버 자격 증명 검증은 실제 계정의 로그인·쓰기 검증과 구분합니다.
+
+### 배포 소스와 경로
+
+- 기준 Git 커밋: `8c7a5cacf44f` 및 이번 배포의 미커밋 Dockerfile·패키징 수정.
+- 소스 릴리스: `8c7a5cacf44f-fec84defcd7e`. 아카이브에 파일별 SHA-256과 작업 트리 변경 여부를 담은 manifest를 포함했습니다.
+- 실제 경로: `/home/ubuntu/trippups/releases/8c7a5cacf44f-fec84defcd7e`.
+- 활성 경로: `/home/ubuntu/trippups/current` 심볼릭 링크.
+- 이전 실패 시도의 소스·설정은 별도 릴리스 디렉터리에 보존했습니다. 기존 사용자 파일을 삭제하지 않았으며 Git 커밋·push는 수행하지 않았습니다.
+
+### 배포 중 수정한 사항
+
+1. 소스 패키지에서 누락된 `frontend/public`의 가이드 사진 7개를 포함했습니다.
+2. 소스 아카이브의 일반 파일·셸 파일 권한을 각각 `0644`·`0755`로 정규화했습니다. Nginx 설정 복사 권한과 웹 정적 파일 소유자도 Dockerfile에 명시했습니다.
+3. Firebase CLI 개발 의존성 `re2`의 네이티브 모듈 다운로드가 대기해 웹 빌드의 `npm ci`에 `--ignore-scripts`를 적용했습니다. 수정 후 서버에서 TypeScript·Vite 빌드가 성공했습니다. 이 웹 이미지는 Firebase CLI를 실행하지 않습니다.
+
+### 서버 관리
+
+서버에 SSH로 로그인한 뒤 아래 명령어를 사용합니다. `compose config`를 출력하면 환경값이 노출될 수 있으므로 검증에는 `config --quiet`를 사용합니다.
+
+```bash
+cd /home/ubuntu/trippups/current
+sudo docker compose --env-file frontend/.env.local --env-file .env.deploy ps
+sudo docker compose --env-file frontend/.env.local --env-file .env.deploy logs --tail 50 web api
+python3 deploy/check_env.py
+python3 deploy/smoke.py http://127.0.0.1:80
+```
+
+외부 컴퓨터에서도 다음 읽기 전용 검사를 실행할 수 있습니다.
+
+```bash
+python deploy/smoke.py http://s.jedutools.io:23133
+```
+
+## 2026-12-14 확인 결과 (이전 기록)
+
+아래 표는 당시 상태입니다. JCloud 접속, Firebase 운영 규칙, TourAPI의 이후 확인 결과는 위의 최신 배포 기록과 별도 검증 문서를 기준으로 합니다.
 
 | 항목 | 결과 |
 | --- | --- |
