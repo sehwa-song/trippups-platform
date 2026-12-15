@@ -35,8 +35,7 @@
 .guide-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .guide-card:hover img { transform: scale(1.035); }
 .guide-area-badge { position: absolute; top: 1rem; left: 1rem; padding: .3rem .7rem; border: 1px solid rgb(255 249 243 / 55%); border-radius: 2rem; background: rgb(255 253 249 / 92%); font: 600 var(--text-xs)/1.5 var(--font-body); color: var(--accent-ink); }
-.guide-art { width: 100%; height: 100%; min-height: 160px; display: grid; align-content: end; justify-items: center; padding-bottom: 1.1rem; background: radial-gradient(circle at 70% 10%, #f1d1ba, transparent 70%), #f9ecdf; color: #b17a5d; }
-.guide-art-food { background: radial-gradient(circle at 20% 10%, #efcdbd, transparent 70%), #f7e9db; }
+.guide-art { width: 100%; height: 100%; min-height: 160px; display: grid; align-content: end; justify-items: center; padding-bottom: 1.1rem; background: var(--bg-soft); color: var(--text-muted); }
 .guide-art svg { width: 65%; height: 100px; }
 .guide-art > span { font: 500 .65rem/1.5 var(--font-body); letter-spacing: .1em; }
 .guide-card-body { padding: 1.15rem 1.3rem; }

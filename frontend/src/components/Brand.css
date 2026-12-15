@@ -1,12 +1,11 @@
-.brand { display: inline-flex; align-items: center; gap: .85rem; vertical-align: middle; color: var(--text-primary); }
-.brand-mark { position: relative; display: grid; place-items: center; flex: 0 0 53px; width: 53px; height: 53px; }
-.brand-mark img { display: block; max-width: none; width: 78px; height: 53px; object-fit: contain; }
-.brand-wordmark { font: 680 1.8rem/1.1 var(--font-body); letter-spacing: -.055em; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; gap: .5rem; vertical-align: middle; color: var(--text-primary); white-space: nowrap; }
+.brand-mark { position: relative; display: grid; place-items: center; flex: 0 0 72px; width: 72px; height: 48px; }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-wordmark { font: 680 1.8rem/1.2 var(--font-body); letter-spacing: -.025em; }
 .brand-period { color: var(--brand-gold, #ad782c); }
 .brand--footer { color: var(--footer-text); }
 .brand--footer .brand-wordmark { font-size: 2rem; }
 .brand--intro { flex-direction: column; gap: 1.1rem; }
-.brand--intro .brand-mark { width: 160px; height: 120px; flex-basis: 120px; }
-.brand--intro .brand-mark img { width: 210px; height: 140px; }
+.brand--intro .brand-mark { width: 210px; height: 140px; flex-basis: 140px; }
 .brand--intro .brand-wordmark { font-size: clamp(2.8rem, 7vw, 4.7rem); font-weight: 620; }
-@media (max-width:700px) { .brand { gap: .6rem; } .brand-mark { width: 43px; height: 43px; flex-basis: 43px; } .brand-mark img { width: 65px; height: 44px; } .brand-wordmark { font-size: 1.5rem; } }
+@media (max-width:700px) { .brand { gap: .4rem; } .brand:not(.brand--intro) .brand-mark { width: 60px; height: 40px; flex-basis: 60px; } .brand:not(.brand--intro) .brand-wordmark { font-size: 1.5rem; } }
