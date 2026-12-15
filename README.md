@@ -41,6 +41,7 @@ python -m venv .venv
 ## 여행지 스와이프
 
 - 공공데이터포털에서 한국관광공사 국문 관광정보 서비스(15101578)의 활용 승인을 받고 `backend/.env`의 `TOUR_API_SERVICE_KEY`에 승인된 키를 추가합니다. 축제용 `DATA_GO_KR_SERVICE_KEY`는 기존 축제 API에서 사용합니다. [한국관광공사 TourAPI](https://www.data.go.kr/data/15101578/openapi.do)
+- 공공데이터포털 인증키는 두 서비스에서 같은 값일 수 있으며, 각 서비스의 활용 승인은 별도로 필요합니다. 실제 목록·상세 조회와 성공 코드 처리 수정 결과는 [관광정보 API 검증 기록](./docs/verification/tour-api.md)에 정리했습니다.
 - 계정별 저장을 사용하려면 Firebase Authentication 이메일/비밀번호 로그인과 Cloud Firestore를 설정합니다. 웹 앱 환경 변수와 규칙 적용 방법은 [Firebase 설정](./firebase/README.md)에 정리되어 있습니다.
 - **스와이프**(`/swipe`)에서 지역과 카테고리가 담긴 여행지 카드를 둘러볼 수 있습니다. 로그인한 사용자의 선택은 자동 저장되며, 관심 여행지는 `/saved`에서 확인합니다. 게스트는 미리보기를 사용할 수 있습니다.
 

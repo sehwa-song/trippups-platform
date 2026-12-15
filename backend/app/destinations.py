@@ -87,7 +87,7 @@ async def tour_items(client: httpx.AsyncClient, key: str, operation: str, **para
         code = str(envelope["header"]["resultCode"])
         if code in {"20", "30", "31"}:
             raise HTTPException(503, "한국관광공사 관광정보 API의 활용 승인과 서비스 키를 확인해 주세요.")
-        if code not in {"00", "0"}:
+        if code not in {"0000", "00", "0"}:
             raise HTTPException(502, "관광정보 API가 요청을 처리하지 못했습니다.")
         body = envelope["body"]
         total = int(body["totalCount"])
