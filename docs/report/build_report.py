@@ -7,6 +7,7 @@ from pathlib import Path
 import base64
 import html
 import json
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,7 +16,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 META = json.loads((Path(__file__).parent / 'report-meta.json').read_text(encoding='utf-8'))
 HEAD = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 REPO = 'https://github.com/sehwa-song/trippups-platform'
-CI = REPO + '/actions/runs/49517299318'
+CI = META['ci_url']
+SOURCE_REF = META['submission_sha']
+assert re.fullmatch(r'[0-9a-f]{40}', SOURCE_REF), 'A full submission source SHA is required'
 
 
 def esc(value):
@@ -23,6 +26,7 @@ def esc(value):
 
 
 JCLOUD_LINK = f'<a href="{esc(META["jcloud_url"])}">{esc(META["jcloud_url"])}</a>'
+VIDEO_LINK = f'<a href="{esc(META["video_url"])}">Google Drive 시연 영상 열기</a>'
 
 
 def uri(path, mime):
@@ -47,10 +51,10 @@ def callout(text, kind='note'):
 
 
 def source(path, needle, count):
-    lines = (ROOT / path).read_text(encoding='utf-8').splitlines()
+    lines = subprocess.check_output(['git', 'show', f'{SOURCE_REF}:{path}'], cwd=ROOT, text=True, encoding='utf-8').splitlines()
     index = next(i for i, line in enumerate(lines) if needle in line)
     code = '\n'.join(lines[index:index + count])
-    link = f'{REPO}/blob/{HEAD}/{path}#L{index + 1}'
+    link = f'{REPO}/blob/{SOURCE_REF}/{path}#L{index + 1}'
     return f'<div class="code-source"><a href="{link}">{esc(path)}:{index + 1}</a></div><pre>{esc(code)}</pre>'
 
 
@@ -165,7 +169,7 @@ PATTERNS = [
 ]
 
 page('TripPups', f'''
-<span class="tag">TERM PROJECT · 보고서 초안</span>
+<span class="tag">TERM PROJECT · 최종 보고서</span>
 <div class="cover-brand">{logo(115)}<span>TripPups<span style="color:#bd4e2b">.</span></span></div>
 <h1>취향으로 고르고,<br>함께 떠나는 여행.</h1>
 <p class="subtitle">Firebase 기반 국내 여행 탐색·일정 관리 웹서비스<br>설계·구현·검증 보고서</p>
@@ -173,9 +177,9 @@ page('TripPups', f'''
 ('과목',esc(META['course'])),('성명 / 학번',esc(META['name'])+' / '+esc(META['student_id'])),
 ('진행 형태',esc(META['team'])),('작성 기준일',esc(META['date'])+' · 한국 시간'),
 ('저장소',f'<a href="{REPO}">sehwa-song/trippups-platform</a>'),
-('JCloud 주소',JCLOUD_LINK)],[27,73])}</div>
+('JCloud 주소',JCLOUD_LINK),('시연 영상',VIDEO_LINK)],[27,73])}</div>
 <p class="cover-summary">React · TypeScript · Firebase Authentication · Cloud Firestore<br>FastAPI · 한국관광공사 TourAPI · 디자인 패턴 8종</p>
-{callout('송세화(202346113)의 개인 프로젝트다. JCloud 배포와 외부 접속을 확인했다. 제출 전 시연 영상 링크와 최종 커밋 SHA를 확정해야 하며, 실제 계정의 연속 저장 시나리오는 별도 확인 항목으로 구분한다.','pending')}
+{callout('송세화(202346113)의 개인 프로젝트다. 제출 기준 소스는 df4a479이며 JCloud 배포, 최신 CI와 제공된 실제 시연 영상을 근거로 작성했다. 운영 검증과 에뮬레이터 검증의 범위를 구분하고 확인되지 않은 항목은 한계로 명시했다.')}
 ''',cls='cover')
 
 page('서비스 소개와 구현 범위',f'''
@@ -226,9 +230,9 @@ page('Firebase 인증과 접근 권한',f'''
 ('로그인 사용자 B','공개 모집글 읽기, 조건에 맞는 연락처 단건 확인','A의 모집글 수정·삭제, 연락처 목록 조회'),
 ('메이트 작성자','본인 글·연락처 관리','공개 문서에 이메일 필드 추가'),
 ('일정 저장 요청','유효한 값과 연결된 날짜 문서의 원자적 변경','중복 장소, 날짜 문서만 독립 변경, 잘못된 기간')],[24,39,37])}
-<h3>실제 문제 해결과 검증 범위</h3><p>처음 배포된 규칙에는 프로필·선택 이력만 있고 trips·matePosts 권한이 누락되어 실제 조회가 permission-denied로 실패했다. 사용자가 저장소 규칙을 CLI로 배포한 뒤 목록 조회와 모집글 등록 화면을 확인했다. 이후 사용자는 새로고침·수정·삭제·다른 계정 확인을 모두 마쳤다고 전달했다.</p>
-{callout('검증 구분: 모집글 등록·조회 화면은 사용자 제공 증거, 나머지 CRUD·권한 결과는 사용자 확인에 기반한다. 에뮬레이터 직접 권한 테스트와 구분한다. 최종 보고서에는 A·B 직접 요청의 허용·거절 화면을 첨부하면 재현 근거가 강화된다.','pending')}
-<p class="small">운영 프로젝트는 trippups이며 에뮬레이터 설정은 꺼져 있다. JCloud 외부 브라우저에서 비로그인 /trips → /login 이동과 로그인 폼 표시를 확인했다. 실제 계정으로 새 로그인 과정을 이 보고서 작성 중 다시 수행한 것은 아니다.</p>
+<h3>실제 문제 해결과 검증 범위</h3><p>초기 운영 규칙에는 trips·matePosts 권한이 누락되어 permission-denied가 발생했다. 저장소 규칙을 CLI로 배포한 뒤 공개 목록 조회와 모집글 등록을 확인했다. 제출자가 제공한 실제 JCloud 시연에서는 Google 로그인, 관심 목록, 모집글 수정 결과, 로그아웃 후 개인 페이지의 로그인 전환을 확인했다.</p>
+{callout('검증 구분: 운영 화면·시연 영상, 제출자의 이전 CRUD 확인, 에뮬레이터 A/B 직접 요청 테스트를 구분한다. 운영 계정 B의 A 데이터 직접 변경 거절과 일정 전체 CRUD·재로그인 유지의 연속 검증은 이 영상만으로 확인하지 않았다.','pending')}
+<p class="small">운영 프로젝트는 trippups이며 에뮬레이터 설정은 꺼져 있다. 서버 Admin SDK 자격 증명과 공개 데이터 조회도 실제 JCloud에서 검증했다. 에뮬레이터의 A/B 허용·거절 결과는 최신 CI의 firebase job 성공으로 교차 확인했다.</p>
 ''','02 · 화면·데이터 설계')
 
 page('디자인 패턴 적용 개요',f'''
@@ -236,7 +240,7 @@ page('디자인 패턴 적용 개요',f'''
 {table(['패턴','분류','실제 적용 기능','주요 파일'],[(p['name'],p['kind'],p['sub'],'<code>'+esc(p['path'])+'</code>') for p in PATTERNS],[15,10,33,42])}
 <div class="two"><div class="box"><h3>변경 전</h3><p>화면이 관심 목록 필터링, 인증 요청, 초안 조립, 편집 배열 변경을 함께 수행했다. 실행 취소가 없고 여행지 설명을 반복 조회했다.</p></div><div class="box"><h3>변경 후</h3><p>추천 준비는 Facade, 통신은 Adapter, 조립은 Builder가 담당한다. 편집 요청은 Command, 복구는 Memento, 알림은 Observer로 분리했다.</p></div></div>
 {diagram([(0,0,'MyTripPage','사용자 작업'),(1,0,'Facade → Adapter','개인화 자료·인증·HTTP'),(2,0,'Strategy → Builder','추천 정책·일정 초안'),(0,1,'TripSchedule','편집 요청'),(1,1,'Command → Editor','검증 후 변경'),(2,1,'Memento / Observer','복구·화면 알림')],[(0,1),(1,2),(3,4),(4,5)],180)}
-<p class="small">전체 구조·선택 근거의 상세 원본: docs/design-patterns/index.md. 파일 링크의 줄 번호는 보고서 생성 시 소스에서 계산했다. 최종 제출 SHA를 확정하면 링크 기준도 함께 갱신한다.</p>
+<p class="small">전체 구조·선택 근거의 상세 원본: docs/design-patterns/index.md. 핵심 코드는 제출 기준 소스 SHA에서 읽었으며 파일 링크와 줄 번호도 같은 버전을 가리킨다.</p>
 ''','03 · 디자인 패턴 8종')
 
 for index,p in enumerate(PATTERNS,1):
@@ -260,14 +264,29 @@ page('검증 결과와 오류 개선',f'''
 ('Firebase 에뮬레이터','기존 로컬 23개 통과','Rules·실제 저장 모듈·A/B 직접 요청. 이번 작성 중 재실행하지 않음'),
 ('실제 TourAPI 목록·상세','HTTP 200','6개 카테고리 30건, 문화시설 5건, 상세 179자'),
 ('실행 중인 앱 API 프록시','HTTP 200 / 5건','localhost:5173/api/destinations?category=culture&page=1'),
-('GitHub Actions','4개 job 성공',f'HEAD 454e741의 <a href="{CI}">frontend·backend·firebase·deployment</a>'),
+('GitHub Actions','4개 job 성공',f'제출 소스 df4a479의 <a href="{CI}">frontend·backend·firebase·deployment</a>'),
 ('반응형 로고·레이아웃','가로 넘침 없음','실제 1440·768·390·320px / PC 간격 10px·모바일 8px')],[29,22,49])}
 <p class="small">JCloud 외부 검사도 통과했다. 관광정보 문화 5건·상세 179자, 축제 29건이 HTTP 200으로 반환되었고 지도·마커 표시를 확인했다. 웹·API 컨테이너는 healthy이며 서버 Firebase 자격 증명도 검증했다.</p>
 <h3>관광정보 API: 성공 응답을 오류로 처리하던 문제</h3><p>공식 API는 HTTP 200, resultCode "0000", resultMsg "OK"를 반환했다. 기존 코드는 "00"과 "0"만 성공으로 인식해 정상 응답을 502로 표시했다. "0000"을 성공 코드에 추가하고, 오류 코드가 성공으로 바뀌지 않는 회귀 테스트를 추가했다.</p>
 {source('backend/app/destinations.py','        if code not in',2)}
 <h3>저장 실패와 원본 보존</h3><p>에뮬레이터 검증에서는 쓰기 거절 시 성공 메시지를 표시하지 않고 입력 초안과 기존 데이터를 유지했다. 다른 화면이 먼저 수정한 일정의 오래된 저장은 충돌 안내와 함께 거절했다. 실제 Firebase의 메이트 CRUD는 사용자 확인 결과로 별도 기록한다.</p>
-{callout('제한: JCloud 외부 접속·공개 조회·서버 자격 증명 검증은 완료했다. 실제 Firebase 계정으로 새 로그인 → TourAPI 일정 생성 → Firestore 저장·새로고침을 연속 수행하는 시나리오는 최종 확인 요청이다.','pending')}
+{callout('한계: JCloud 외부 접속·공개 API·지도·자격 증명과 제공 영상의 핵심 화면을 검증했다. 운영 개인 일정의 전체 CRUD·재로그인 유지 및 운영 A/B 직접 요청의 연속 검증은 미확인으로 남긴다. 확인한 결과와 자동화 테스트 결과를 혼동하지 않는다.','pending')}
 ''','04 · 검증 결과')
+
+DEMO_MATE = uri('output/pdf/assets/demo-mate-updated.png','image/png')
+DEMO_LOGIN = uri('output/pdf/assets/demo-login-protected.png','image/png')
+page('실제 시연과 권한 검증 기록',f'''
+<p>제출자가 제공한 JCloud 시연 영상의 실제 화면을 검토했다. 아래 시각은 원본 영상 기준이며 1.06배속 제출용 사본에서는 조금 앞당겨진다. 준비 상태·수행 동작·예상 결과·실제 결과를 구분해 기록한다.</p>
+<div class="screen-grid"><div><img class="screen" src="{DEMO_MATE}" alt="JCloud 모집글 수정 성공 화면"><p class="caption">그림 3. 원본 2:10 부근. 제목·지역 변경 후 모집글 수정 성공 안내.</p></div><div><img class="screen" src="{DEMO_LOGIN}" alt="비로그인 개인 페이지 접근의 로그인 화면"><p class="caption">그림 4. 원본 2:15~2:30 부근. 로그아웃 후 /trips 접근 시 로그인 화면.</p></div></div>
+{table(['준비 상태·수행 동작','예상 결과','실제 결과·근거'],[
+('비로그인 → Google 계정 선택','인증 후 회원 메뉴 표시','원본 0:18~0:30 로그인 화면·Google 창·로그아웃 메뉴 확인'),
+('로그인 → 관심 여행지 목록 열기','저장한 후보 목록 표시','원본 1:00 관심 여행지 4곳과 실제 장소 설명 표시'),
+('본인 모집글 제목·지역 수정 후 저장','변경 내용과 성공 안내 표시','원본 1:45~2:10 제주 → 전남, 제목 변경 및 수정 성공 안내 확인'),
+('로그아웃 → /trips 직접 접근','개인 페이지 대신 로그인 요구','원본 2:15~2:30 로그인 화면 표시 확인'),
+('에뮬레이터 A/B·비로그인 직접 요청','본인 허용, 비로그인·타인 거절','rules·storage·mates 테스트를 실행하는 df4a479 firebase CI job 성공')],[36,25,39])}
+<h3>재현과 증거의 구분</h3><p class="small">운영 화면은 실제 제공 영상과 외부 브라우저 검사에 근거한다. 직접 권한 요청은 frontend/tests/firebase의 제품 저장 모듈·Rules 테스트에 근거하며 운영 계정 B의 직접 요청 화면으로 대체하지 않는다. 제출 영상의 패턴 설명은 보고서 6쪽 목록·구조도와 연결된다.</p>
+{callout('남아 있는 검증 한계: 영상만으로 운영 일정 전체 CRUD·새로고침·재로그인 유지, 운영 A/B 직접 요청을 모두 입증하지는 않는다. 해당 항목의 에뮬레이터 결과와 운영 화면 확인 범위를 분리해 제시한다.','pending')}
+''','04 · 실제 화면·권한 검증')
 
 page('배포 구성과 재현 방법',f'''
 <p>JCloud에서는 Nginx가 React 빌드 결과를 제공하고 같은 주소의 /api 요청을 내부 FastAPI 컨테이너로 전달한다. 직접 경로 접속·새로고침은 SPA 라우팅으로 처리한다. Firebase 설정은 프런트엔드 빌드에 반영하고, 서버 키·서비스 계정은 서버 런타임에서 제공한다.</p>
@@ -281,11 +300,11 @@ npm.cmd run dev
 # 프런트엔드: npm.cmd test / npm.cmd run build
 # 백엔드: python -m unittest discover -s tests -v</pre>
 <p class="small">Firebase Rules 재현: frontend에서 npm.cmd run test:firebase (Node 24.12 이상·Java 21 이상). 서버 배포: 환경 준비 후 bash deploy/up.sh. 외부 경로 확인: python3 deploy/smoke.py &lt;JCloud 주소&gt;. 자세한 환경 변수 이름과 실행 순서는 README.md 및 docs/deployment/jcloud.md 참조.</p>
-{callout('배포 완료 후 필수 확인: 외부 접속 → 로그인·로그아웃 → 개인 일정 CRUD → 새로고침·재로그인 → B 계정의 A 데이터 변경 거절. 성공 화면·실패 메시지·실제 결과를 함께 보관한다.','pending')}
+{callout('채점 재현: Google 로그인 또는 이메일 회원가입·로그인 → 관심 저장 → 내 여행 추천·편집·저장 → 메이트 관리 → 로그아웃 후 보호 경로 확인. 운영 전체 CRUD·재로그인 유지와 A/B 직접 요청의 미확인 범위는 앞쪽 검증 기록에 명시했다.')}
 ''','05 · 개발 과정·배포')
 
 page('개발 과정·기여와 자료 활용',f'''
-{table(['단계 / 커밋','변경과 근거'],[('07309e2','디자인 패턴 8종을 추천·편집·설명 조회의 실제 흐름에 적용하고 테스트 추가'),('b94f630','일정 저장 구조를 날짜 문서로 분리하고 권한·원자성·충돌 검증 보완'),('f955d61','기존 소스의 로컬 가이드·준비 도구 이식, 디자인·사진 출처 정리'),('e717d3a','Firebase 연동 관련 변경'),('454e741','공공데이터 API 연결 및 성공 코드 처리 수정'),('작업 트리 / 본 보고서','최종 지구본 로고와 간격 조정, 보고서 초안. 최종 제출 SHA와 구분')],[28,72])}
+{table(['단계 / 커밋','변경과 근거'],[('07309e2','디자인 패턴 8종을 추천·편집·설명 조회의 실제 흐름에 적용하고 테스트 추가'),('b94f630','일정 저장 구조를 날짜 문서로 분리하고 권한·원자성·충돌 검증 보완'),('f955d61','기존 소스의 로컬 가이드·준비 도구 이식, 디자인·사진 출처 정리'),('e717d3a','Firebase 연동 관련 변경'),('454e741','공공데이터 API 연결 및 성공 코드 처리 수정'),('8c7a5ca → df4a479','최종 로고·보고서 정보·JCloud 배포 수정. df4a479의 CI 4개 job 성공')],[28,72])}
 <h3>기존 코드와 직접 변경한 부분</h3><p>사용자 제공 Tour_modoo-dev.zip에서 장소·코스·사진 출처 자료와 가이드·준비 도구의 기능 흐름을 참고했다. 공개 출처가 있는 장소 101곳, 산책 코스 2개와 사진 7개를 이식했고, 현재 React/Firebase 구조에 맞춰 검색·조건 필터·저장·예산·체크리스트를 재구현했다. 외부 로그인 서버·운영 CRM·AI 전화 예약은 이식 범위에서 제외했다.</p>
 <h3>AI 사용과 사용자 확인</h3><p>코드·문서 초안, 디자인 조정, 테스트 작성, API·브라우저 검증에 Codex를 사용했다. Firebase 서비스별 역할, 권한 규칙, TourAPI 성공 코드 등은 소스·실제 응답·테스트로 대조했다. 최종 로고는 사용자가 제공한 생성 이미지이며 원본과 투명 배경을 유지하고 표시 영역만 조정했다. 제출자는 각 코드와 설계 선택을 직접 확인하고 설명해야 한다.</p>
 <h3>출처와 라이선스</h3><p>로컬 사진은 docs/guide-photo-credits.md에 원본·저작자·라이선스를 기록했다. TourAPI 이미지는 코드상 공공누리 제1유형으로 확인된 이미지에 한해 표시한다. Pretendard Variable은 자체 제공하며 SIL OFL 라이선스 파일을 함께 보관한다. 사진은 화면에 맞춰 크롭되어 표시될 수 있다.</p>
@@ -293,27 +312,27 @@ page('개발 과정·기여와 자료 활용',f'''
 ''','05 · 개발 과정·기여')
 
 page('제출 전 확인과 참고 자료',f'''
-{table(['제출 항목','현재 기록 / 확인 요청'],[('GitHub 저장소',f'<a href="{REPO}">{REPO}</a>'),('검토 기준 HEAD','<code>'+esc(HEAD)+'</code><br>배포 수정·보고서 정보는 작업 트리 변경이므로 최종 제출 SHA는 별도 확정'),('최종 제출 SHA',esc(META['submission_sha'])),('JCloud 접속 주소',JCLOUD_LINK),('로그인 방법·테스트 계정','이메일·비밀번호 또는 Google 로그인. 채점용 A·B 계정 정보는 LMS에만 기입'),('1~3분 영상',esc(META['video_url'])),('LMS 제출','송세화 / 202346113 / 개인 프로젝트. 확인 요청: 보고서 PDF 첨부, 저장소·영상 열람 권한과 제출 상태')],[28,72])}
+{table(['제출 항목','제출 정보'],[('GitHub 저장소',f'<a href="{REPO}">{REPO}</a>'),('제출 기준 소스 SHA','<code>'+esc(SOURCE_REF)+'</code>'),('보고서 버전 구분','본 보고서는 위 소스를 기준으로 시연 영상·제출 정보를 정리한 후속 문서다. 문서 정리와 앱 소스 버전을 구분한다.'),('JCloud 접속 주소',JCLOUD_LINK),('로그인 방법','Google 로그인 또는 이메일 회원가입 후 로그인. 별도 테스트 계정 정보를 제공한다면 LMS에만 기입'),('시연 영상',VIDEO_LINK+'<br>영상과 저장소 링크는 채점자가 열람할 수 있도록 유지'),('LMS 제출','송세화 / 202346113 / 개인 프로젝트. 보고서 PDF 첨부, 저장소·커밋 SHA·JCloud·로그인 방법·영상 링크 작성')],[28,72])}
 <h3>참고 자료와 저장소 내 근거</h3>
 <ol class="sources">
 <li>수업 제공 「Term_Project_안내문 (1).pdf」, 8쪽. 필수 기술·패턴 8종·JCloud 배포·보고서 구성·시연·LMS 제출 기준.</li>
 <li><a href="{REPO}">TripPups GitHub 저장소</a>. README.md, docs/architecture/, docs/design-patterns/index.md, docs/verification/, docs/development-log/.</li>
-<li><a href="{CI}">GitHub Actions 실행 #5</a>. 454e741 기준 frontend·backend·firebase·deployment 성공. 이후 작업 트리는 별도 확인 필요.</li>
+<li><a href="{CI}">최신 GitHub Actions 실행</a>. 제출 소스 df4a479 기준 frontend·backend·firebase·deployment 모두 성공.</li>
 <li><a href="https://firebase.google.com/docs/auth/web/start">Firebase Authentication Web</a> / <a href="https://firebase.google.com/docs/firestore/security/get-started">Cloud Firestore Security Rules</a> / <a href="https://firebase.google.com/docs/rules/manage-deploy">Rules 배포</a>.</li>
 <li><a href="https://www.data.go.kr/data/15101578/openapi.do">한국관광공사 국문 관광정보 서비스_GW</a>. KorService2 목록·상세 응답을 실제 검증. 전국문화축제표준데이터는 별도 API.</li>
 <li>사용자 제공 Tour_modoo-dev.zip 및 「성숙한 여행자와 황금빛 지구본.png」. 이식 범위·사진 출처는 docs/development-log/06-legacy-guide-and-details.md와 docs/guide-photo-credits.md에 기록.</li>
 </ol>
-{callout('영상 구성안: 0:00~0:20 JCloud 접속·로그인 → 0:20~1:20 여행지 선택·일정 편집·저장 → 1:20~2:10 모집글 관리·새로고침·권한 거절 → 2:10~2:50 패턴 구조와 핵심 개선 설명. 실제 촬영 내용에 맞춰 조정한다.','pending')}
-<p class="small">안내문 제출 마감: 2026-12-15 23:59 한국 시간. 이 문서는 제출 전 확인 항목이 남아 있는 초안이다. 실제로 수행하지 않은 배포·검증 결과를 완료로 바꾸지 않는다.</p>
+{callout('영상 파일 검토: 제공 원본은 3분 8.07초다. 내용·음성을 보존한 1.06배속 제출용 사본은 2분 57.47초다. Drive에 실제 공유한 파일도 과제의 1~3분 기준에 맞는지 확인한다. 영상의 실제 화면 검증 기록은 16쪽에 정리했다.')}
+<p class="small">안내문 제출 마감: 2026-12-15 23:59 한국 시간. 공유 링크의 외부 열람, 업로드된 영상 길이, LMS 제출 완료 여부와 채점 기간 서비스 유지는 제출 시 확인한다. 비밀키·환경 파일·개인 계정 비밀번호는 제출물에 포함하지 않는다.</p>
 ''','부록 · 제출 정보·참고 자료')
 
-assert len(PAGES)==18, len(PAGES)
+assert len(PAGES)==19, len(PAGES)
 sections=[]
 for number,p in enumerate(PAGES,1):
     heading='' if p['cls']=='cover' else f'<p class="kicker">{p["section"]}</p><h2>{p["title"]}</h2>'
-    sections.append(f'<section class="sheet {p["cls"]}" data-page="{number}"><header class="running"><span>TripPups · TERM PROJECT</span><span>2026.12.15 / 보고서 초안</span></header><main class="pagebody">{heading}{p["body"]}</main><footer class="footer"><span>{p["section"] or "서비스 구현·설계·검증"}</span><span>{number:02} / {len(PAGES):02}</span></footer></section>')
-document='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>TripPups Term Project 보고서 초안</title><style>'+CSS+'</style></head><body>'+''.join(sections)+'</body></html>'
-target=OUT/'TripPups_Term_Project_Report_Draft.html'
+    sections.append(f'<section class="sheet {p["cls"]}" data-page="{number}"><header class="running"><span>TripPups · TERM PROJECT</span><span>2026.12.15 / 최종 보고서</span></header><main class="pagebody">{heading}{p["body"]}</main><footer class="footer"><span>{p["section"] or "서비스 구현·설계·검증"}</span><span>{number:02} / {len(PAGES):02}</span></footer></section>')
+document='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>TripPups Term Project 최종 보고서</title><style>'+CSS+'</style></head><body>'+''.join(sections)+'</body></html>'
+target=OUT/'TripPups_Term_Project_Report_Final.html'
 target.write_text(document,encoding='utf-8')
 print(json.dumps({'html':str(target),'pages':len(PAGES),'head':HEAD,'missing_fields':[k for k,v in META.items() if '확인 요청' in v]},ensure_ascii=True))
 

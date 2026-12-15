@@ -5,6 +5,7 @@
   "course": "초급프로젝트 일반 분반",
   "date": "2026-12-15",
   "jcloud_url": "http://s.jedutools.io:23133/mates",
-  "video_url": "확인 요청: 1~3분 시연 영상",
-  "submission_sha": "확인 요청: 최종 커밋·푸시 후 기입"
+  "video_url": "https://drive.google.com/file/d/1ondE-JGyTozADRItB4qqKw_wxb_RZEGZ/view?usp=sharing",
+  "submission_sha": "df4a47947617d9cd7b703b66804988253e0cc702",
+  "ci_url": "https://github.com/sehwa-song/trippups-platform/actions/runs/49562268047"
 }
